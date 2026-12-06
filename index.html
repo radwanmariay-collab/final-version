@@ -449,9 +449,156 @@ input[type=range].slider::-moz-range-thumb{width:22px;height:22px;border-radius:
 #deviceList:empty{display:none}
 .device-cost,#vampireVal,#roiTree{direction:ltr;unicode-bidi:isolate}
 </style>
+<style id="v2">
+/* ===================================================================
+   v2 — ثلاثة أجزاء + أنيميشن النفق + خلفية متحركة + واجهة الشات
+   =================================================================== */
+body{background:#05070f}
+#bgMotion{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+  background:radial-gradient(120% 90% at 50% -12%,#0b1528 0%,#060b15 55%,#04060c 100%)}
+#bgMotion .blob{position:absolute;display:block;border-radius:50%;filter:blur(64px);opacity:.62;will-change:transform}
+#bgMotion .b1{width:58vw;height:58vw;left:-12vw;top:-16vh;background:radial-gradient(circle,rgba(56,189,248,.32),transparent 62%);animation:bgDrift1 38s ease-in-out infinite}
+#bgMotion .b2{width:54vw;height:54vw;right:-14vw;bottom:-20vh;background:radial-gradient(circle,rgba(16,185,129,.26),transparent 64%);animation:bgDrift2 46s ease-in-out infinite}
+#bgMotion .b3{width:42vw;height:42vw;left:40vw;top:32vh;background:radial-gradient(circle,rgba(139,92,246,.20),transparent 66%);animation:bgDrift3 54s ease-in-out infinite}
+#bgMotion .b4{width:36vw;height:36vw;right:14vw;top:4vh;background:radial-gradient(circle,rgba(34,211,238,.18),transparent 68%);animation:bgDrift4 42s ease-in-out infinite}
+#bgMotion .grain{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px);background-size:3px 3px;opacity:.45}
+@keyframes bgDrift1{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(15vw,10vh,0) scale(1.18)}}
+@keyframes bgDrift2{0%,100%{transform:translate3d(0,0,0) scale(1.08)}50%{transform:translate3d(-13vw,-9vh,0) scale(.94)}}
+@keyframes bgDrift3{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(-11vw,13vh,0) scale(1.24)}}
+@keyframes bgDrift4{0%,100%{transform:translate3d(0,0,0) scale(.96)}50%{transform:translate3d(9vw,15vh,0) scale(1.14)}}
+#site{position:relative;z-index:1;background:transparent}
+
+/* ---------- الأجزاء الثلاثة + النفق ---------- */
+.part{display:none;position:relative}
+.part.active{display:block}
+.part.tunnel-out{animation:tunnelOut .5s cubic-bezier(.5,0,.75,1) forwards;pointer-events:none}
+.part.tunnel-in{animation:tunnelIn .85s cubic-bezier(.18,.72,.24,1) both}
+@keyframes tunnelOut{0%{opacity:1;transform:scale(1);filter:blur(0)}100%{opacity:0;transform:scale(2.35);filter:blur(16px)}}
+@keyframes tunnelIn{0%{opacity:0;transform:scale(.64);filter:blur(18px)}55%{opacity:1;filter:blur(4px)}100%{opacity:1;transform:scale(1);filter:blur(0)}}
+#tunnelFx{position:fixed;inset:0;z-index:1350;pointer-events:none;opacity:0;transition:opacity .18s;overflow:hidden}
+#tunnelFx.on{opacity:1}
+#tunnelFx .ring{position:absolute;left:50%;top:50%;width:44vmin;height:44vmin;margin:-22vmin 0 0 -22vmin;border-radius:50%;
+  border:2px solid rgba(150,225,255,.5);box-shadow:0 0 26px rgba(56,189,248,.3),inset 0 0 26px rgba(56,189,248,.14);
+  animation:ringFly .85s linear forwards}
+#tunnelFx .core{position:absolute;left:50%;top:50%;width:22vmin;height:22vmin;margin:-11vmin 0 0 -11vmin;border-radius:50%;
+  background:radial-gradient(circle,rgba(225,246,255,.8),rgba(56,189,248,.2) 45%,transparent 72%);filter:blur(8px);animation:coreFlash .8s ease-out forwards}
+@keyframes ringFly{0%{transform:scale(.06);opacity:0}18%{opacity:.9}100%{transform:scale(3.7);opacity:0}}
+@keyframes coreFlash{0%{transform:scale(.2);opacity:0}35%{opacity:.95}100%{transform:scale(2.7);opacity:0}}
+.nav-parts{display:flex;align-items:center;gap:4px;margin-inline-start:auto;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:999px;padding:4px}
+.nav-parts button{background:transparent;border:0;color:var(--muted);font:inherit;font-size:.86rem;font-weight:700;padding:8px 15px;border-radius:999px;cursor:pointer;transition:.3s var(--ease);white-space:nowrap}
+.nav-parts button:hover{color:#fff}
+.nav-parts button.on{background:linear-gradient(120deg,rgba(56,189,248,.3),rgba(16,185,129,.22));color:#eaf7ff;box-shadow:0 0 18px rgba(56,189,248,.28)}
+.nav-actions{margin-inline-start:12px}
+@media (max-width:980px){.nav-parts{display:none}}
+.part-strip{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:4px 0 62px}
+.part-cta{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.05);border:1px solid var(--line-2);color:var(--text);
+  border-radius:999px;padding:14px 26px;font-weight:800;font-size:.95rem;cursor:pointer;font-family:inherit;transition:.35s var(--ease)}
+.part-cta:hover{background:rgba(56,189,248,.16);border-color:rgba(56,189,248,.5);transform:translateY(-2px)}
+.part-cta.primary{background:linear-gradient(120deg,var(--blue),#22d3ee 55%,var(--mint));color:#04121b;border:0;box-shadow:0 18px 40px -18px rgba(56,189,248,.8)}
+
+/* ---------- صور أكبر ---------- */
+.cards-container{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.service-card{min-height:clamp(320px,32vw,430px);padding:clamp(20px,2.6vw,32px);border-radius:24px}
+.service-card h3{font-size:clamp(1.08rem,1.9vw,1.5rem);line-height:1.5}
+.service-card p{font-size:clamp(.9rem,1.3vw,1.05rem);line-height:1.8}
+.service-card .card-icon{width:38px;height:38px}
+.service-card:hover{transform:translateY(-4px);box-shadow:0 34px 70px -34px rgba(0,0,0,.9)}
+@media (max-width:700px){.cards-container{grid-template-columns:1fr}.service-card{min-height:300px}}
+
+/* ---------- الشات ---------- */
+.chat-widget{left:18px !important;right:auto !important;inset-inline-start:auto !important;bottom:18px;
+  width:min(396px,calc(100vw - 28px));max-height:min(620px,78vh);border-radius:24px;
+  background:linear-gradient(180deg,rgba(14,22,40,.98),rgba(6,10,20,.99));border:1px solid rgba(255,255,255,.13);
+  box-shadow:0 44px 100px -34px rgba(0,0,0,1),0 0 0 1px rgba(56,189,248,.07)}
+.chat-widget-header{display:none !important}
+.chat-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;
+  background:linear-gradient(120deg,rgba(56,189,248,.18),rgba(16,185,129,.10));border-bottom:1px solid var(--line)}
+.chat-id{display:flex;align-items:center;gap:11px;min-width:0}
+.chat-avatar{width:38px;height:38px;border-radius:13px;flex:0 0 auto;display:grid;place-items:center;font-weight:900;font-size:1rem;color:#04121b;
+  background:linear-gradient(140deg,#7dd3fc,#34d399);box-shadow:0 6px 18px -6px rgba(56,189,248,.9)}
+.chat-id b{display:block;font-size:.95rem;line-height:1.25}
+.chat-id small{display:block;font-size:.72rem;color:#a9d8c8;margin-top:2px}
+.chat-head-actions{display:flex;gap:6px}
+.chat-head-actions button{width:34px;height:34px;border-radius:11px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff;cursor:pointer;font-size:.9rem;transition:.25s}
+.chat-head-actions button:hover{background:rgba(255,255,255,.15)}
+.chat-widget-body{padding:16px 14px;gap:12px}
+.msg-row{display:flex;gap:8px;align-items:flex-end;animation:rise .35s var(--ease) both}
+.msg-row.user{flex-direction:row-reverse}
+.msg-avatar{width:26px;height:26px;border-radius:9px;flex:0 0 auto;display:grid;place-items:center;font-size:.72rem;font-weight:900;color:#04121b;
+  background:linear-gradient(140deg,#7dd3fc,#34d399)}
+.msg-row .msg{max-width:83%;padding:11px 14px;border-radius:16px;font-size:.87rem;line-height:1.85;animation:none}
+.msg-row.bot .msg{background:rgba(255,255,255,.06);border:1px solid var(--line);border-start-start-radius:5px}
+.msg-row.user .msg{background:linear-gradient(120deg,rgba(56,189,248,.32),rgba(16,185,129,.24));border:1px solid rgba(56,189,248,.25);border-start-end-radius:5px}
+.msg-row .msg strong,.msg-row .msg b{color:#fff}
+.typing{display:inline-flex;gap:5px;align-items:center;padding:3px 2px}
+.typing i{width:6px;height:6px;border-radius:50%;background:#8fd4ff;animation:tdot 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}
+.typing i:nth-child(3){animation-delay:.3s}
+@keyframes tdot{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+.chat-chips{display:flex;gap:7px;overflow-x:auto;padding:9px 12px 3px;scrollbar-width:none}
+.chat-chips::-webkit-scrollbar{display:none}
+.chat-chips button{flex:0 0 auto;background:rgba(255,255,255,.05);border:1px solid var(--line);color:#d7e6f7;border-radius:999px;
+  padding:7px 12px;font-size:.76rem;font-weight:700;cursor:pointer;font-family:inherit;transition:.25s}
+.chat-chips button:hover{background:rgba(56,189,248,.18);border-color:rgba(56,189,248,.45)}
+.chat-input{padding:10px 12px 12px;gap:8px;align-items:center;border-top:1px solid var(--line)}
+.chat-input input{padding:12px 14px;border-radius:14px;font-size:.86rem}
+.chat-input button{width:40px;height:40px;border-radius:13px;flex:0 0 auto}
+.chat-input button.send{background:linear-gradient(120deg,var(--blue),var(--mint));color:#04121b;border:0;font-weight:900;font-size:1rem}
+@media (max-width:600px){.chat-widget{left:10px !important;right:10px !important;width:auto;bottom:10px;max-height:80vh}}
+
+/* ---------- زر الفيدباك: مكان ثابت مايتغطاش بالشات ---------- */
+.floating-buttons-container{inset-inline-start:auto !important;right:18px;left:auto;bottom:18px;align-items:flex-end;z-index:1600}
+@media (max-width:600px){.floating-buttons-container{right:12px;bottom:12px}}
+
+/* ---------- الطقس + ملخص البيت ---------- */
+.weather-widget{flex-wrap:wrap;gap:12px}
+.weather-widget .weather-info{min-width:0;flex:1}
+.weather-widget h3{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.loc-actions{display:inline-flex;gap:6px;margin-inline-start:auto}
+.loc-btn{font-size:.7rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 9px;background:rgba(255,255,255,.04);cursor:pointer;font-family:inherit;transition:.25s}
+.loc-btn:hover{color:#fff;border-color:rgba(56,189,248,.45);background:rgba(56,189,248,.14)}
+.house-summary{margin-top:16px;background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.house-summary h4{margin:0 0 12px;font-size:.82rem;color:var(--muted);font-weight:700}
+.sum-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.sum-cell{background:rgba(2,8,16,.42);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:11px 12px}
+.sum-cell b{display:block;font-family:var(--num);font-size:1.12rem;color:#eaf7ff;line-height:1.3}
+.sum-cell span{font-size:.72rem;color:var(--muted-2)}
+.room-card.room-on{border-color:rgba(255,214,102,.45);background:rgba(255,214,102,.07);box-shadow:0 0 30px -14px rgba(255,214,102,.6)}
+.stage-badge{display:none !important}
+.panel-kicker{font-size:.72rem;font-weight:700;color:var(--muted-2);letter-spacing:.04em}
+
+/* ---------- التحكم الصوتي ---------- */
+.voice-chip{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.05);border:1px solid var(--line);
+  color:var(--text);border-radius:999px;padding:8px 14px;font-size:.82rem;font-weight:700;cursor:pointer;font-family:inherit;transition:.3s var(--ease)}
+.voice-chip:hover{background:rgba(56,189,248,.16);border-color:rgba(56,189,248,.45)}
+.voice-chip.listening{background:rgba(239,68,68,.2);border-color:rgba(239,68,68,.55);color:#ffd7d7;animation:pulse 1.4s infinite}
+#voiceHint{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);z-index:1700;opacity:0;pointer-events:none;
+  background:rgba(8,14,26,.92);border:1px solid rgba(56,189,248,.4);border-radius:999px;padding:10px 18px;font-size:.82rem;color:#dcecff;
+  transition:.3s var(--ease);backdrop-filter:blur(14px);max-width:90vw;text-align:center}
+#voiceHint.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ---------- دليل الاستخدام ---------- */
+.guide-content li{align-items:flex-start}
+
+/* ---------- تصحيحات بعد الاختبار ---------- */
+.sum-cell b{direction:ltr;unicode-bidi:isolate}
+.msg-row.user{justify-content:flex-end}
+.msg-row.user .msg-avatar{display:none}
+.btn-rounded-glass{opacity:1 !important;transform:none !important;pointer-events:auto !important}
+#bgMotion .blob{opacity:.8}
+#bgMotion .b1{background:radial-gradient(circle,rgba(56,189,248,.42),transparent 62%)}
+#bgMotion .b2{background:radial-gradient(circle,rgba(16,185,129,.34),transparent 64%)}
+#bgMotion .b3{background:radial-gradient(circle,rgba(139,92,246,.28),transparent 66%)}
+#bgMotion .b4{background:radial-gradient(circle,rgba(34,211,238,.24),transparent 68%)}
+@media (max-width:600px){.btn-rounded-glass{padding:9px 13px;font-size:.74rem}}
+
+</style>
 </head>
 <body>
 <div id="toastContainer"></div>
+<div id="bgMotion" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="blob b4"></span><span class="grain"></span></div>
+<div id="tunnelFx" aria-hidden="true"></div>
+<div id="voiceHint" aria-hidden="true"></div>
 
 <!-- ================= LOGIN ================= -->
 <div id="login-screen" class="login-screen">
@@ -486,13 +633,14 @@ input[type=range].slider::-moz-range-thumb{width:22px;height:22px;border-radius:
 <div id="site" class="hidden">
 <header class="nav" id="nav">
   <a class="brand" href="#hero"><span class="brand-mark">⚡</span><span class="brand-text">مراقب الطاقة <b>الذكي</b></span></a>
-  <nav class="nav-links">
-    <a href="#calc" data-i18n="navCalc">الحاسبة</a>
-    <a href="#tracker" data-i18n="navTracker">المتتبع</a>
-    <a href="#room" data-i18n="navRoom">الغرفة 3D</a>
-    <a href="#tips" data-i18n="navTips">نصايح</a>
+  <nav class="nav-parts">
+    <button type="button" data-part="home" onclick="enterPart('home')" data-i18n="navHome">الرئيسية</button>
+    <button type="button" data-part="tracker" onclick="enterPart('tracker')" data-i18n="navTracker">المتتبع</button>
+    <button type="button" data-part="room" onclick="enterPart('room')" data-i18n="navRoom">غرفة التحكم</button>
   </nav>
   <div class="nav-actions">
+    <button class="chip" onclick="toggleChat()" id="chatNavBtn" data-i18n="navAssistant">💬 المساعد</button>
+    <button class="voice-chip" onclick="voiceToggle()" title="تحكم صوتي">🎙️</button>
     <button class="chip" onclick="toggleLanguage()" id="langBtnGlobal">English</button>
     <button class="chip user-chip" onclick="logout()" id="userChip" title="تسجيل خروج"><span id="userChipName">ضيف</span></button>
     <button class="menu-btn" onclick="toggleMenu()" id="menuBtn">☰</button>
@@ -500,18 +648,18 @@ input[type=range].slider::-moz-range-thumb{width:22px;height:22px;border-radius:
 </header>
 
 <!-- HERO -->
+<div class="part active" id="part-home" data-part="home">
 <section class="hero" id="hero">
-  <canvas id="heroCanvas"></canvas>
   <div class="hero-glow g1"></div>
   <div class="hero-glow g2"></div>
   <div class="hero-inner">
     <div class="hero-copy">
       <span class="eyebrow" data-i18n="heroKicker">طاقة أذكى لبيت أهدى</span>
       <h1 data-i18n="heroTitle">الحل في ايدك انت 💡</h1>
-      <p class="lead" data-i18n="heroSub">منصة عربية بتقرأ استهلاك بيتك، تحسب فاتورتك بالشرائح المصرية، وتقولك توفر إزاي بالذكاء الاصطناعي.</p>
+      <p class="lead" data-i18n="heroSub">منصة عربية بتقرأ استهلاك بيتك، تحسب فاتورتك بالشرائح المصرية، وتقولك توفر إزاي.</p>
       <div class="hero-cta">
-        <a class="btn btn-primary" href="#calc" data-i18n="heroBtn">⚡ تعالى نوفر</a>
-        <a class="btn btn-ghost" href="#tracker" data-i18n="heroBtn2">افتح المتتبع</a>
+        <button class="btn btn-primary" type="button" onclick="document.getElementById('calc').scrollIntoView({behavior:'smooth',block:'start'})" data-i18n="heroBtn">⚡ تعالى نوفر</button>
+        <button class="btn btn-ghost" type="button" onclick="enterPart('tracker')" data-i18n="heroBtn2">افتح المتتبع</button>
       </div>
       <div class="hero-badges">
         <span data-i18n="badgeAi">مساعد ذكي بالعامية</span>
@@ -521,7 +669,7 @@ input[type=range].slider::-moz-range-thumb{width:22px;height:22px;border-radius:
     </div>
     <aside class="glass hero-panel">
       <div class="panel-head">
-        <span class="live-dot"><i></i> LIVE</span>
+        <span class="panel-kicker" data-i18n="heroPanelKicker">استهلاك بيتك دلوقتي</span>
         <span style="font-size:.74rem;color:var(--muted-2)" id="heroClock">--:--</span>
       </div>
       <div class="big"><span id="heroTotalKwh" class="num">0.00</span><small data-i18n="unitKwh">ك.و.س</small></div>
@@ -545,13 +693,6 @@ input[type=range].slider::-moz-range-thumb{width:22px;height:22px;border-radius:
   </div>
   <div class="scroll-hint">SCROLL<span></span></div>
 </section>
-
-<div class="marquee">
-  <div class="marquee-track">
-    <span>⚡ SMART GRID</span><span>💡 ECO ENERGY</span><span>🌍 GREEN TECH</span><span>🔋 POWER ANALYTICS</span><span>🏢 FUTURE HOME</span><span>🇪🇬 EGYPT 2030</span>
-    <span>⚡ SMART GRID</span><span>💡 ECO ENERGY</span><span>🌍 GREEN TECH</span><span>🔋 POWER ANALYTICS</span><span>🏢 FUTURE HOME</span><span>🇪🇬 EGYPT 2030</span>
-  </div>
-</div>
 
 <!-- CALCULATOR (first thing under the hero) -->
 <section class="section" id="calc" style="padding-top:clamp(40px,5vw,70px)">
@@ -613,12 +754,75 @@ input[type=range].slider::-moz-range-thumb{width:22px;height:22px;border-radius:
   </div>
 </section>
 
+<!-- MYTHS -->
+<section class="section" id="myths" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow" data-i18n="mythsKicker">صح ولا غلط</span>
+      <h2 data-i18n="mythsTitle">خرافات وحقائق 🎭</h2>
+      <p data-i18n="mythsSub">دوس على أي كارت يشوف الحقيقة.</p>
+    </div>
+    <div class="myths-grid reveal">
+      <div class="flip-card" onclick="this.classList.toggle('flipped')"><div class="flip-card-inner">
+        <div class="flip-card-front"><div class="myth-icon">🤔</div><h3 data-i18n="myth1Q">التكييف بيسحب أقل لو سيبته شغال طول اليوم بدل ما تفصله وتشغله؟</h3></div>
+        <div class="flip-card-back"><div class="myth-icon">💡</div><h3 data-i18n="myth1A">غلط!</h3><p data-i18n="myth1Desc">فصله لما تخرج بيوفر كهربا أكتر بكتير من إنك تسيبه شغال عالفاضي.</p></div>
+      </div></div>
+      <div class="flip-card" onclick="this.classList.toggle('flipped')"><div class="flip-card-inner">
+        <div class="flip-card-front"><div class="myth-icon">🤔</div><h3 data-i18n="myth2Q">الأجهزة مش بتسحب كهربا طول ما هي مطفية؟</h3></div>
+        <div class="flip-card-back"><div class="myth-icon">💡</div><h3 data-i18n="myth2A">غلط!</h3><p data-i18n="myth2Desc">طول ما الفيشة محطوطة، في حاجة اسمها Vampire Power بتسحب من العداد.</p></div>
+      </div></div>
+      <div class="flip-card" onclick="this.classList.toggle('flipped')"><div class="flip-card-inner">
+        <div class="flip-card-front"><div class="myth-icon">🤔</div><h3 data-i18n="myth3Q">الـ Screen Saver بيوفر كهربا في الكمبيوتر؟</h3></div>
+        <div class="flip-card-back"><div class="myth-icon">💡</div><h3 data-i18n="myth3A">غلط!</h3><p data-i18n="myth3Desc">الشاشة بتفضل تسحب نفس الطاقة، الأحسن تعمل وضع الـ Sleep.</p></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section" id="how" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow" data-i18n="howKicker">إزاي بيشتغل</span>
+      <h2 data-i18n="howTitle">إزاي "المهندس الذكي" بيوفرلك؟</h2>
+    </div>
+    <div class="steps-container reveal">
+      <div class="step-glass-card"><div class="step-num">1</div><h3 data-i18n="step1Title">ضيف أجهزتك 📝</h3><p data-i18n="step1Desc">اختار الأجهزة اللي بتشغلها كل يوم في بيتك، وقولنا بتسيبها شغالة كام ساعة.</p></div>
+      <div class="step-glass-card"><div class="step-num">2</div><h3 data-i18n="step2Title">حلّل استهلاكك 🔍</h3><p data-i18n="step2Desc">النظام هيحسبلك التكلفة التقديرية، ويوريك مين أكتر جهاز بيسحب كهربا.</p></div>
+      <div class="step-glass-card"><div class="step-num">3</div><h3 data-i18n="step3Title">اسأل الذكاء الاصطناعي 🤖</h3><p data-i18n="step3Desc">دوس زرار واحد، والمهندس الذكي هيديك نصايح متفصلة بالمللي على أجهزتك.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TIPS -->
+<section class="section" id="tips" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow" data-i18n="tipsKicker">نصايح سريعة</span>
+      <h2 data-i18n="tipsTitle">نصايح في السريع</h2>
+    </div>
+    <div class="cards-container reveal">
+      <div class="service-card" style="background-image:url('card1.jpg')"><svg class="card-icon" viewBox="0 0 24 24"><path d="M12 2C7.58 2 4 5.58 4 10c0 2.21.9 4.21 2.35 5.65.65.65 1 1.54 1 2.47V19c0 1.1.9 2 2 2h5c1.1 0 2-.9 2-2v-.88c0-.93.35-1.82 1-2.47C19.1 14.21 20 12.21 20 10c0-4.42-3.58-8-8-8zm-1.5 13.5v.5h3v-.5c0-1.1.9-2 2-2v-3.5c0-2.21-1.79-4-4-4s-4 1.79-4 4V13c1.1 0 2 .9 2 2zM9 19h6c.55 0 1 .45 1 1s-.45 1-1 1H9c-.55 0-1-.45-1-1s.45-1 1-1z"/></svg><div class="card-gradient"></div><h3 data-i18n="card1">بدّل لـ LED وإلا... 🤔</h3><p data-i18n="card1Desc">اللمبات القديمة بتاكل كهربا قد الـ LED 10 مرات!</p></div>
+      <div class="service-card" style="background-image:url('card2.jpg')"><svg class="card-icon" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 14.16V17c0 .55-.45 1-1 1s-1-.45-1-1v-1c-1.1 0-2-.9-2-2v-1.84c-1.19-.53-2-1.74-2-3.16 0-1.93 1.57-3.5 3.5-3.5h1c1.93 0 3.5 1.57 3.5 3.5 0 1.42-.81 2.63-2 3.16V15c0 .55-.45 1-1 1s-1-.45-1-1v-1.16z"/></svg><div class="card-gradient"></div><h3 data-i18n="card2">افصل الفيشة.. متهزّرش! 🔌</h3><p data-i18n="card2Desc">الأجهزة بتسحب كهربا وهي مطفية. شد الفيشة وأنت خارج.</p></div>
+      <div class="service-card" style="background-image:url('card3.jpg')"><svg class="card-icon" viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm0 2a8 8 0 110 16 8 8 0 010-16zm-1 3v6l5 3 .8-1.3-4.3-2.6V7H11z"/></svg><div class="card-gradient"></div><h3 data-i18n="card3">الشمس ببلاش.. استغلها ☀️</h3><p data-i18n="card3Desc">افتح الشبابيك وطفّي النور بالنهار. طاقة ربنا ببلاش يا راجل.</p></div>
+      <div class="service-card" style="background-image:url('card4.jpg')"><svg class="card-icon" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19" stroke="#cfeaff" stroke-width="2" fill="none" stroke-linecap="round"/></svg><div class="card-gradient"></div><h3 data-i18n="card4">اظبط التكييف بلاش تجميد ❄️</h3><p data-i18n="card4Desc">الدرجة 24 ممتازة. كل درجة أقل بتسحب 5% كهربا زيادة.</p></div>
+    </div>
+  </div>
+</section>
+
+
+<div class="part-strip">
+  <button class="part-cta primary" type="button" onclick="enterPart('tracker')" data-i18n="partNextTracker">التالي: المتتبع ⚡</button>
+</div>
+</div><!-- /part-home -->
+
+<div class="part" id="part-tracker" data-part="tracker">
 <!-- TRACKER -->
 <section class="section" id="tracker" style="padding-top:0">
   <div class="wrap">
     <div class="section-head reveal">
       <span class="eyebrow" data-i18n="trackerKicker">المتتبع الذكي</span>
-      <h2 data-i18n="title">⚡ مراقب الطاقة الذكي</h2>
+      <h2 data-i18n="title">⚡ أجهزة بيتك</h2>
       <p data-i18n="trackerSub">ضيف أجهزة بيتك، والنظام يحسب الاستهلاك والفاتورة بالشرائح المصرية ويرسملك كل حاجة.</p>
     </div>
 
@@ -712,14 +916,22 @@ input[type=range].slider::-moz-range-thumb{width:22px;height:22px;border-radius:
     </div>
 
     <div class="ai-card-full reveal">
-      <div style="display:flex;align-items:center;gap:10px"><span style="font-size:22px">🤖</span><div><h3 style="margin:0;font-size:1rem" data-i18n="aiCardTitle">المهندس الذكي</h3><p style="margin:2px 0 0;font-size:.8rem;color:var(--muted)" data-i18n="aiCardSub">تحليل لأجهزتك ونصايح مخصصة</p></div></div>
-      <button id="aiBtn" class="btn-ai" onclick="analyzeWithAI()" data-i18n="aiBtn">نصيحة المهندس الذكي 🤖</button>
+      <div style="display:flex;align-items:center;gap:10px"><span style="font-size:22px">⚡</span><div><h3 style="margin:0;font-size:1rem" data-i18n="aiCardTitle">مساعد التوفير</h3><p style="margin:2px 0 0;font-size:.8rem;color:var(--muted)" data-i18n="aiCardSub">تحليل لأجهزتك ونصايح مخصصة</p></div></div>
+      <button id="aiBtn" class="btn-ai" onclick="analyzeWithAI()" data-i18n="aiBtn">اعرف إزاي توفر ⚡</button>
       <div id="aiResultBox"></div>
-      <a class="btn-sensors-tunnel" href="#room" data-i18n="sensorsBtn">🎛️ الدخول لغرفة التحكم بالسنسورات</a>
+      <button class="btn-sensors-tunnel" type="button" onclick="enterPart('room')" data-i18n="sensorsBtn">🎛️ ادخل غرفة التحكم</button>
     </div>
   </div>
 </section>
 
+
+<div class="part-strip">
+  <button class="part-cta primary" type="button" onclick="enterPart('room')" data-i18n="partNextRoom">التالي: غرفة التحكم 🎛️</button>
+  <button class="part-cta" type="button" onclick="enterPart('home')" data-i18n="partBackHome">الرجوع للرئيسية</button>
+</div>
+</div><!-- /part-tracker -->
+
+<div class="part" id="part-room" data-part="room">
 <!-- 3D CONTROL ROOM -->
 <section class="section" id="room" style="padding-top:0">
   <div class="wrap">
@@ -731,15 +943,19 @@ input[type=range].slider::-moz-range-thumb{width:22px;height:22px;border-radius:
     <div class="room-shell reveal">
       <div class="room-stage">
         <canvas id="roomCanvas"></canvas>
-        <div class="stage-badge"><span>3D · REAL-TIME</span></div>
-        <div class="stage-hint" data-i18n="stageHint">اسحب بالماوس تلف · دوس على غرفة تنوّر</div>
+        <div class="stage-hint" data-i18n="stageHint">اسحب بالماوس تلف البيت · دوس على غرفة تشوف المحاكاة</div>
       </div>
       <div class="room-side">
         <div class="weather-widget">
-          <div class="weather-icon">⛅</div>
+          <div class="weather-icon" id="weatherIcon">⛅</div>
           <div class="weather-info">
-            <h3 data-i18n="locationFull">أبو المطامير، مصر</h3>
-            <p id="liveWeatherText" data-i18n="weatherAdvise">جاري جلب بيانات الطقس...</p>
+            <h3><span id="placeName">جاري تحديد موقعك...</span>
+              <span class="loc-actions">
+                <button class="loc-btn" type="button" onclick="relocalize()" data-i18n="placeLocate">حدد موقعي</button>
+                <a class="loc-btn" id="placeMapLink" href="https://www.openstreetmap.org" target="_blank" rel="noopener" data-i18n="placeMap">الخريطة</a>
+              </span>
+            </h3>
+            <p id="liveWeatherText">جاري جلب بيانات الطقس...</p>
           </div>
           <div class="temp" id="liveTemp">--°C</div>
         </div>
@@ -754,90 +970,31 @@ input[type=range].slider::-moz-range-thumb{width:22px;height:22px;border-radius:
           <div class="room-card" id="card-kidRoom"><div class="light-glow-3d" id="glow-kidRoom"></div><h3 data-i18n="roomKid">الأطفال 🧸</h3><div class="bulb-icon bulb-off" id="bulb-kidRoom">💡</div><div class="room-status status-empty" id="status-kidRoom" data-i18n="empty">خالية</div><button class="btn-toggle-room" onclick="toggleSensor('kidRoom')" data-i18n="toggleSim">محاكاة</button></div>
           <div class="room-card" id="card-kitchen"><div class="light-glow-3d" id="glow-kitchen"></div><h3 data-i18n="roomKitchen">المطبخ 👨‍🍳</h3><div class="bulb-icon bulb-off" id="bulb-kitchen">💡</div><div class="room-status status-empty" id="status-kitchen" data-i18n="empty">خالية</div><button class="btn-toggle-room" onclick="toggleSensor('kitchen')" data-i18n="toggleSim">محاكاة</button></div>
         </div>
-        <div class="terminal-box" id="liveTerminal">
-          <div class="term-header"><span data-i18n="termTitle">سجل الأحداث اللحظي للذكاء الاصطناعي</span><span>[ONLINE]</span></div>
+        <div class="house-summary" id="houseSummary">
+          <h4 data-i18n="sumTitle">حالة البيت دلوقتي</h4>
+          <div class="sum-grid">
+            <div class="sum-cell"><b id="sumLights">1 / 4</b><span data-i18n="sumLights">أنوار شغالة</span></div>
+            <div class="sum-cell"><b id="sumPeople">1</b><span data-i18n="sumPeople">غرف فيها ناس</span></div>
+            <div class="sum-cell"><b id="sumDevices">2</b><span data-i18n="sumDevices">أجهزة شغالة</span></div>
+            <div class="sum-cell"><b id="sumSaving">0</b><span data-i18n="sumSaving">توفير متوقع اليوم</span></div>
+          </div>
         </div>
       </div>
     </div>
-    <div class="person-3d" id="sim-person"></div>
   </div>
 </section>
 
-<!-- MYTHS -->
-<section class="section" id="myths" style="padding-top:0">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="eyebrow" data-i18n="mythsKicker">صح ولا غلط</span>
-      <h2 data-i18n="mythsTitle">خرافات وحقائق 🎭</h2>
-      <p data-i18n="mythsSub">دوس على أي كارت يشوف الحقيقة.</p>
-    </div>
-    <div class="myths-grid reveal">
-      <div class="flip-card" onclick="this.classList.toggle('flipped')"><div class="flip-card-inner">
-        <div class="flip-card-front"><div class="myth-icon">🤔</div><h3 data-i18n="myth1Q">التكييف بيسحب أقل لو سيبته شغال طول اليوم بدل ما تفصله وتشغله؟</h3></div>
-        <div class="flip-card-back"><div class="myth-icon">💡</div><h3 data-i18n="myth1A">غلط!</h3><p data-i18n="myth1Desc">فصله لما تخرج بيوفر كهربا أكتر بكتير من إنك تسيبه شغال عالفاضي.</p></div>
-      </div></div>
-      <div class="flip-card" onclick="this.classList.toggle('flipped')"><div class="flip-card-inner">
-        <div class="flip-card-front"><div class="myth-icon">🤔</div><h3 data-i18n="myth2Q">الأجهزة مش بتسحب كهربا طول ما هي مطفية؟</h3></div>
-        <div class="flip-card-back"><div class="myth-icon">💡</div><h3 data-i18n="myth2A">غلط!</h3><p data-i18n="myth2Desc">طول ما الفيشة محطوطة، في حاجة اسمها Vampire Power بتسحب من العداد.</p></div>
-      </div></div>
-      <div class="flip-card" onclick="this.classList.toggle('flipped')"><div class="flip-card-inner">
-        <div class="flip-card-front"><div class="myth-icon">🤔</div><h3 data-i18n="myth3Q">الـ Screen Saver بيوفر كهربا في الكمبيوتر؟</h3></div>
-        <div class="flip-card-back"><div class="myth-icon">💡</div><h3 data-i18n="myth3A">غلط!</h3><p data-i18n="myth3Desc">الشاشة بتفضل تسحب نفس الطاقة، الأحسن تعمل وضع الـ Sleep.</p></div>
-      </div></div>
-    </div>
-  </div>
-</section>
 
-<!-- HOW IT WORKS -->
-<section class="section" id="how" style="padding-top:0">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="eyebrow" data-i18n="howKicker">إزاي بيشتغل</span>
-      <h2 data-i18n="howTitle">إزاي "المهندس الذكي" بيوفرلك؟</h2>
-    </div>
-    <div class="steps-container reveal">
-      <div class="step-glass-card"><div class="step-num">1</div><h3 data-i18n="step1Title">ضيف أجهزتك 📝</h3><p data-i18n="step1Desc">اختار الأجهزة اللي بتشغلها كل يوم في بيتك، وقولنا بتسيبها شغالة كام ساعة.</p></div>
-      <div class="step-glass-card"><div class="step-num">2</div><h3 data-i18n="step2Title">حلّل استهلاكك 🔍</h3><p data-i18n="step2Desc">النظام هيحسبلك التكلفة التقديرية، ويوريك مين أكتر جهاز بيسحب كهربا.</p></div>
-      <div class="step-glass-card"><div class="step-num">3</div><h3 data-i18n="step3Title">اسأل الذكاء الاصطناعي 🤖</h3><p data-i18n="step3Desc">دوس زرار واحد، والمهندس الذكي هيديك نصايح متفصلة بالمللي على أجهزتك.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- TIPS -->
-<section class="section" id="tips" style="padding-top:0">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="eyebrow" data-i18n="tipsKicker">نصايح سريعة</span>
-      <h2 data-i18n="tipsTitle">نصايح في السريع</h2>
-    </div>
-    <div class="cards-container reveal">
-      <div class="service-card" style="background-image:url('card1.jpg')"><svg class="card-icon" viewBox="0 0 24 24"><path d="M12 2C7.58 2 4 5.58 4 10c0 2.21.9 4.21 2.35 5.65.65.65 1 1.54 1 2.47V19c0 1.1.9 2 2 2h5c1.1 0 2-.9 2-2v-.88c0-.93.35-1.82 1-2.47C19.1 14.21 20 12.21 20 10c0-4.42-3.58-8-8-8zm-1.5 13.5v.5h3v-.5c0-1.1.9-2 2-2v-3.5c0-2.21-1.79-4-4-4s-4 1.79-4 4V13c1.1 0 2 .9 2 2zM9 19h6c.55 0 1 .45 1 1s-.45 1-1 1H9c-.55 0-1-.45-1-1s.45-1 1-1z"/></svg><div class="card-gradient"></div><h3 data-i18n="card1">بدّل لـ LED وإلا... 🤔</h3><p data-i18n="card1Desc">اللمبات القديمة بتاكل كهربا قد الـ LED 10 مرات!</p></div>
-      <div class="service-card" style="background-image:url('card2.jpg')"><svg class="card-icon" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 14.16V17c0 .55-.45 1-1 1s-1-.45-1-1v-1c-1.1 0-2-.9-2-2v-1.84c-1.19-.53-2-1.74-2-3.16 0-1.93 1.57-3.5 3.5-3.5h1c1.93 0 3.5 1.57 3.5 3.5 0 1.42-.81 2.63-2 3.16V15c0 .55-.45 1-1 1s-1-.45-1-1v-1.16z"/></svg><div class="card-gradient"></div><h3 data-i18n="card2">افصل الفيشة.. متهزّرش! 🔌</h3><p data-i18n="card2Desc">الأجهزة بتسحب كهربا وهي مطفية. شد الفيشة وأنت خارج.</p></div>
-      <div class="service-card" style="background-image:url('card3.jpg')"><svg class="card-icon" viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm0 2a8 8 0 110 16 8 8 0 010-16zm-1 3v6l5 3 .8-1.3-4.3-2.6V7H11z"/></svg><div class="card-gradient"></div><h3 data-i18n="card3">الشمس ببلاش.. استغلها ☀️</h3><p data-i18n="card3Desc">افتح الشبابيك وطفّي النور بالنهار. طاقة ربنا ببلاش يا راجل.</p></div>
-      <div class="service-card" style="background-image:url('card4.jpg')"><svg class="card-icon" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19" stroke="#cfeaff" stroke-width="2" fill="none" stroke-linecap="round"/></svg><div class="card-gradient"></div><h3 data-i18n="card4">اظبط التكييف بلاش تجميد ❄️</h3><p data-i18n="card4Desc">الدرجة 24 ممتازة. كل درجة أقل بتسحب 5% كهربا زيادة.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ROADMAP -->
-<section class="section" id="roadmap" style="padding-top:0">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="eyebrow" data-i18n="roadmapKicker">اللي جاي</span>
-      <h2 data-i18n="roadmapTitle">خريطة الطريق للمشروع 🗺️</h2>
-    </div>
-    <div class="timeline reveal">
-      <div class="timeline-item"><h3 data-i18n="road1Title">تطبيق الموبايل 📱</h3><p data-i18n="road1Desc">إطلاق تطبيق رسمي للأندرويد والـ iOS للتحكم في استهلاكك من أي مكان.</p></div>
-      <div class="timeline-item"><h3 data-i18n="road2Title">التكامل مع الطاقة الشمسية ☀️</h3><p data-i18n="road2Desc">حساب التوفير المباشر عند ربط النظام بألواح الطاقة الشمسية المنزلية.</p></div>
-      <div class="timeline-item"><h3 data-i18n="road3Title">التحكم الصوتي 🎙️</h3><p data-i18n="road3Desc">أوامر صوتية للذكاء الاصطناعي لتشغيل وإطفاء الأجهزة تلقائياً.</p></div>
-    </div>
-  </div>
-</section>
+<div class="part-strip">
+  <button class="part-cta" type="button" onclick="enterPart('tracker')" data-i18n="partNextTracker">التالي: المتتبع ⚡</button>
+  <button class="part-cta" type="button" onclick="enterPart('home')" data-i18n="partBackHome">الرجوع للرئيسية</button>
+</div>
+</div><!-- /part-room -->
 
 <footer class="footer">
   <div class="wrap">
     <div class="footer-brand"><span>⚡</span> مراقب الطاقة الذكي</div>
-    <p data-i18n="footerLine">منصة عربية لتوفير الطاقة بالذكاء الاصطناعي · نسخة تجريبية</p>
+    <p data-i18n="footerLine">منصة عربية لتوفير الطاقة · نسخة تجريبية</p>
     <div class="made">
       <div class="lbl">DEVELOPED BY</div>
       <div class="dev-badge">Radwan Mohamed</div>
@@ -849,8 +1006,10 @@ input[type=range].slider::-moz-range-thumb{width:22px;height:22px;border-radius:
 <div class="menu-overlay" id="menuOverlay" onclick="toggleMenu()"></div>
 <nav id="sideMenu" class="side-menu">
   <a href="javascript:void(0)" class="menu-link" onclick="toggleMenu(); showGuide();">📖 <span data-i18n="menuGuide">دليل الاستخدام</span></a>
-  <a href="#calc" class="menu-link" onclick="toggleMenu()">⚡ <span data-i18n="menuTracker">المتتبع الذكي</span></a>
-  <a href="#room" class="menu-link" onclick="toggleMenu()">🎛️ <span data-i18n="menuSensors">غرفة التحكم</span></a>
+  <a href="javascript:void(0)" class="menu-link" onclick="toggleMenu(); enterPart('home')">🏠 <span data-i18n="navHome">الرئيسية</span></a>
+  <a href="javascript:void(0)" class="menu-link" onclick="toggleMenu(); enterPart('tracker')">⚡ <span data-i18n="menuTracker">المتتبع</span></a>
+  <a href="javascript:void(0)" class="menu-link" onclick="toggleMenu(); enterPart('room')">🎛️ <span data-i18n="menuSensors">غرفة التحكم</span></a>
+  <a href="javascript:void(0)" class="menu-link" onclick="toggleMenu(); toggleChat()">💬 <span data-i18n="navAssistant">المساعد</span></a>
   <a href="javascript:void(0)" class="menu-link" onclick="toggleMenu(); toggleLanguage();">🌐 <span data-i18n="menuLang">تغيير اللغة</span></a>
 </nav>
 
@@ -863,6 +1022,7 @@ input[type=range].slider::-moz-range-thumb{width:22px;height:22px;border-radius:
       <li><span>2️⃣</span> <span><strong data-i18n="guideStep2Title">المساعد الذكي (نور):</strong> <span data-i18n="guideStep2Desc">اضغط على زر "نصيحة المساعد الذكي" لتحليل استهلاكك، أو افتح المحادثة في الأسفل لطرح أي سؤال.</span></span></li>
       <li><span>3️⃣</span> <span><strong data-i18n="guideStep3Title">غرفة التحكم 3D:</strong> <span data-i18n="guideStep3Desc">انتقل لغرفة السنسورات لمحاكاة وجود أشخاص في الغرف، ولاحظ كيف يقوم النظام بإطفاء الأنوار تلقائياً لتوفير الطاقة.</span></span></li>
       <li><span>4️⃣</span> <span><strong data-i18n="guideStep4Title">حفظ البيانات:</strong> <span data-i18n="guideStep4Desc">النظام يحفظ أجهزتك المضافة تلقائياً في المتصفح، فلن تفقدها عند العودة مرة أخرى.</span></span></li>
+      <li><span>5️⃣</span> <span><strong data-i18n="guideStep5Title">المساعد والتحكم الصوتي:</strong> <span data-i18n="guideStep5Desc">اسأل المساعد من زرار «المساعد»، أو دوس 🎙️ وقول: «افتح المتتبع»، «قفل نور المطبخ»، «فاتورتي كام»، «ضيف تكييف 1200 وات 8 ساعات».</span></span></li>
     </ul>
   </div>
 </div>
@@ -871,25 +1031,25 @@ input[type=range].slider::-moz-range-thumb{width:22px;height:22px;border-radius:
   <a href="https://docs.google.com/forms/d/e/1FAIpQLSeaafj6FHVHlB1XWZ0a1MG8gU8n_Dp6smn8I4kO_dCYN3mJBw/viewform?usp=sf_link" target="_blank" rel="noopener" class="btn-rounded-glass" id="feedbackBtn">💬 رأيك يهمنا</a>
 </div>
 
-<div id="nour-robot" class="cute-robot" onclick="interactWithRobot()" title="نور" style="position:fixed;bottom:20px;right:20px;width:86px;height:86px;z-index:1450;display:grid;place-items:center">
-  <canvas id="robotCanvas" style="width:100%;height:100%;display:block"></canvas>
-</div>
-
 <div class="chat-widget" id="chatWidget">
-  <div class="chat-widget-header">
-    <span data-i18n="chatTitle">💬 المهندس الذكي</span>
-    <div>
-      <button id="ttsToggleBtn" onclick="toggleTTS()" title="صوت الروبوت">🔊</button>
-      <button class="close-chat" onclick="toggleChat()" style="margin-inline-start:8px">✖</button>
+  <div class="chat-head">
+    <div class="chat-id">
+      <span class="chat-avatar" aria-hidden="true">ن</span>
+      <div><b data-i18n="chatTitle">مساعد التوفير</b><small data-i18n="chatStatus">بيجاوب من بيانات أجهزتك</small></div>
+    </div>
+    <div class="chat-head-actions">
+      <button id="ttsToggleBtn" onclick="toggleTTS()" title="الصوت">🔊</button>
+      <button onclick="toggleChat()" title="إغلاق">✕</button>
     </div>
   </div>
   <div id="chatDisplay" class="chat-widget-body">
-    <div class="msg bot" id="chatWelcomeMsg">أهلاً بحضرتك. أنا المساعد الذكي، إزاي أقدر أساعدك في توفير الكهربا النهارده؟</div>
+    <div class="msg-row bot"><span class="msg-avatar" aria-hidden="true">ن</span><div class="msg bot" id="chatWelcomeMsg">أهلاً بيك. أنا مساعد التوفير، أقدر أقولك فاتورتك التقديرية، أكتر جهاز بيسحب عندك، وتوفر إزاي.</div></div>
   </div>
+  <div class="chat-chips" id="chatChips"></div>
   <div class="chat-input">
-    <input type="text" id="chatInput" placeholder="اسأل أي حاجة في دماغك..." data-i18n-placeholder="chatPlaceholder" onkeypress="if(event.key==='Enter') sendChat()">
-    <button id="micBtn" onclick="startVoiceRecognition()" title="تحدث مع نور">🎤</button>
-    <button onclick="sendChat()">➤</button>
+    <button id="micBtn" onclick="startVoiceRecognition()" title="اتكلم">🎤</button>
+    <input type="text" id="chatInput" placeholder="اسأل أي حاجة..." data-i18n-placeholder="chatPlaceholder" onkeypress="if(event.key==='Enter') sendChat()">
+    <button class="send" onclick="sendChat()" title="إرسال">➤</button>
   </div>
 </div>
 
@@ -932,26 +1092,79 @@ input[type=range].slider::-moz-range-thumb{width:22px;height:22px;border-radius:
             if (sl) sl.style.backgroundSize = (((bill - 100) / 4900) * 100) + '% 100%';
         }
 
-        function scrollToSection(id) {
-            const el = document.getElementById(id);
-            if (!el) return;
-            const top = el.getBoundingClientRect().top + window.pageYOffset - 70;
-            window.scrollTo({ top: top, behavior: 'smooth' });
-            if (window.__room3dWake) window.__room3dWake();
-        }
-        function enterTunnel() { scrollToSection('tracker'); }
-        function exitToMain() { scrollToSection('hero'); }
-        function enterSensorsTunnel() { scrollToSection('room'); }
-        function exitSensorsTunnel() { scrollToSection('tracker'); }
+        /* ---------------- 3 أجزاء + أنيميشن النفق ---------------- */
+        const PART_IDS = { home: 'part-home', tracker: 'part-tracker', room: 'part-room' };
+        let currentPart = 'home';
+        let tunnelBusy = false;
 
-        function toggleChat() {
+        function partFromHash() {
+            const h = (location.hash || '').replace('#', '');
+            if (h === 'tracker' || h === 'calc') return 'tracker';
+            if (h === 'room') return 'room';
+            return 'home';
+        }
+        function playTunnel() {
+            const fx = document.getElementById('tunnelFx');
+            if (!fx) return;
+            fx.innerHTML = '<div class="core"></div>';
+            for (let i = 0; i < 12; i++) {
+                const r = document.createElement('div');
+                r.className = 'ring';
+                r.style.animationDelay = (i * 42) + 'ms';
+                fx.appendChild(r);
+            }
+            fx.classList.add('on');
+            setTimeout(() => { fx.classList.remove('on'); fx.innerHTML = ''; }, 1150);
+        }
+        function afterPartSwap(key) {
+            document.querySelectorAll('.nav-parts button').forEach(b => b.classList.toggle('on', b.dataset.part === key));
+            document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+            if (key === 'room' && window.__room3dWake) setTimeout(() => window.__room3dWake(), 80);
+            if (key === 'tracker' && typeof updateUI === 'function') updateUI();
+            if (key === 'home' && typeof updateHeroPanel === 'function') updateHeroPanel();
+        }
+        function showPart(key, opts) {
+            opts = opts || {};
+            const next = PART_IDS[key] ? key : 'home';
+            const nextEl = document.getElementById(PART_IDS[next]);
+            if (!nextEl) return;
+            if (next === currentPart && !opts.force) { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+            if (tunnelBusy && !opts.instant) return;
+            if (opts.instant) {
+                document.querySelectorAll('.part').forEach(p => p.classList.remove('active', 'tunnel-in', 'tunnel-out'));
+                nextEl.classList.add('active');
+                currentPart = next;
+                afterPartSwap(next);
+                return;
+            }
+            const prevEl = document.getElementById(PART_IDS[currentPart]);
+            tunnelBusy = true;
+            playTunnel();
+            if (prevEl && prevEl !== nextEl) prevEl.classList.add('tunnel-out');
+            setTimeout(() => {
+                document.querySelectorAll('.part').forEach(p => p.classList.remove('active', 'tunnel-in', 'tunnel-out'));
+                nextEl.classList.add('active', 'tunnel-in');
+                window.scrollTo(0, 0);
+                currentPart = next;
+                try { history.replaceState(null, '', '#' + next); } catch (e) { }
+                afterPartSwap(next);
+                setTimeout(() => { nextEl.classList.remove('tunnel-in'); tunnelBusy = false; }, 880);
+            }, 470);
+        }
+        function enterPart(key) { showPart(key); }
+        window.addEventListener('hashchange', () => showPart(partFromHash()));
+
+
+        function toggleChat(force) {
             const widget = document.getElementById('chatWidget');
-            const robot = document.getElementById('nour-robot');
-            widget.classList.toggle('active');
-            if (widget.classList.contains('active')) {
-                robot.style.opacity = '0'; robot.style.pointerEvents = 'none';
-            } else {
-                robot.style.opacity = '1'; robot.style.pointerEvents = 'all';
+            if (!widget) return;
+            const open = typeof force === 'boolean' ? force : !widget.classList.contains('active');
+            widget.classList.toggle('active', open);
+            const btn = document.getElementById('chatNavBtn');
+            if (btn) btn.classList.toggle('on', open);
+            if (open) {
+                const body = document.getElementById('chatDisplay');
+                if (body) body.scrollTop = body.scrollHeight;
             }
         }
 
@@ -998,20 +1211,62 @@ input[type=range].slider::-moz-range-thumb{width:22px;height:22px;border-radius:
         let timeMultiplier = 1; 
         
         /* ============================================================
-           مفتاح Groq: الصق مفتاحك الجديد هنا بعد ما تعمل revoke للقديم من console.groq.com
-           const GROQ_API_KEY = "gsk_...";
-           لو سايبه فاضي: المساعد بيشتغل بوضع محلي (ردود جاهزة من بيانات أجهزتك)
-           ومش بيبعت أي حاجة على النت. متحطّش مفتاح في ريبو public تاني.
+           إعدادات الربط — Firebase ومفتاح الـAI
+           المفتاح مبقاش موجود في الكود ولا في الريبو.
+           لما تجهز Firebase (بعد التعديلات دي):
+             1) حط بيانات المشروع في SEM_CONFIG.firebase.config وخلي enabled = true
+             2) خزّن المفتاح في Firestore في المستند settings/ai داخل حقل groqKey
+             3) خلي SEM_CONFIG.ai.remoteKey.enabled = true
+           وقتها المفتاح بيتقرأ وقت التشغيل من Firestore، والموقع والتطبيق يستخدموا نفس المستند.
+           للتجربة السريعة من الكونسول: setSemAiKey('gsk_...')
            ============================================================ */
-        const GROQ_API_KEY = "";
-        const API_KEY = GROQ_API_KEY;
-        const AI_ONLINE = () => GROQ_API_KEY.trim().length > 10;
+        const SEM_CONFIG = {
+            ai: {
+                provider: 'groq',
+                model: 'llama-3.3-70b-versatile',
+                remoteKey: { enabled: false, doc: 'settings/ai', field: 'groqKey' },
+                localKey: 'sem_ai_key_v2'
+            },
+            firebase: {
+                enabled: false,
+                config: { apiKey: '', authDomain: '', projectId: '', storageBucket: '', messagingSenderId: '', appId: '' },
+                collections: { devices: 'devices', rooms: 'rooms', events: 'events' }
+            },
+            voice: { enabled: true, lang: 'ar-EG' }
+        };
+        let AI_KEY = '';
+        const AI_ONLINE = () => String(AI_KEY || '').trim().length > 10;
+        window.SEM_CONFIG = SEM_CONFIG;
+        window.setSemAiKey = function (k) {
+            AI_KEY = String(k || '').trim();
+            try { localStorage.setItem(SEM_CONFIG.ai.localKey, AI_KEY); } catch (e) { }
+            return AI_ONLINE();
+        };
+        async function loadAiKey() {
+            try { const local = localStorage.getItem(SEM_CONFIG.ai.localKey); if (local) AI_KEY = local; } catch (e) { }
+            if (!SEM_CONFIG.ai.remoteKey.enabled) return;
+            const pid = SEM_CONFIG.firebase.config.projectId;
+            if (!pid) return;
+            try {
+                const url = 'https://firestore.googleapis.com/v1/projects/' + pid + '/databases/(default)/documents/' + SEM_CONFIG.ai.remoteKey.doc;
+                const r = await fetch(url);
+                const j = await r.json();
+                const f = j && j.fields && j.fields[SEM_CONFIG.ai.remoteKey.field];
+                if (f && f.stringValue) AI_KEY = f.stringValue;
+            } catch (e) { console.warn('remote key load failed', e); }
+        }
+        /* نقطة الربط مع Firebase: بتتنادى بعد أي تغيير في الأجهزة. دلوقتي لا تعمل شيء. */
+        function syncCloud() {
+            if (!SEM_CONFIG.firebase.enabled) return;
+            /* TODO لما تجهز Firebase: اكتب المستند في collections.devices بنفس شكل devices */
+        }
         const chartColors = ['#38bdf8', '#ef4444', '#10b981', '#f59e0b', '#8b5cf6', '#ec4899', '#06b6d4', '#14b8a6', '#f43f5e', '#6366f1'];
+['#38bdf8', '#ef4444', '#10b981', '#f59e0b', '#8b5cf6', '#ec4899', '#06b6d4', '#14b8a6', '#f43f5e', '#6366f1'];
 
         const translations = {
             ar: {
-                heroTitle: "الحل في ايدك انت 💡", heroSub: "أول منصة عربية ذكية لمراقبة وتوفير الطاقة بالذكاء الاصطناعي", heroBtn: "⚡ تعالا نوفر",
-                stat1: "ذكاء اصطناعي لتحليل استهلاكك", stat2: "جهاز منزلي مدعوم في النظام", stat3: "مراقبة وتنبيهات ذكية لحظية",
+                heroTitle: "الحل في ايدك انت 💡", heroSub: "منصة عربية لمراقبة استهلاك بيتك وتوفير فاتورتك", heroBtn: "⚡ تعالا نوفر",
+                stat1: "تحليل دقيق لاستهلاك أجهزتك", stat2: "جهاز منزلي مدعوم في النظام", stat3: "مراقبة وتنبيهات ذكية لحظية",
                 egyptTitleMain: "تأثيرك على مصر 🇪🇬", egyptTextMain: "بتوفيرك للطاقة، أنت بتساهم بشكل مباشر في تخفيف الأحمال عن الشبكة القومية للكهرباء، وتقليل الانقطاعات، وتوفير الغاز الطبيعي لبلدنا عشان اقتصادنا يكبر وندعم شبكتنا في كل المحافظات!",
                 ecoTitleMain: "تأثيرك على الكوكب 🌍", ecoTextMain: "لو 1000 شخص استخدموا الموقع وظبطوا استهلاكهم، هنوفر زراعة 5000 شجرة ونقلل انبعاثات الكربون الضارة بمقدار 50 طن سنوياً!",
                 mythsTitle: "خرافات وحقائق 🎭", 
@@ -1023,9 +1278,9 @@ input[type=range].slider::-moz-range-thumb{width:22px;height:22px;border-radius:
                 road2Title: "التكامل مع الطاقة الشمسية ☀️", road2Desc: "حساب التوفير المباشر عند ربط النظام بألواح الطاقة الشمسية المنزلية.",
                 road3Title: "التحكم الصوتي 🎙️", road3Desc: "أوامر صوتية للذكاء الاصطناعي لتشغيل وإطفاء الأجهزة تلقائياً.",
                 roiTitle: "فاتورتك الحالية كام تقريباً؟", roiDesc: "اسحب المؤشر وشوف المهندس الذكي هيوفرلك كام شهرياً", roiSave: "هنوفرلك حوالي: ",
-                howTitle: "إزاي المهندس الذكي بيوفرلك؟", step1Title: "ضيف أجهزتك 📝", step1Desc: "اختار الأجهزة اللي بتشغلها كل يوم في بيتك، وقولنا بتسيبها شغالة كام ساعة.", step2Title: "حلّل استهلاكك 🔍", step2Desc: "النظام هيحسبلك التكلفة التقديرية، ويوريك مين أكتر جهاز بيسحب كهربا.", step3Title: "اسأل الذكاء الاصطناعي 🤖", step3Desc: "دوس زرار واحد، والمهندس الذكي هيديك نصايح متفصلة بالمللي على أجهزتك.",
+                howTitle: "إزاي المهندس الذكي بيوفرلك؟", step1Title: "ضيف أجهزتك 📝", step1Desc: "اختار الأجهزة اللي بتشغلها كل يوم في بيتك، وقولنا بتسيبها شغالة كام ساعة.", step2Title: "حلّل استهلاكك 🔍", step2Desc: "النظام هيحسبلك التكلفة التقديرية، ويوريك مين أكتر جهاز بيسحب كهربا.", step3Title: "اسأل المساعد 💬", step3Desc: "دوس زرار واحد، والمساعد هيديك نصايح متفصلة على أجهزتك.",
                 tipsTitle: "نصايح في السريع", card1: "بدّل لـ LED وإلا... 🤔", card1Desc: "اللمبات القديمة بتاكل كهربا قد الـ LED 10 مرات!", card2: "افصل الفيشة.. متهزّرش! 🔌", card2Desc: "الأجهزة بتسحب كهربا وهي مطفية. شد الفيشة وأنت خارج.", card3: "الشمس ببلاش.. استغلها ☀️", card3Desc: "افتح الشبابيك وطفّي النور بالنهار. طاقة ربنا ببلاش يا راجل.", card4: "اظبط التكييف بلاش تجميد ❄️", card4Desc: "الدرجة 24 ممتازة. كل درجة أقل بتسحب 5% كهربا زيادة.",
-                title: "⚡ مراقب الطاقة الذكي", totalDevices: "عدد الأجهزة", highestDevice: "الأعلى استهلاكاً", totalKwh: "الاستهلاك (kWh)", totalCost: "التكلفة التقديرية", currency: "ج.م",
+                title: "⚡ أجهزة بيتك", totalDevices: "عدد الأجهزة", highestDevice: "الأعلى استهلاكاً", totalKwh: "الاستهلاك (kWh)", totalCost: "التكلفة التقديرية", currency: "ج.م",
                 sysOnline: "النظام متصل", location: "أبو المطامير، مصر", tabDaily: "يومي", tabMonthly: "شهري", tabYearly: "سنوي",
                 ecoScore: "البصمة الخضراء 🌿", ecoDesc1: "استهلاكك ممتاز", ecoDesc2: "استهلاكك متوسط", ecoDesc3: "استهلاكك عالي، محتاج توفر!",
                 budgetTitle: "مراقب الميزانية 💰", budgetSafe: "في السليم", budgetWarning: "قربت تعدي الميزانية!", budgetDanger: "عديت الميزانية! 🚨",
@@ -1036,7 +1291,7 @@ input[type=range].slider::-moz-range-thumb{width:22px;height:22px;border-radius:
                 presetAcFresh: "تكييف فريش 1.5 حصان", presetAcLg: "تكييف LG إنفرتر 2.25 حصان", presetAcUnion: "تكييف يونيون إير 3 حصان", presetFridgeKiriazi: "ثلاجة كريازي", presetWasherToshiba: "غسالة توشيبا فول أوتوماتيك", presetHeaterZanussi: "سخان زانوسي", presetSpaceHeater: "دفاية كهربائية", presetKettle: "غلاية مياه (كاتل)", presetIron: "مكواة", presetMicrowave: "ميكروويف", presetOven: "فرن كهربائي", presetAirFryer: "قلاية هوائية", presetBlenderNouval: "خلاط نوفال", presetVacuum: "مكنسة كهربائية", presetTvSamsung: "شاشة سامسونج سمارت", presetFanTornado: "مروحة تورنيدو", presetPc: "كمبيوتر مكتبي", presetLaptop: "لاب توب", presetConsole: "بلايستيشن / إكس بوكس", presetRouter: "راوتر إنترنت", presetCharger: "شاحن موبايل", presetLed: "لمبة ليد", presetHairDryer: "سيشوار",
                 nameLabel: "الاسم", namePlaceholder: "مثال: تكييف", wattLabel: "الواط (W)", wattPlaceholder: "القدرة", hoursLabel: "الساعات", frequencyLabel: "المعدل", freqDaily: "يومياً", freqWeekly: "أسبوعياً", freqMonthly: "شهرياً", addBtn: "إضافة", listTitle: "القائمة",
                 chart1Title: "توزيع الاستهلاك (kWh)", chart2Title: "تكلفة كل جهاز (ج.م)", chart3Title: "المقارنة بالشهر السابق 📉",
-                aiBtn: "نصيحة المهندس الذكي 🤖", chatTitle: "💬 المهندس الذكي", chatWelcome: "أهلاً بحضرتك. أنا المساعد الذكي، إزاي أقدر أساعدك في توفير الكهربا النهارده؟", heroChatBtn: "اسأل المهندس 💬", chatPlaceholder: "اسأل أي حاجة في دماغك...", chatSend: "إرسال", feedbackText: "💬 رأيك يهمنا", backToMain: "الرجوع للقائمة الرئيسية", sensorsBtn: "🎛️ الدخول لغرفة التحكم بالسنسورات", sensorsTitle: "🎛️ غرفة التحكم الذكية", backToTracker: "⬅ الرجوع للمتتبع الذكي",
+                aiBtn: "اعرف إزاي توفر ⚡", chatTitle: "مساعد التوفير", chatWelcome: "أهلاً بحضرتك. أنا المساعد الذكي، إزاي أقدر أساعدك في توفير الكهربا النهارده؟", heroChatBtn: "اسأل المهندس 💬", chatPlaceholder: "اسأل أي حاجة في دماغك...", chatSend: "إرسال", feedbackText: "💬 رأيك يهمنا", backToMain: "الرجوع للقائمة الرئيسية", sensorsBtn: "🎛️ الدخول لغرفة التحكم بالسنسورات", sensorsTitle: "🎛️ غرفة التحكم الذكية", backToTracker: "⬅ الرجوع للمتتبع الذكي",
                 locationFull: "أبو المطامير، مصر", weatherAdvise: "الجو ممتاز، افتح الشبابيك ووفر التكييف!",
                 routSleep: "وضع النوم", routLeave: "مغادرة المنزل", routCinema: "وضع السينما",
                 termTitle: "سجل الأحداث اللحظي للذكاء الاصطناعي",
@@ -1049,16 +1304,16 @@ input[type=range].slider::-moz-range-thumb{width:22px;height:22px;border-radius:
                 mobileAppSoon: "📱 تطبيق الموبايل (قريباً)", promptTurnOff: "نعم، اقفله", promptLeaveOn: "لا، سيبه شغال"
             },
             en: {
-                heroTitle: "The Solution is in Your Hands 💡", heroSub: "The first Smart Arab Platform for AI Energy Saving", heroBtn: "⚡ Let's Save",
-                stat1: "AI-Powered Consumption Analysis", stat2: "Home Appliances Supported", stat3: "Real-time Smart Monitoring",
+                heroTitle: "The Solution is in Your Hands 💡", heroSub: "An Arabic platform to track your home usage and cut your bill", heroBtn: "⚡ Let's Save",
+                stat1: "Accurate usage analysis", stat2: "Home Appliances Supported", stat3: "Real-time Smart Monitoring",
                 egyptTitleMain: "Your Impact on Egypt 🇪🇬", egyptTextMain: "By saving energy, you directly help reduce the load on the national power grid, prevent power cuts, and save natural gas to boost our Egyptian economy!",
                 ecoTitleMain: "Your Eco Impact 🌍", ecoTextMain: "If 1000 users optimize their consumption, we save 5000 trees and reduce CO2 emissions by 50 tons yearly!",
                 mythsTitle: "Myths vs Facts 🎭", myth1Q: "Leaving AC on all day uses less power?", myth1A: "False!", myth1Desc: "Turning it off when leaving saves much more energy.", myth2Q: "Appliances don't use power when turned off?", myth2A: "False!", myth2Desc: "Plugged in devices drain 'Vampire Power'.", myth3Q: "Screen savers save computer energy?", myth3A: "False!", myth3Desc: "They use the same power. Sleep mode is better.",
                 roadmapTitle: "Project Roadmap 🗺️", road1Title: "Mobile App 📱", road1Desc: "Launch official iOS/Android apps for remote control.", road2Title: "Solar Integration ☀️", road2Desc: "Direct savings calculation with home solar panels.", road3Title: "Voice Control 🎙️", road3Desc: "AI voice commands to turn devices on/off automatically.",
                 roiTitle: "What's your estimated current bill?", roiDesc: "Drag the slider to see how much Smart Engineer can save you", roiSave: "Estimated Savings: ",
-                howTitle: "How does Smart Engineer save you money?", step1Title: "Add Devices 📝", step1Desc: "Select the appliances you use daily and their average running hours.", step2Title: "Analyze Usage 🔍", step2Desc: "The system calculates estimated costs and highlights high consumers.", step3Title: "Ask AI 🤖", step3Desc: "Click a button to get personalized tips from our Smart Engineer.",
+                howTitle: "How does Smart Engineer save you money?", step1Title: "Add Devices 📝", step1Desc: "Select the appliances you use daily and their average running hours.", step2Title: "Analyze Usage 🔍", step2Desc: "The system calculates estimated costs and highlights high consumers.", step3Title: "Ask the assistant 💬", step3Desc: "One click and the assistant gives tips for your own devices.",
                 tipsTitle: "Quick Tips", card1: "Switch to LED... or else🤔", card1Desc: "Old bulbs use 10x more power than LED. Switch & Save.", card2: "Unplug it... Seriously!🔌", card2Desc: "Turned off devices still pull 'Vampire Power'. Unplug them.", card3: "Sun is Free... Use it☀️", card3Desc: "Bright day? Open windows & turn off lights. God's power is free.", card4: "AC at 24C... Don't freeze❄️", card4Desc: "Ideal temp is 24C. Each degree lower adds 5% cost.",
-                title: "⚡ Smart Energy Monitor", totalDevices: "Total Devices", highestDevice: "Top Consumer", totalKwh: "Consumption (kWh)", totalCost: "Est. Cost", currency: "EGP",
+                title: "⚡ Your devices", totalDevices: "Total Devices", highestDevice: "Top Consumer", totalKwh: "Consumption (kWh)", totalCost: "Est. Cost", currency: "EGP",
                 sysOnline: "System Online", location: "Abu Al Matamir, EG", tabDaily: "Daily", tabMonthly: "Monthly", tabYearly: "Yearly",
                 ecoScore: "Eco-Score 🌿", ecoDesc1: "Excellent Efficiency", ecoDesc2: "Average Consumption", ecoDesc3: "High Usage, Needs saving!",
                 budgetTitle: "Budget Goal 💰", budgetSafe: "On Track", budgetWarning: "Nearing Limit!", budgetDanger: "Budget Exceeded! 🚨",
@@ -1069,7 +1324,7 @@ input[type=range].slider::-moz-range-thumb{width:22px;height:22px;border-radius:
                 presetAcFresh: "Fresh AC 1.5 HP", presetAcLg: "LG Inverter AC 2.25 HP", presetAcUnion: "Unionaire AC 3 HP", presetFridgeKiriazi: "Kiriazi Refrigerator", presetWasherToshiba: "Toshiba Washing Machine", presetHeaterZanussi: "Zanussi Water Heater", presetSpaceHeater: "Space Heater", presetKettle: "Electric Kettle", presetIron: "Iron", presetMicrowave: "Microwave", presetOven: "Electric Oven", presetAirFryer: "Air Fryer", presetBlenderNouval: "Nouval Blender", presetVacuum: "Vacuum Cleaner", presetTvSamsung: "Samsung Smart TV", presetFanTornado: "Tornado Fan", presetPc: "Desktop PC", presetLaptop: "Laptop", presetConsole: "Gaming Console", presetRouter: "Internet Router", presetCharger: "Mobile Charger", presetLed: "LED Bulb", presetHairDryer: "Hair Dryer",
                 nameLabel: "Name", namePlaceholder: "e.g. AC", wattLabel: "Watt (W)", wattPlaceholder: "Power", hoursLabel: "Hours", frequencyLabel: "Frequency", freqDaily: "Daily", freqWeekly: "Weekly", freqMonthly: "Monthly", addBtn: "Add", listTitle: "Device List",
                 chart1Title: "Consumption Share (kWh)", chart2Title: "Cost per Device (EGP)", chart3Title: "Previous Month Comparison 📉",
-                aiBtn: "Smart Engineer Tips 🤖", chatTitle: "💬 Smart Engineer", chatWelcome: "Welcome. I am your Smart Assistant. How can I help you save energy today?", heroChatBtn: "Ask Engineer 💬", chatPlaceholder: "Ask anything...", chatSend: "Send", feedbackText: "💬 Feedback", backToMain: "Back to Main Menu", sensorsBtn: "🎛️ Enter Sensors Control Room", sensorsTitle: "🎛️ Smart Control Room", backToTracker: "⬅ Back to Smart Tracker",
+                aiBtn: "How can I save? ⚡", chatTitle: "Savings assistant", chatWelcome: "Welcome. I am your Smart Assistant. How can I help you save energy today?", heroChatBtn: "Ask Engineer 💬", chatPlaceholder: "Ask anything...", chatSend: "Send", feedbackText: "💬 Feedback", backToMain: "Back to Main Menu", sensorsBtn: "🎛️ Enter Sensors Control Room", sensorsTitle: "🎛️ Smart Control Room", backToTracker: "⬅ Back to Smart Tracker",
                 locationFull: "Abu Al Matamir, EG", weatherAdvise: "Weather is great! Open windows, save AC power.",
                 routSleep: "Sleep Mode", routLeave: "Leave Home", routCinema: "Cinema Mode",
                 termTitle: "AI Live Event Terminal",
@@ -1123,27 +1378,24 @@ input[type=range].slider::-moz-range-thumb{width:22px;height:22px;border-radius:
 
         function toggleLanguage() {
             currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            document.documentElement.lang = currentLang;
             document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
-            document.getElementById('langBtnGlobal').innerText = currentLang === 'ar' ? 'English' : 'عربي';
-            let secondaryBtn = document.getElementById('langBtn');
-            if(secondaryBtn) secondaryBtn.innerText = currentLang === 'ar' ? 'English' : 'عربي';
-            document.getElementById('feedbackBtn').innerHTML = translations[currentLang].feedbackText;
-            document.getElementById('chatWelcomeMsg').innerText = translations[currentLang].chatWelcome;
+            const lg = document.getElementById('langBtnGlobal');
+            if (lg) lg.innerText = currentLang === 'ar' ? 'English' : 'عربي';
+            const fb = document.getElementById('feedbackBtn');
+            if (fb) fb.innerHTML = translations[currentLang].feedbackText;
             document.querySelectorAll('[data-i18n]').forEach(el => {
-                if (translations[currentLang][el.getAttribute('data-i18n')]) {
-                    el.innerHTML = translations[currentLang][el.getAttribute('data-i18n')];
-                }
+                const k = el.getAttribute('data-i18n');
+                if (translations[currentLang][k] !== undefined) el.innerHTML = translations[currentLang][k];
             });
             document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
-                el.placeholder = translations[currentLang][el.getAttribute('data-i18n-placeholder')];
+                const k = el.getAttribute('data-i18n-placeholder');
+                if (translations[currentLang][k] !== undefined) el.placeholder = translations[currentLang][k];
             });
-            for (let key in rooms) {
-                let statusEl = document.getElementById(rooms[key].statusId);
-                if(rooms[key].hasPeople) statusEl.innerText = translations[currentLang].presence;
-                else statusEl.innerText = translations[currentLang].empty;
-            }
-            chatHistory = []; 
-            updateUI();
+            const chip = document.getElementById('userChipName');
+            if (chip && (chip.innerText === 'ضيف' || chip.innerText === 'Guest')) chip.innerText = currentLang === 'ar' ? 'ضيف' : 'Guest';
+            chatHistory = [];
+            if (window.__onLangChange) window.__onLangChange();
         }
 
         function setTimeFrame(frame) {
@@ -1230,7 +1482,8 @@ input[type=range].slider::-moz-range-thumb{width:22px;height:22px;border-radius:
         }
 
         function saveDevicesToStorage() {
-            localStorage.setItem('smartEnergyDevices', JSON.stringify(devices));
+            try { localStorage.setItem('smartEnergyDevices', JSON.stringify(devices)); } catch (e) { }
+            if (typeof syncCloud === 'function') syncCloud();
         }
 
         function loadDevicesFromStorage() {
@@ -1431,7 +1684,7 @@ input[type=range].slider::-moz-range-thumb{width:22px;height:22px;border-radius:
             }
             try {
                 let messagesData = Array.isArray(inputData) ? inputData : [{ role: 'user', content: inputData }];
-                const response = await fetch('https://api.groq.com/openai/v1/chat/completions', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + API_KEY }, body: JSON.stringify({ model: 'llama-3.3-70b-versatile', messages: messagesData }) });
+                const response = await fetch('https://api.groq.com/openai/v1/chat/completions', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + AI_KEY }, body: JSON.stringify({ model: SEM_CONFIG.ai.model, messages: messagesData }) });
                 if (!response.ok) throw new Error('groq ' + response.status);
                 const data = await response.json();
                 return data.choices ? data.choices[0].message.content : localChatReply(messagesData.filter(m => m.role === 'user').slice(-1)[0].content);
@@ -1456,55 +1709,50 @@ input[type=range].slider::-moz-range-thumb{width:22px;height:22px;border-radius:
                     : 'You are "Nour", a polite Smart Energy Assistant. Consumption: ' + total + ' kWh for: ' + devices.map(d => d.name + ' (' + d.watt + 'W)').join(", ") + '. Give a short analysis and 3 specific tips. Reply in English, HTML only (<ul><li>), no Markdown.';
                 result = await getAiResponse(prompt);
             }
-            resBox.innerHTML = String(result).replace(/```html|```/g, ""); resBox.style.display = "block";
+            resBox.innerHTML = String(result).replace(/```html|```/g, ""); resBox.dataset.local = AI_ONLINE() ? "0" : "1"; resBox.style.display = "block";
             btn.innerText = translations[currentLang].aiBtn;
             speakText(String(result).replace(/<[^>]*>?/gm, ''));
         }
 
                 // تم استرجاع الشخصية المهذبة الاحترافية بناءً على طلبك
-        const siteContextAr = `أنت المساعد الذكي "نور" لمنصة "مراقب الطاقة الذكي" (Smart Energy Monitor).
-مهمتك مساعدة المستخدمين وتوجيههم بلهجة مصرية رسمية وراقية ومحترفة.
-معلومات عن الموقع لتتمكن من شرحه:
-1. "المتتبع الذكي": أداة لحساب استهلاك الأجهزة (بالكيلوواط) وتوقع الفاتورة بناءً على نظام الشرائح المصري.
-2. "غرفة التحكم 3D": محاكاة تفاعلية للمنزل الذكي، تكتشف وجود الأشخاص وتطفئ الأنوار تلقائياً لتوفير الطاقة.
-3. "الأوسمة (Gamification)": نظام يكافئ المستخدم بأوسمة (بطل الكوكب، صائد الفيش، حارس الميزانية) لتحفيزه.
-4. "ربط العداد الذكي (IoT)": ميزة تسحب بيانات العداد الحقيقي.
-5. "حاسبة التوفير": لمعرفة العائد المادي من التوفير.
-إذا سألك المستخدم "ماذا تفعل المنصة" أو "كيف أستخدم الموقع" أو "ما هذه الغرفة"، اشرح له هذه الميزات باختصار واحترافية وتهذيب. لا تستخدم كلمة "هندسة" أو "يا صاحبي".`;
+        const siteContextAr = `أنت "نور"، المساعد الشخصي لمنصة "مراقب الطاقة الذكي". بتتكلم مصري مهذب، مختصر، وبتحترم المستخدم من غير مبالغة.
+الموقع متقسم 3 أجزاء:
+1) الرئيسية: حاسبة التوفير (بتدخل فاتورتك الحالية وتشوف التوفير)، تأثير التوفير على مصر والكوكب، خرافات وحقائق، وخطوات الاستخدام.
+2) المتتبع: المستخدم بيضيف أجهزة البيت (واط × ساعات × معدل)، والنظام بيحسب الكيلوواط ساعة والفاتورة بالشرائح المصرية، وبيرسم توزيع الاستهلاك، وفيه البصمة الخضراء والميزانية والأجهزة النايمة.
+3) غرفة التحكم: بيت 3D بيتحرك فيه شخص لما المستخدم يشغل المحاكاة في غرفة، والنور بيتظبط على وجود الناس، وفيه طقس المكان الحقيقي وملخص لحالة البيت.
+فيه كمان تحكم صوتي: المستخدم يقدر يقول أوامر زي "افتح المتتبع"، "قفل نور المطبخ"، "ضيف تكييف 1200 وات 8 ساعات"، "فاتورتي كام".
+قواعد: استخدم بيانات أجهزة المستخدم اللي بتوصلك. متخترعش أرقام. لو مش متأكد اسأل. ردودك قصيرة (سطرين لثلاثة) وبالعامية المصرية الراقية، من غير رموز كتير.`;
 
-        const siteContextEn = `You are "Nour", the AI assistant for the "Smart Energy Monitor" platform.
-Your task is to guide users politely and professionally.
-Website features you must know:
-1. "Smart Tracker": Calculates appliance consumption (kWh) and estimates the bill using tiered pricing.
-2. "3D Control Room": Interactive smart home simulation that detects presence and auto-turns off lights to save energy.
-3. "Gamification Badges": Rewards users (Earth Hero, Vampire Hunter, Budget Guard).
-4. "IoT Smart Meter Sync": Pulls real-time meter data.
-5. "ROI Calculator": Estimates money saved.
-If asked about the site or how to use it, explain these features clearly and formally.`;
-
-        async function sendChat() {
-            const input = document.getElementById("chatInput"); const display = document.getElementById("chatDisplay");
-            if (!input.value) return;
-            
-            const userText = input.value;
-            const userMsg = document.createElement("div"); userMsg.className = "msg user"; userMsg.innerText = userText; display.appendChild(userMsg);
-            const typing = document.createElement("div"); typing.className = "msg bot"; typing.innerText = currentLang=='ar'?"بيكتب...":"Typing..."; display.appendChild(typing); display.scrollTop = display.scrollHeight;
-            
-            if (chatHistory.length === 0) {
-                let sysPrompt = currentLang === 'ar' ? siteContextAr : siteContextEn;
-                chatHistory.push({ role: 'system', content: sysPrompt });
-            }
-            
-            chatHistory.push({ role: 'user', content: userText }); 
-            
-            const reply = await getAiResponse(chatHistory); 
-            
-            typing.innerText = reply; input.value = ""; display.scrollTop = display.scrollHeight;
-            chatHistory.push({ role: 'assistant', content: reply }); 
-            
-            speakText(reply);
+        const siteContextEn = `You are "Nour", the personal assistant of the Smart Energy Monitor site. Speak in calm, polite English, short and concrete.
+The site has three parts:
+1) Home: savings calculator (enter the current bill and see the saving), impact on Egypt and the planet, myths vs facts, and how it works.
+2) Tracker: add household devices (watts x hours x frequency); the site computes kWh and the bill on the Egyptian tiered tariff, plus charts, eco score, budget and standby cost.
+3) Control room: a 3D home where a person walks when the user runs a simulation, lights react to presence, with the real local weather and a house summary.
+There is also voice control: "open the tracker", "turn off the kitchen light", "add AC 1200 watt 8 hours", "what is my bill".
+Rules: use the user's device data when given, never invent numbers, ask when unsure, and keep answers to two or three lines.`;
+        function escapeHtml(s) {
+            return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
         }
-
+        async function sendChat() {
+            const input = document.getElementById("chatInput");
+            if (!input || !input.value.trim()) return;
+            const userText = input.value.trim();
+            input.value = "";
+            const body = document.getElementById("chatDisplay");
+            if (window.appendMsg) window.appendMsg('user', escapeHtml(userText));
+            const typingRow = window.appendMsg ? window.appendMsg('bot', '<span class="typing"><i></i><i></i><i></i></span>') : null;
+            if (body) body.scrollTop = body.scrollHeight;
+            if (chatHistory.length === 0) chatHistory.push({ role: 'system', content: currentLang === 'ar' ? siteContextAr : siteContextEn });
+            chatHistory.push({ role: 'user', content: userText });
+            let reply = '';
+            try { reply = await getAiResponse(chatHistory); }
+            catch (e) { reply = currentLang === 'ar' ? 'حصلت مشكلة صغيرة، جرّب تاني.' : 'Something went wrong, try again.'; }
+            const bubble = typingRow ? typingRow.querySelector('.msg') : null;
+            if (bubble) bubble.innerHTML = String(reply); else if (window.appendMsg) window.appendMsg('bot', String(reply));
+            chatHistory.push({ role: 'assistant', content: String(reply) });
+            if (body) body.scrollTop = body.scrollHeight;
+            speakText(String(reply).replace(/<[^>]*>/g, ' '));
+        }
         const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
         let recognition;
         if (SpeechRecognition) {
@@ -1535,27 +1783,71 @@ If asked about the site or how to use it, explain these features clearly and for
             };
         }
 
-        async function fetchLiveWeather() {
+        /* ---------------- الطقس والموقع الحقيقي ---------------- */
+        const W_AR = { 0: 'صافي', 1: 'صافي غالباً', 2: 'غيوم خفيفة', 3: 'غيوم', 45: 'شبورة', 48: 'شبورة متجمدة', 51: 'رذاذ خفيف', 53: 'رذاذ', 55: 'رذاذ كثيف', 61: 'مطر خفيف', 63: 'مطر', 65: 'مطر غزير', 71: 'ثلج خفيف', 73: 'ثلج', 75: 'ثلج كثيف', 80: 'زخات مطر', 81: 'زخات', 82: 'زخات غزيرة', 95: 'عواصف رعدية', 96: 'عواصف رعدية', 99: 'عواصف شديدة' };
+        const W_EN = { 0: 'Clear', 1: 'Mostly clear', 2: 'Partly cloudy', 3: 'Cloudy', 45: 'Fog', 48: 'Freezing fog', 51: 'Drizzle', 53: 'Drizzle', 55: 'Heavy drizzle', 61: 'Light rain', 63: 'Rain', 65: 'Heavy rain', 71: 'Light snow', 73: 'Snow', 75: 'Heavy snow', 80: 'Showers', 81: 'Showers', 82: 'Heavy showers', 95: 'Thunderstorm', 96: 'Thunderstorm', 99: 'Severe storm' };
+        const W_ICON = c => c === 0 ? '☀️' : c <= 2 ? '🌤️' : c === 3 ? '☁️' : (c === 45 || c === 48) ? '🌫️' : c >= 95 ? '⛈️' : (c >= 71 && c <= 77) ? '❄️' : '🌧️';
+        const FALLBACK_PLACE = { name: 'القاهرة', nameEn: 'Cairo', lat: 30.0444, lon: 31.2357 };
+        let currentPlace = null;
+
+        function placeLabel(name) { const el = document.getElementById('placeName'); if (el) el.innerText = name; }
+        function mapLink(lat, lon) {
+            const a = document.getElementById('placeMapLink');
+            if (a) a.href = 'https://www.openstreetmap.org/?mlat=' + lat + '&mlon=' + lon + '#map=13/' + lat + '/' + lon;
+        }
+        async function reverseName(lat, lon) {
             try {
-                const res = await fetch('https://api.open-meteo.com/v1/forecast?latitude=30.9102&longitude=30.1744&current_weather=true');
-                const data = await res.json();
-                if(data && data.current_weather) {
-                    const temp = Math.round(data.current_weather.temperature);
-                    document.getElementById('liveTemp').innerText = temp + '°C';
-                    
-                    let adviseKey = 'weatherAdvise';
-                    if(temp >= 30) adviseKey = 'weatherHot';
-                    else if(temp <= 18) adviseKey = 'weatherCold';
-                    
-                    const pElement = document.getElementById('liveWeatherText');
-                    pElement.setAttribute('data-i18n', adviseKey);
-                    pElement.innerText = translations[currentLang][adviseKey];
-                }
-            } catch(e) {
-                console.log("Weather fetch failed", e);
+                const r = await fetch('https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=' + lat + '&longitude=' + lon + '&localityLanguage=' + (currentLang === 'ar' ? 'ar' : 'en'));
+                const j = await r.json();
+                return j.city || j.locality || j.principalSubdivision || (currentLang === 'ar' ? 'موقعك' : 'Your location');
+            } catch (e) { return currentLang === 'ar' ? 'موقعك' : 'Your location'; }
+        }
+        async function loadWeather(lat, lon, name) {
+            try {
+                const r = await fetch('https://api.open-meteo.com/v1/forecast?latitude=' + lat + '&longitude=' + lon + '&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&timezone=auto');
+                const j = await r.json();
+                const cur = j.current || {};
+                const temp = Math.round(cur.temperature_2m);
+                const code = cur.weather_code;
+                const icon = document.getElementById('weatherIcon'); if (icon) icon.innerText = W_ICON(code);
+                const t = document.getElementById('liveTemp'); if (t) t.innerText = (isFinite(temp) ? temp : '--') + '°C';
+                const desc = (currentLang === 'ar' ? W_AR : W_EN)[code] || '';
+                const hum = cur.relative_humidity_2m != null ? Math.round(cur.relative_humidity_2m) + '%' : '--';
+                const wind = cur.wind_speed_10m != null ? Math.round(cur.wind_speed_10m) : null;
+                let advice = currentLang === 'ar' ? 'الجو معتدل، افتح الشبابيك ووفر التكييف.' : 'Mild weather. Open the windows and save the AC.';
+                if (temp >= 32) advice = currentLang === 'ar' ? 'الجو حر، اضبط التكييف على 24° لتوفير الطاقة.' : 'Hot outside. Keep the AC at 24°C to save.';
+                else if (temp <= 16) advice = currentLang === 'ar' ? 'الجو بارد، استخدم إضاءة دافئة وقلل السخان.' : 'Cold. Use warm lighting and a shorter heater cycle.';
+                const p = document.getElementById('liveWeatherText');
+                if (p) p.innerText = desc + ' · ' + advice + ' (' + (currentLang === 'ar' ? 'رطوبة ' : 'humidity ') + hum + (wind != null ? ' · ' + (currentLang === 'ar' ? 'رياح ' : 'wind ') + wind + (currentLang === 'ar' ? ' كم/س' : ' km/h') : '') + ')';
+                placeLabel(name || (currentLang === 'ar' ? 'موقعك' : 'Your location'));
+                mapLink(lat, lon);
+                currentPlace = { lat: lat, lon: lon, name: name };
+                try { localStorage.setItem('sem_place', JSON.stringify(currentPlace)); } catch (e) { }
+            } catch (e) {
+                const p = document.getElementById('liveWeatherText');
+                if (p) p.innerText = currentLang === 'ar' ? 'مش قادر أجيب الطقس دلوقتي.' : 'Weather is unavailable right now.';
             }
         }
-
+        function useMyLocation(manual) {
+            let saved = null;
+            try { saved = JSON.parse(localStorage.getItem('sem_place') || 'null'); } catch (e) { }
+            if (!navigator.geolocation) {
+                const f = saved || FALLBACK_PLACE;
+                loadWeather(f.lat, f.lon, f.name || f.nameEn);
+                return;
+            }
+            if (manual) showToast(currentLang === 'ar' ? 'بحدد موقعك...' : 'Locating you...', 'success');
+            navigator.geolocation.getCurrentPosition(async pos => {
+                const lat = pos.coords.latitude, lon = pos.coords.longitude;
+                const name = await reverseName(lat, lon);
+                loadWeather(lat, lon, name);
+            }, () => {
+                const f = saved || FALLBACK_PLACE;
+                loadWeather(f.lat, f.lon, f.name || f.nameEn);
+                if (manual) showToast(currentLang === 'ar' ? 'الموقع مش متاح، عرضت أقرب مكان محفوظ.' : 'Location unavailable, showing the last saved place.', 'error');
+            }, { enableHighAccuracy: false, timeout: 8000, maximumAge: 900000 });
+        }
+        function relocalize() { useMyLocation(true); }
         function syncSmartMeter() {
             const btn = document.getElementById('iotSyncBtn');
             btn.classList.add('scanning-active');
@@ -1580,205 +1872,90 @@ If asked about the site or how to use it, explain these features clearly and for
                 btn.classList.remove('scanning-active');
                 btn.innerText = translations[currentLang].syncIotBtn;
                 showToast(translations[currentLang].toastSyncSuccess, 'success');
-                logToTerminal(currentLang=='ar'?'تم سحب بيانات العداد الذكي بنجاح.':'Smart Meter data synced successfully.', 'success');
+                updateHouseSummary();
             }, 3000);
         }
 
-        function logToTerminal(msg, type="info") {
-            const term = document.getElementById("liveTerminal");
-            if(!term) return;
-            const now = new Date();
-            const timeStr = `[${now.getHours().toString().padStart(2,'0')}:${now.getMinutes().toString().padStart(2,'0')}:${now.getSeconds().toString().padStart(2,'0')}]`;
-            const p = document.createElement("p");
-            p.className = `term-line term-${type}`;
-            p.innerHTML = `<span class="term-time">${timeStr}</span> ${msg}`;
-            term.appendChild(p);
-            term.scrollTop = term.scrollHeight; 
-        }
-
-        function applyRoutine(mode) {
-            logToTerminal(currentLang=='ar'?`جار تفعيل وضع [${mode}]...`:`Activating [${mode}] routine...`, "warn");
-            if(mode === 'sleep') {
-                rooms.livingRoom.hasPeople = false; rooms.kidRoom.hasPeople = false; rooms.kitchen.hasPeople = false;
-                rooms.bedroom.hasPeople = true;
-            } else if (mode === 'leave') {
-                for(let r in rooms) rooms[r].hasPeople = false;
-            } else if (mode === 'cinema') {
-                rooms.livingRoom.hasPeople = true; rooms.bedroom.hasPeople = false; rooms.kidRoom.hasPeople = false; rooms.kitchen.hasPeople = false;
-            }
-            for (let key in rooms) {
-                let statusEl = document.getElementById(rooms[key].statusId);
-                if(rooms[key].hasPeople) {
-                    statusEl.innerText = translations[currentLang].presence; statusEl.className = "room-status status-active";
-                } else {
-                    statusEl.innerText = translations[currentLang].empty; statusEl.className = "room-status status-empty";
-                }
-            }
-            checkAutomation();
-        }
-
+        /* ---------------- حالة البيت: من غير إشعارات ولا صوت ---------------- */
         let rooms = {
-            livingRoom: { name: "المعيشة", nameEn: "Living", hasPeople: true, lightStatus: "ON", statusId: "status-livingRoom", bulbId: "bulb-livingRoom", glowId: "glow-livingRoom", targetTop: "80px", targetLeft: "100px", timer: null,
+            livingRoom: { name: "المعيشة", nameEn: "Living room", hasPeople: true, lightStatus: "ON", statusId: "status-livingRoom", bulbId: "bulb-livingRoom", glowId: "glow-livingRoom", cardId: "card-livingRoom",
                 smartDevices: [
-                    { name: "إضاءة ليد", nameEn: "LED Light", type: "auto", isOn: true },
-                    { name: "شاشة التلفزيون", nameEn: "Smart TV", type: "prompt", isOn: true }
+                    { name: "إضاءة ليد", nameEn: "LED light", type: "auto", isOn: true },
+                    { name: "شاشة التلفزيون", nameEn: "TV", type: "auto", isOn: true }
                 ]
             },
-            bedroom: { name: "النوم", nameEn: "Bedroom", hasPeople: false, lightStatus: "OFF", statusId: "status-bedroom", bulbId: "bulb-bedroom", glowId: "glow-bedroom", targetTop: "60px", targetLeft: "380px", timer: null,
+            bedroom: { name: "النوم", nameEn: "Bedroom", hasPeople: false, lightStatus: "OFF", statusId: "status-bedroom", bulbId: "bulb-bedroom", glowId: "glow-bedroom", cardId: "card-bedroom",
                 smartDevices: [
-                    { name: "إضاءة ليد", nameEn: "LED Light", type: "auto", isOn: false },
-                    { name: "كمبيوتر شخصي", nameEn: "Desktop PC", type: "prompt", isOn: false }
+                    { name: "إضاءة ليد", nameEn: "LED light", type: "auto", isOn: false },
+                    { name: "كمبيوتر شخصي", nameEn: "Desktop PC", type: "auto", isOn: false }
                 ]
             },
-            kidRoom: { name: "الأطفال", nameEn: "Kids", hasPeople: false, lightStatus: "OFF", statusId: "status-kidRoom", bulbId: "bulb-kidRoom", glowId: "glow-kidRoom", targetTop: "220px", targetLeft: "380px", timer: null,
-                smartDevices: [
-                    { name: "إضاءة ليد", nameEn: "LED Light", type: "auto", isOn: false }
-                ]
+            kidRoom: { name: "الأطفال", nameEn: "Kids room", hasPeople: false, lightStatus: "OFF", statusId: "status-kidRoom", bulbId: "bulb-kidRoom", glowId: "glow-kidRoom", cardId: "card-kidRoom",
+                smartDevices: [{ name: "إضاءة ليد", nameEn: "LED light", type: "auto", isOn: false }]
             },
-            kitchen: { name: "المطبخ", nameEn: "Kitchen", hasPeople: false, lightStatus: "OFF", statusId: "status-kitchen", bulbId: "bulb-kitchen", glowId: "glow-kitchen", targetTop: "290px", targetLeft: "80px", timer: null,
+            kitchen: { name: "المطبخ", nameEn: "Kitchen", hasPeople: false, lightStatus: "OFF", statusId: "status-kitchen", bulbId: "bulb-kitchen", glowId: "glow-kitchen", cardId: "card-kitchen",
                 smartDevices: [
-                    { name: "إضاءة ليد", nameEn: "LED Light", type: "auto", isOn: false },
-                    { name: "الثلاجة", nameEn: "Refrigerator", type: "forbidden", isOn: true }
+                    { name: "إضاءة ليد", nameEn: "LED light", type: "auto", isOn: false },
+                    { name: "الثلاجة", nameEn: "Fridge", type: "always", isOn: true }
                 ]
             }
         };
+        window.roomsRef = rooms;
 
-        function showSmartPrompt(roomKey, devName, rName, devObj) {
-            const widget = document.getElementById('chatWidget');
-            if (!widget.classList.contains('active')) toggleChat();
-            
-            const display = document.getElementById("chatDisplay");
-            const msg = currentLang === 'ar' ? 
-                `غرفة ${rName} خالية دلوقتي. هل تحب أقفل [${devName}] ولا أنت سايبه شغال قاصد؟` : 
-                `${rName} is empty. Should I turn off [${devName}], or did you leave it on intentionally?`;
-                
-            const botMsg = document.createElement("div");
-            botMsg.className = "msg bot";
-            botMsg.innerHTML = `<strong>🤖 تنبيه ذكي:</strong><br>${msg}<br><br>
-                <button onclick="handlePromptReply('${roomKey}', '${devName}', true, this)" style="background:var(--primary); color:#000; border:none; padding:8px 12px; border-radius:8px; cursor:pointer; font-weight:bold; margin-left:5px; margin-bottom:5px;">${currentLang=='ar'?'نعم، اقفله':'Yes, turn off'}</button>
-                <button onclick="handlePromptReply('${roomKey}', '${devName}', false, this)" style="background:rgba(239, 68, 68, 0.2); border:1px solid #ef4444; color:#f87171; padding:8px 12px; border-radius:8px; cursor:pointer; font-weight:bold;">${currentLang=='ar'?'لا، سيبه شغال':'No, leave it on'}</button>`;
-            
-            display.appendChild(botMsg);
-            display.scrollTop = display.scrollHeight;
-            speakText(msg);
-        }
-
-        function handlePromptReply(roomKey, devName, turnOff, btnEl) {
-            const parent = btnEl.parentElement;
-            parent.innerHTML = parent.innerHTML.replace(/<button.*<\/button>/g, `<em>${currentLang=='ar'?'تم الرد':'Replied'}</em>`);
-            
-            const display = document.getElementById("chatDisplay");
-            const userMsg = document.createElement("div");
-            userMsg.className = "msg user";
-            userMsg.innerText = turnOff ? (currentLang=='ar'?'نعم، اقفله لتوفير الطاقة':'Yes, turn it off to save energy') : (currentLang=='ar'?'لا، سيبه شغال قاصد':'No, I meant to leave it on');
-            display.appendChild(userMsg);
-
-            const botMsg = document.createElement("div");
-            botMsg.className = "msg bot";
-            if (turnOff) {
-                botMsg.innerText = currentLang=='ar'?`تمام، قفلت ${devName} عشان نوفر كهربا. 👍`:`Done, turned off ${devName} to save power. 👍`;
-                logToTerminal(currentLang=='ar'?`تم إغلاق [${devName}] بقرار من المستخدم.`:`[${devName}] turned off by user decision.`, "info");
-                
-                let dev = rooms[roomKey].smartDevices.find(d => (currentLang=='ar'?d.name:d.nameEn) === devName);
-                if(dev) dev.isOn = false;
-            } else {
-                botMsg.innerText = currentLang=='ar'?`علم وينفذ، هسيب ${devName} شغال. 🫡`:`Understood, leaving ${devName} running. 🫡`;
-                logToTerminal(currentLang=='ar'?`تم تجاوز إغلاق [${devName}] بطلب المستخدم.`:`[${devName}] keep-alive by user request.`, "warn");
-            }
-            display.appendChild(botMsg);
-            display.scrollTop = display.scrollHeight;
-            speakText(botMsg.innerText);
-        }
-
-        function toggleSensor(roomKey) {
-            let room = rooms[roomKey]; room.hasPeople = !room.hasPeople; 
-            let statusEl = document.getElementById(room.statusId); let person = document.getElementById('sim-person');
-            
-            if(room.hasPeople) {
-                if(room.timer) clearTimeout(room.timer);
-                statusEl.innerText = translations[currentLang].presence; statusEl.className = "room-status status-active";
-                person.style.top = room.targetTop; person.style.left = room.targetLeft;
-
-                setTimeout(() => {
-                    room.lightStatus = "ON"; document.getElementById(room.bulbId).className = "bulb-icon bulb-on"; document.getElementById(room.glowId).classList.add('light-on');
-                    let rName = currentLang == 'ar' ? room.name : room.nameEn;
-                    logToTerminal(currentLang == 'ar' ? `حركة مرصودة في ${rName} -> تم تفعيل الإضاءة.` : `Motion in ${rName} -> Lights ON.`);
-                    
-                    // عمل Reset لوعي الذكاء الاصطناعي بالأجهزة عشان يسألك تاني لما تخرج
-                    if (room.smartDevices) {
-                        room.smartDevices.forEach(dev => {
-                            if (dev.type === 'auto') dev.isOn = true;
-                            if (dev.type === 'prompt') dev.isOn = true; // الإضافة لتكرار السؤال
-                            if (dev.type === 'forbidden') dev.isOn = true;
-                        });
-                    }
-                }, 1000);
-            } else {
-                statusEl.innerText = translations[currentLang].empty; statusEl.className = "room-status status-empty";
-                person.style.top = "330px"; person.style.left = "280px";
-                let rName = currentLang == 'ar' ? room.name : room.nameEn;
-                logToTerminal(currentLang == 'ar' ? `${rName} خالية -> سيتم الإطفاء قريباً...` : `${rName} is empty -> Power down scheduled...`, "warn");
-
-                room.timer = setTimeout(() => {
-                    room.lightStatus = "OFF"; document.getElementById(room.bulbId).className = "bulb-icon bulb-off"; document.getElementById(room.glowId).classList.remove('light-on');
-                    
-                    if (room.smartDevices) {
-                        room.smartDevices.forEach(dev => {
-                            let dName = currentLang == 'ar' ? dev.name : dev.nameEn;
-                            if (dev.type === 'auto') {
-                                dev.isOn = false;
-                                logToTerminal(currentLang == 'ar' ? `تم فصل طاقة [${dName}] تلقائياً للتوفير.` : `[${dName}] auto-turned off for saving.`, "info");
-                            } else if (dev.type === 'forbidden') {
-                                logToTerminal(currentLang == 'ar' ? `تنبيه: تجاوز إغلاق [${dName}] (أجهزة مستثناة).` : `Alert: Ignored [${dName}] (Forbidden device).`, "warn");
-                            } else if (dev.type === 'prompt' && dev.isOn) {
-                                showSmartPrompt(roomKey, dName, rName, dev);
-                            }
-                        });
-                    } else {
-                        logToTerminal(currentLang == 'ar' ? `تم فصل طاقة الإضاءة في ${rName} للتوفير.` : `Power cutoff executed in ${rName}.`, "info");
-                    }
-                }, 4000); 
-            }
-        }
-
-        function checkAutomation() {
-            let person = document.getElementById('sim-person');
-            let activeRoom = null;
-            for (let key in rooms) {
-                let room = rooms[key];
-                if (room.hasPeople && room.lightStatus === "OFF") {
-                    room.lightStatus = "ON"; document.getElementById(room.bulbId).className = "bulb-icon bulb-on"; document.getElementById(room.glowId).classList.add('light-on');
-                    let rName = currentLang == 'ar' ? room.name : room.nameEn; logToTerminal(currentLang == 'ar' ? `تحديث تلقائي: تفعيل ${rName}.` : `Auto-update: ${rName} Activated.`);
-                    if (room.smartDevices) {
-                        room.smartDevices.forEach(dev => { 
-                            if (dev.type === 'auto') dev.isOn = true;
-                            if (dev.type === 'prompt') dev.isOn = true; // الإضافة لتكرار السؤال 
-                            if (dev.type === 'forbidden') dev.isOn = true; 
-                        });
-                    }
-                } else if (!room.hasPeople && room.lightStatus === "ON") {
-                    room.lightStatus = "OFF"; document.getElementById(room.bulbId).className = "bulb-icon bulb-off"; document.getElementById(room.glowId).classList.remove('light-on');
-                    let rName = currentLang == 'ar' ? room.name : room.nameEn; logToTerminal(currentLang == 'ar' ? `تحديث تلقائي: إطفاء ${rName}.` : `Auto-update: ${rName} Deactivated.`);
-                    if (room.smartDevices) {
-                        room.smartDevices.forEach(dev => {
-                            let dName = currentLang == 'ar' ? dev.name : dev.nameEn;
-                            if (dev.type === 'auto') {
-                                dev.isOn = false;
-                                logToTerminal(currentLang == 'ar' ? `تم فصل طاقة [${dName}] تلقائياً للتوفير.` : `[${dName}] auto-turned off for saving.`, "info");
-                            } else if (dev.type === 'forbidden') {
-                                logToTerminal(currentLang == 'ar' ? `تنبيه: تجاوز إغلاق [${dName}] (أجهزة مستثناة).` : `Alert: Ignored [${dName}] (Forbidden device).`, "warn");
-                            } else if (dev.type === 'prompt' && dev.isOn) {
-                                showSmartPrompt(key, dName, rName, dev);
-                            }
-                        });
-                    }
+        function syncRoomUI() {
+            for (const key in rooms) {
+                const room = rooms[key];
+                const statusEl = document.getElementById(room.statusId);
+                if (statusEl) {
+                    statusEl.innerText = room.hasPeople ? translations[currentLang].presence : translations[currentLang].empty;
+                    statusEl.className = 'room-status ' + (room.hasPeople ? 'status-active' : 'status-empty');
                 }
-                if(room.hasPeople) activeRoom = room;
+                const bulb = document.getElementById(room.bulbId);
+                if (bulb) bulb.className = 'bulb-icon ' + (room.lightStatus === 'ON' ? 'bulb-on' : 'bulb-off');
+                const glow = document.getElementById(room.glowId);
+                if (glow) glow.classList.toggle('light-on', room.lightStatus === 'ON');
+                const card = document.getElementById(room.cardId);
+                if (card) card.classList.toggle('room-on', room.lightStatus === 'ON');
             }
-            if(activeRoom) { person.style.top = activeRoom.targetTop; person.style.left = activeRoom.targetLeft; }
-            else { person.style.top = "330px"; person.style.left = "280px"; }
+            updateHouseSummary();
         }
-
+        function setPeople(map) {
+            for (const key in rooms) {
+                const on = !!map[key];
+                rooms[key].hasPeople = on;
+                rooms[key].lightStatus = on ? 'ON' : 'OFF';
+                (rooms[key].smartDevices || []).forEach(d => { if (d.type === 'auto') d.isOn = on; });
+            }
+        }
+        function toggleSensor(roomKey) {
+            const room = rooms[roomKey];
+            if (!room) return;
+            room.hasPeople = !room.hasPeople;
+            room.lightStatus = room.hasPeople ? 'ON' : 'OFF';
+            (room.smartDevices || []).forEach(d => { if (d.type === 'auto') d.isOn = room.hasPeople; });
+            syncRoomUI();
+        }
+        function applyRoutine(mode) {
+            if (mode === 'sleep') setPeople({ bedroom: true });
+            else if (mode === 'cinema') setPeople({ livingRoom: true });
+            else if (mode === 'leave') setPeople({});
+            syncRoomUI();
+        }
+        function updateHouseSummary() {
+            const keys = Object.keys(rooms);
+            const lightsOn = keys.filter(k => rooms[k].lightStatus === 'ON').length;
+            const people = keys.filter(k => rooms[k].hasPeople).length;
+            let running = 0;
+            keys.forEach(k => { running += (rooms[k].smartDevices || []).filter(d => d.isOn).length; });
+            const totalKwh = devices.reduce((s, d) => s + (d.monthlyKwh || 0), 0);
+            const bill = calculateCost(totalKwh);
+            const saving = bill * 0.15 * (people ? 1 : 0.55);
+            const set = (id, v) => { const el = document.getElementById(id); if (el) el.innerText = v; };
+            set('sumLights', lightsOn + ' / ' + keys.length);
+            set('sumPeople', String(people));
+            set('sumDevices', String(running));
+            set('sumSaving', fmtNum(saving, 0) + ' ' + (currentLang === 'ar' ? 'ج.م' : 'EGP'));
+        }
         /* ================= واجهة الموقع: سكرول، دخول، حركة ================= */
         let lastScrollTop = 0;
         window.addEventListener('scroll', function () {
@@ -1791,14 +1968,6 @@ If asked about the site or how to use it, explain these features clearly and for
             if (heroPanel && st < 700) heroPanel.style.transform = 'translateY(' + (st * -0.05) + 'px)';
             lastScrollTop = st <= 0 ? 0 : st;
         }, { passive: true });
-
-        function interactWithRobot() {
-            if (window.__robotSpin) window.__robotSpin();
-            setTimeout(() => {
-                const w = document.getElementById('chatWidget');
-                if (!w.classList.contains('active')) toggleChat();
-            }, 420);
-        }
 
         /* ---------------- i18n الجديدة ---------------- */
         Object.assign(translations.ar, {
@@ -1813,12 +1982,12 @@ If asked about the site or how to use it, explain these features clearly and for
             calcPerMonth: 'كل شهر، من غير ما تغيّر حياتك', calcYear: 'توفير في السنة', calcTree: 'شجرة في السنة',
             trackerKicker: 'المتتبع الذكي', trackerSub: 'ضيف أجهزة بيتك، والنظام يحسب الاستهلاك والفاتورة بالشرائح المصرية ويرسملك كل حاجة.',
             emptyDevices: 'لسه مفيش أجهزة. ابدأ من «أجهزة شائعة» فوق أو ضيف جهاز بنفسك.',
-            aiCardTitle: 'المهندس الذكي', aiCardSub: 'تحليل لأجهزتك ونصايح مخصصة',
+            aiCardTitle: 'مساعد التوفير', aiCardSub: 'تحليل لأجهزتك ونصايح مخصصة',
             roomKicker: 'غرفة التحكم', roomSub: 'بيت 3D حقيقي بإضاءة وظلال. دوس على أي غرفة تشوف الحساسات بتشتغل إزاي، واسحب بالماوس تلف البيت.',
             stageHint: 'اسحب بالماوس تلف · دوس على غرفة تنوّر',
             mythsKicker: 'صح ولا غلط', mythsSub: 'دوس على أي كارت تشوف الحقيقة.',
             howKicker: 'إزاي بيشتغل', tipsKicker: 'نصايح سريعة', roadmapKicker: 'اللي جاي',
-            footerLine: 'منصة عربية لتوفير الطاقة بالذكاء الاصطناعي · نسخة تجريبية',
+            footerLine: 'منصة عربية لتوفير الطاقة · نسخة تجريبية',
             menuLang: 'تغيير اللغة',
             loginLead: 'ادخل تشوف استهلاك بيتك، تحسب فاتورتك، وتتحكم في غرف البيت من مكان واحد.',
             loginName: 'الاسم', loginEmail: 'الإيميل (اختياري)', loginBtn: 'دخول', loginGuest: 'دخول كضيف',
@@ -1838,7 +2007,7 @@ If asked about the site or how to use it, explain these features clearly and for
             calcPerMonth: 'every month, without changing your life', calcYear: 'Saved per year', calcTree: 'trees per year',
             trackerKicker: 'Smart tracker', trackerSub: 'Add your home devices and the system estimates consumption and cost on Egypt tiered tariff.',
             emptyDevices: 'No devices yet. Start from the presets above or add one manually.',
-            aiCardTitle: 'Smart Engineer', aiCardSub: 'Analysis and tips for your devices',
+            aiCardTitle: 'Savings assistant', aiCardSub: 'Analysis and tips for your devices',
             roomKicker: 'Control room', roomSub: 'A real 3D home with lighting and shadows. Click a room to see the sensors work, drag to orbit.',
             stageHint: 'Drag to orbit · click a room to light it',
             mythsKicker: 'True or false', mythsSub: 'Tap a card to reveal the answer.',
@@ -1850,6 +2019,29 @@ If asked about the site or how to use it, explain these features clearly and for
             loginNote: 'Demo build: sign-in is local to your device. No server account, no password stored.',
             toastWelcome: 'Welcome 👋 start by adding a device in the tracker.',
             toastBye: 'Signed out. See you soon.'
+        });
+
+        Object.assign(translations.ar, {
+            navHome: 'الرئيسية', navTracker: 'المتتبع', navRoom: 'غرفة التحكم', navAssistant: 'المساعد',
+            heroPanelKicker: 'استهلاك بيتك دلوقتي',
+            placeLocate: 'حدد موقعي', placeMap: 'الخريطة',
+            sumTitle: 'حالة البيت دلوقتي',
+            sumLights: 'أنوار شغالة', sumPeople: 'غرف فيها ناس', sumDevices: 'أجهزة شغالة', sumSaving: 'توفير متوقع اليوم',
+            chatStatus: 'بيجاوب من بيانات أجهزتك',
+            partNextTracker: 'التالي: المتتبع ⚡', partNextRoom: 'التالي: غرفة التحكم 🎛️', partBackHome: 'الرجوع للرئيسية',
+            voiceBtn: 'تحكم صوتي', voiceListening: 'بسمعك...',
+            chatTitle: 'مساعد التوفير'
+        });
+        Object.assign(translations.en, {
+            navHome: 'Home', navTracker: 'Tracker', navRoom: 'Control room', navAssistant: 'Assistant',
+            heroPanelKicker: 'Your home usage now',
+            placeLocate: 'Use my location', placeMap: 'Map',
+            sumTitle: 'House status',
+            sumLights: 'Lights on', sumPeople: 'Rooms occupied', sumDevices: 'Devices running', sumSaving: 'Saving today',
+            chatStatus: 'Answers from your device data',
+            partNextTracker: 'Next: the tracker ⚡', partNextRoom: 'Next: the control room 🎛️', partBackHome: 'Back to home',
+            voiceBtn: 'Voice control', voiceListening: 'Listening...',
+            chatTitle: 'Savings assistant'
         });
 
         /* ---------------- login ---------------- */
@@ -1900,57 +2092,6 @@ If asked about the site or how to use it, explain these features clearly and for
                 const login = document.getElementById('login-screen');
                 if (login) login.style.display = 'grid';
             }
-        }
-
-        /* ---------------- hero canvas ---------------- */
-        function initHeroCanvas() {
-            const cv = document.getElementById('heroCanvas');
-            if (!cv) return;
-            const ctx = cv.getContext('2d');
-            let w = 0, h = 0, dots = [], t = 0;
-            function resize() {
-                const r = cv.parentElement.getBoundingClientRect();
-                w = cv.width = Math.floor(r.width * Math.min(2, window.devicePixelRatio || 1));
-                h = cv.height = Math.floor(r.height * Math.min(2, window.devicePixelRatio || 1));
-                cv.style.width = r.width + 'px'; cv.style.height = r.height + 'px';
-                const n = Math.max(34, Math.min(90, Math.floor(r.width / 22)));
-                dots = Array.from({ length: n }, () => ({
-                    x: Math.random() * w, y: Math.random() * h,
-                    vx: (Math.random() - .5) * .28, vy: (Math.random() - .5) * .28,
-                    r: Math.random() * 1.8 + .6, a: Math.random() * .5 + .15
-                }));
-            }
-            function frame() {
-                t += .006;
-                ctx.clearRect(0, 0, w, h);
-                const g = ctx.createLinearGradient(0, 0, w, h);
-                g.addColorStop(0, 'rgba(56,189,248,.10)');
-                g.addColorStop(1, 'rgba(16,185,129,.06)');
-                ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
-                for (let i = 0; i < dots.length; i++) {
-                    const d = dots[i];
-                    d.x += d.vx; d.y += d.vy;
-                    if (d.x < 0 || d.x > w) d.vx *= -1;
-                    if (d.y < 0 || d.y > h) d.vy *= -1;
-                    for (let j = i + 1; j < dots.length; j++) {
-                        const o = dots[j], dx = d.x - o.x, dy = d.y - o.y;
-                        const dist = Math.hypot(dx, dy);
-                        if (dist < 150) {
-                            ctx.strokeStyle = 'rgba(120,200,255,' + (0.12 * (1 - dist / 150)) + ')';
-                            ctx.lineWidth = 1;
-                            ctx.beginPath(); ctx.moveTo(d.x, d.y); ctx.lineTo(o.x, o.y); ctx.stroke();
-                        }
-                    }
-                    ctx.beginPath();
-                    ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
-                    ctx.fillStyle = 'rgba(160,225,255,' + (d.a * (0.65 + 0.35 * Math.sin(t * 3 + i))) + ')';
-                    ctx.fill();
-                }
-                requestAnimationFrame(frame);
-            }
-            resize();
-            window.addEventListener('resize', resize);
-            requestAnimationFrame(frame);
         }
 
         /* ---------------- reveal + counters ---------------- */
@@ -2020,17 +2161,19 @@ If asked about the site or how to use it, explain these features clearly and for
         document.addEventListener('DOMContentLoaded', () => {
             loadDevicesFromStorage();
             window.roomsRef = rooms;
-            const _fb = document.getElementById('floatingButtons'); if (_fb) _fb.style.setProperty('display','flex','important');
-            fetchLiveWeather();
+            const _fb = document.getElementById('floatingButtons'); if (_fb) _fb.style.setProperty('display', 'flex', 'important');
             restoreSession();
-            initHeroCanvas();
             tickClock(); setInterval(tickClock, 1000);
             startReveal();
             startCounters();
             const sl = document.getElementById('roiSlider');
             updateROI(sl ? sl.value : 1000);
             updateUI();
-            logToTerminal(currentLang == 'ar' ? 'تم تشغيل غرفة التحكم.' : 'Control room online.', 'success');
+            syncRoomUI();
+            showPart(partFromHash(), { instant: true });
+            loadAiKey();
+            useMyLocation(false);
+            if (window.renderChatChips) window.renderChatChips();
         });
 
 </script>
@@ -2039,346 +2182,738 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.m
 
 const canvas = document.getElementById('roomCanvas');
 if (canvas) {
-  try { build(); } catch (e) {
+  try { buildRoom(); } catch (e) {
     console.warn('3D room failed', e);
     const st = canvas.parentElement;
     if (st) st.insertAdjacentHTML('beforeend', '<div class="stage-hint" style="color:#ffb4b4">المتصفح ده مش شغال فيه 3D</div>');
   }
 }
 
-function build() {
+function buildRoom() {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
+  renderer.toneMappingExposure = 1.12;
 
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 200);
-  camera.position.set(11.5, 12.5, 13.5);
-  camera.lookAt(0, 0.4, 0);
+  scene.fog = new THREE.Fog(0x05070f, 26, 46);
+  const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 120);
 
   const world = new THREE.Group();
   scene.add(world);
 
-  scene.add(new THREE.HemisphereLight(0x9fd8ff, 0x0a1020, 0.75));
-  scene.add(new THREE.AmbientLight(0x8fb8e0, 0.25));
-  const sun = new THREE.DirectionalLight(0xfff2dc, 1.6);
-  sun.position.set(9, 16, 8);
-  sun.castShadow = true;
-  sun.shadow.mapSize.set(1024, 1024);
-  sun.shadow.camera.left = -14; sun.shadow.camera.right = 14;
-  sun.shadow.camera.top = 14; sun.shadow.camera.bottom = -14;
-  sun.shadow.camera.near = 1; sun.shadow.camera.far = 50;
-  sun.shadow.bias = -0.0006;
-  scene.add(sun);
+  /* ---------------- textures ---------------- */
+  function woodTexture(base, repeat) {
+    const c = document.createElement('canvas'); c.width = c.height = 512;
+    const g = c.getContext('2d');
+    g.fillStyle = base; g.fillRect(0, 0, 512, 512);
+    const ph = 64;
+    for (let i = 0; i < 512 / ph; i++) {
+      const y = i * ph, s = 0.84 + Math.random() * 0.3;
+      g.fillStyle = 'rgba(' + Math.round(150 * s) + ',' + Math.round(102 * s) + ',' + Math.round(66 * s) + ',1)';
+      g.fillRect(0, y, 512, ph - 2);
+      g.strokeStyle = 'rgba(58,34,18,.55)'; g.lineWidth = 2;
+      g.beginPath(); g.moveTo(0, y + ph - 1); g.lineTo(512, y + ph - 1); g.stroke();
+      for (let k = 0; k < 24; k++) {
+        g.strokeStyle = 'rgba(64,40,22,' + (0.05 + Math.random() * 0.09) + ')';
+        const yy = y + Math.random() * ph;
+        g.beginPath(); g.moveTo(0, yy); g.bezierCurveTo(170, yy + 3, 340, yy - 3, 512, yy); g.stroke();
+      }
+      const jx = Math.random() * 512;
+      g.strokeStyle = 'rgba(58,34,18,.4)'; g.beginPath(); g.moveTo(jx, y); g.lineTo(jx, y + ph - 2); g.stroke();
+    }
+    const t = new THREE.CanvasTexture(c);
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.repeat.set(repeat || 1.6, repeat || 1.6);
+    t.anisotropy = 8;
+    return t;
+  }
+  function tileTexture() {
+    const c = document.createElement('canvas'); c.width = c.height = 512;
+    const g = c.getContext('2d');
+    g.fillStyle = '#cfd2cd'; g.fillRect(0, 0, 512, 512);
+    const s = 128;
+    for (let x = 0; x < 512; x += s) for (let y = 0; y < 512; y += s) {
+      const v = 0.92 + Math.random() * 0.12;
+      g.fillStyle = 'rgba(' + Math.round(214 * v) + ',' + Math.round(216 * v) + ',' + Math.round(210 * v) + ',1)';
+      g.fillRect(x + 2, y + 2, s - 4, s - 4);
+    }
+    g.strokeStyle = 'rgba(120,124,120,.5)'; g.lineWidth = 3;
+    for (let x = 0; x <= 512; x += s) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 512); g.stroke(); }
+    for (let y = 0; y <= 512; y += s) { g.beginPath(); g.moveTo(0, y); g.lineTo(512, y); g.stroke(); }
+    const t = new THREE.CanvasTexture(c);
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.repeat.set(2.4, 2.4);
+    t.anisotropy = 8;
+    return t;
+  }
 
-  const M = (color, rough, metal) => new THREE.MeshStandardMaterial({ color, roughness: rough === undefined ? 0.85 : rough, metalness: metal || 0 });
-  function box(w, h, d, mat, x, y, z, ry) {
+  /* ---------------- lights ---------------- */
+  scene.add(new THREE.HemisphereLight(0xcfe6ff, 0x2a2018, 0.55));
+  scene.add(new THREE.AmbientLight(0xfff3e2, 0.28));
+  const sun = new THREE.DirectionalLight(0xfff2da, 2.1);
+  sun.position.set(10, 17, 9);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(2048, 2048);
+  sun.shadow.camera.left = -13; sun.shadow.camera.right = 13;
+  sun.shadow.camera.top = 13; sun.shadow.camera.bottom = -13;
+  sun.shadow.camera.near = 1; sun.shadow.camera.far = 60;
+  sun.shadow.bias = -0.0007;
+  sun.shadow.radius = 2.2;
+  scene.add(sun);
+  const fill = new THREE.DirectionalLight(0xbcd8ff, 0.5);
+  fill.position.set(-9, 8, -10);
+  scene.add(fill);
+
+  /* ---------------- materials ---------------- */
+  const M = (color, rough, metal, extra) => new THREE.MeshStandardMaterial(Object.assign({ color, roughness: rough === undefined ? 0.85 : rough, metalness: metal || 0 }, extra || {}));
+  const woodFloor = M(0xffffff, 0.82, 0, { map: woodTexture('#8a5a3a', 1.6) });
+  const tileFloor = M(0xffffff, 0.7, 0.02, { map: tileTexture() });
+  const wallMat = M(0xf0e9dd, 0.96);
+  const trimMat = M(0xfbf8f2, 0.8);
+  const woodDark = M(0x6b4a34, 0.8);
+  const woodLight = M(0xa87d55, 0.8);
+  const fabric = M(0x59687a, 0.95);
+  const cushion = M(0x8fa2b6, 0.95);
+  const metal = M(0xb9c0c9, 0.32, 0.8);
+  const darkMetal = M(0x22262d, 0.4, 0.6);
+  const white = M(0xf7f4ee, 0.85);
+
+  const pickables = [];
+  const world_group_rooms = {};
+  function tag(mesh, key) { mesh.userData.room = key; pickables.push(mesh); return mesh; }
+
+  function box(w, h, d, mat, x, y, z, parent, ry) {
     const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
     m.position.set(x, y, z);
     if (ry) m.rotation.y = ry;
     m.castShadow = true; m.receiveShadow = true;
-    world.add(m);
+    (parent || world).add(m);
     return m;
   }
-  function cyl(rt, rb, h, mat, x, y, z) {
-    const m = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, 20), mat);
-    m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; world.add(m); return m;
+  function cyl(rt, rb, h, mat, x, y, z, parent, seg) {
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg || 20), mat);
+    m.position.set(x, y, z);
+    m.castShadow = true; m.receiveShadow = true;
+    (parent || world).add(m);
+    return m;
   }
 
+  /* ---------------- house shell ---------------- */
   const rooms = [
-    { key: 'livingRoom', x: -3, z: -3, floor: 0x1a2436, accent: 0x2f4a63 },
-    { key: 'bedroom', x: 3, z: -3, floor: 0x212a3c, accent: 0x3b3452 },
-    { key: 'kidRoom', x: 3, z: 3, floor: 0x1c2b31, accent: 0x2b4d4a },
-    { key: 'kitchen', x: -3, z: 3, floor: 0x242a2c, accent: 0x35443f }
+    { key: 'livingRoom', x: -3, z: -3 },
+    { key: 'bedroom', x: 3, z: -3 },
+    { key: 'kidRoom', x: 3, z: 3 },
+    { key: 'kitchen', x: -3, z: 3 }
   ];
+  const WH = 2.8, T = 0.18;
 
-  // base
-  const base = new THREE.Mesh(new THREE.BoxGeometry(13.4, 0.35, 13.4), M(0x070b14, 0.95));
-  base.position.y = -0.19; base.receiveShadow = true; world.add(base);
+  const base = new THREE.Mesh(new THREE.BoxGeometry(13.6, 0.4, 13.6), M(0x0a0f18, 0.95));
+  base.position.y = -0.22; base.receiveShadow = true; world.add(base);
 
-  const floors = {};
   rooms.forEach(r => {
-    const g = new THREE.Mesh(new THREE.PlaneGeometry(6, 6), M(r.floor, 0.9));
-    g.rotation.x = -Math.PI / 2;
-    g.position.set(r.x, 0.005, r.z);
-    g.receiveShadow = true;
-    g.userData.room = r.key;
+    const g = new THREE.Group();
     world.add(g);
-    floors[r.key] = g;
+    world_group_rooms[r.key] = g;
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(6, 6), r.key === 'kitchen' ? tileFloor : woodFloor.clone());
+    floor.rotation.x = -Math.PI / 2;
+    floor.position.set(r.x, 0.002, r.z);
+    floor.receiveShadow = true;
+    g.add(floor);
+    tag(floor, r.key);
   });
 
-  // walls
-  const wallMat = M(0x101a2b, 0.92);
-  const WH = 2.75, T = 0.16;
-  function wall(x, z, w, d) { const m = box(w, WH, d, wallMat, x, WH / 2, z); return m; }
-  wall(0, -6, 12.2, T);        // back outer
-  wall(-6, 0, T, 12.2);        // left outer
-  wall(0, -3.6, T, 4.6); wall(0, 3.6, T, 4.6);   // divider along z with door gap at center
-  wall(-3.6, 0, 4.6, T); wall(3.6, 0, 4.6, T);   // divider along x
+  // outer walls + dividers with a central hallway gap
+  function wall(x, z, w, d) {
+    const m = box(w, WH, d, wallMat, x, WH / 2, z);
+    m.castShadow = true; m.receiveShadow = true;
+    // baseboard
+    const bb = box(w + 0.01, 0.12, d + 0.06, trimMat, x, 0.06, z);
+    bb.castShadow = false;
+    return m;
+  }
+  wall(0, -6, 12.3, T);
+  wall(-6, 0, T, 12.3);
+  wall(0, -3.65, T, 4.7); wall(0, 3.65, T, 4.7);
+  wall(-3.65, 0, 4.7, T); wall(3.65, 0, 4.7, T);
+  // doorway lintels over the central gap
+  box(T, 0.34, 2.6, wallMat, 0, WH - 0.17, 0);
+  box(2.6, 0.34, T, wallMat, 0, WH - 0.17, 0);
 
-  // ---- living room ----
-  box(2.7, 0.55, 0.95, M(0x2f4a63, 0.95), -3.4, 0.28, -3.6);
-  box(2.7, 0.62, 0.26, M(0x35536f, 0.95), -3.4, 0.72, -3.98);
-  box(0.26, 0.55, 0.95, M(0x35536f, 0.95), -4.6, 0.28, -3.6);
-  box(1.35, 0.34, 0.8, M(0x22303f, 0.8), -2.7, 0.19, -2.4);
-  box(1.9, 1.05, 0.09, M(0x0b1220, 0.5, 0.4), -3.2, 1.5, -5.82);
-  const rug = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 1.9), M(0x16202e, 1));
-  rug.rotation.x = -Math.PI / 2; rug.position.set(-3.0, 0.02, -2.6); rug.receiveShadow = true; world.add(rug);
-  cyl(0.03, 0.03, 1.5, M(0x9fb0c9, 0.4, 0.8), -1.8, 0.75, -1.7);
+  // windows on the outer walls
+  function windowPane(x, z, w, d, ry) {
+    const frame = box(w, 1.25, d, trimMat, x, 1.55, z, null, ry || 0);
+    frame.castShadow = false;
+    const glassMat = new THREE.MeshStandardMaterial({ color: 0xdfefff, emissive: 0xbfe4ff, emissiveIntensity: 0.85, roughness: 0.25, metalness: 0.1, transparent: true, opacity: 0.95 });
+    const glass = box(w * 0.86, 1.05, d * 0.6, glassMat, x, 1.55, z, null, ry || 0);
+    glass.castShadow = false;
+    // mullion
+    box(w * 0.04, 1.05, d * 0.8, trimMat, x, 1.55, z, null, ry || 0).castShadow = false;
+    return glass;
+  }
+  windowPane(-3.0, -5.9, 1.9, 0.12);
+  windowPane(3.2, -5.9, 1.9, 0.12);
+  windowPane(5.9, 2.6, 1.9, 0.12, Math.PI / 2);
+  windowPane(-5.9, 2.4, 1.9, 0.12, Math.PI / 2);
 
-  // ---- bedroom ----
-  box(2.3, 0.42, 3.1, M(0x2b2438, 0.9), 3.2, 0.22, -3.3);
-  box(2.05, 0.3, 2.85, M(0x3b3452, 0.95), 3.2, 0.58, -3.3);
-  box(1.6, 0.22, 0.5, M(0xd9d3e6, 0.95), 3.2, 0.82, -4.3);
-  box(0.7, 0.55, 0.55, M(0x241f30, 0.85), 4.6, 0.28, -4.2);
-  box(1.6, 2.0, 0.55, M(0x1d1826, 0.9), 5.2, 1.0, -2.0);
-  cyl(0.03, 0.03, 1.3, M(0x9fb0c9, 0.4, 0.8), 4.6, 0.65, -4.2);
+  /* ---------------- living room ---------------- */
+  (function living() {
+    const k = 'livingRoom', g = world_group_rooms[k];
+    // sofa
+    box(3.0, 0.42, 1.0, fabric, -3.4, 0.42, -3.5, g);
+    box(3.0, 0.62, 0.26, fabric, -3.4, 0.85, -3.98, g);
+    box(0.26, 0.62, 1.0, fabric, -4.85, 0.5, -3.5, g);
+    box(0.26, 0.62, 1.0, fabric, -1.95, 0.5, -3.5, g);
+    box(1.3, 0.16, 0.85, cushion, -3.9, 0.7, -3.4, g);
+    box(1.3, 0.16, 0.85, cushion, -2.5, 0.7, -3.4, g);
+    // coffee table
+    box(1.5, 0.08, 0.8, woodLight, -3.1, 0.44, -2.1, g);
+    [[-3.75, -2.45], [-2.45, -2.45], [-3.75, -1.75], [-2.45, -1.75]].forEach(p => box(0.07, 0.4, 0.07, woodDark, p[0], 0.22, p[1], g));
+    // rug
+    const rug = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 2.6), M(0xb08a72, 1));
+    rug.rotation.x = -Math.PI / 2; rug.position.set(-3.0, 0.012, -2.4); rug.receiveShadow = true; g.add(rug);
+    // tv unit + tv
+    box(2.2, 0.42, 0.5, woodDark, -3.0, 0.21, -5.62, g);
+    const tvFrame = box(1.9, 1.08, 0.08, darkMetal, -3.0, 1.5, -5.78, g);
+    const tvScreen = new THREE.Mesh(new THREE.PlaneGeometry(1.78, 0.96), new THREE.MeshStandardMaterial({ color: 0x1b2430, emissive: 0x2b3a55, emissiveIntensity: 0.25, roughness: 0.3 }));
+    tvScreen.position.set(-3.0, 1.5, -5.73); g.add(tvScreen);
+    tvFrame.userData.screen = tvScreen;
+    // plant
+    cyl(0.16, 0.2, 0.3, M(0xa4715a, 0.9), -1.5, 0.15, -5.4, g);
+    for (let i = 0; i < 5; i++) {
+      const leaf = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.5, 6), M(0x3f7d4f, 0.9));
+      leaf.position.set(-1.5 + Math.cos(i) * 0.12, 0.5 + Math.random() * 0.16, -5.4 + Math.sin(i) * 0.12);
+      leaf.rotation.z = (Math.random() - 0.5) * 0.6; leaf.castShadow = true; g.add(leaf);
+    }
+    // wall art
+    box(0.9, 0.6, 0.05, M(0xc9b79c, 0.9), -5.85, 1.9, -3.6, g, Math.PI / 2);
+  })();
 
-  // ---- kids room ----
-  box(1.7, 0.4, 2.4, M(0x2b4d4a, 0.9), 4.2, 0.2, 3.3);
-  box(1.5, 0.26, 2.2, M(0x3d6a63, 0.95), 4.2, 0.5, 3.3);
-  box(0.9, 0.55, 0.9, M(0x223a36, 0.85), 1.9, 0.28, 4.6);
-  box(1.2, 0.9, 0.08, M(0x0e1a1a, 0.6, 0.3), 3.0, 1.4, 5.8);
+  /* ---------------- bedroom ---------------- */
+  (function bedroom() {
+    const k = 'bedroom', g = world_group_rooms[k];
+    box(2.4, 0.35, 3.2, woodDark, 3.2, 0.2, -3.2, g);           // bed base
+    box(2.3, 0.28, 3.05, M(0xe6e2da, 0.95), 3.2, 0.5, -3.2, g); // mattress
+    box(2.25, 0.16, 1.9, M(0x8fa2b6, 0.98), 3.2, 0.66, -2.75, g); // duvet
+    box(0.9, 0.2, 0.55, white, 2.65, 0.72, -4.25, g);            // pillows
+    box(0.9, 0.2, 0.55, white, 3.75, 0.72, -4.25, g);
+    box(2.4, 1.0, 0.16, woodDark, 3.2, 0.95, -4.75, g);          // headboard
+    // nightstands + lamps
+    box(0.55, 0.5, 0.45, woodLight, 4.65, 0.25, -4.2, g);
+    cyl(0.09, 0.12, 0.2, M(0xf1e3c8, 0.7), 4.65, 0.6, -4.2, g);
+    // wardrobe
+    box(1.7, 2.1, 0.6, M(0x8a6b4f, 0.75), 5.35, 1.05, -2.1, g);
+    box(0.03, 2.0, 0.62, M(0x5d452f, 0.8), 5.35, 1.05, -2.1, g);
+    // rug
+    const rug = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 2.0), M(0x9b8577, 1));
+    rug.rotation.x = -Math.PI / 2; rug.position.set(2.4, 0.012, -2.2); rug.receiveShadow = true; g.add(rug);
+  })();
 
-  // ---- kitchen ----
-  box(3.2, 0.92, 0.62, M(0x35443f, 0.8), -4.2, 0.46, 5.6);
-  box(1.7, 0.92, 0.95, M(0x2b3835, 0.8), -3.0, 0.46, 3.1);
-  box(1.0, 2.0, 0.8, M(0x46565a, 0.55, 0.25), -1.7, 1.0, 5.5);
-  box(0.62, 0.06, 0.5, M(0x101010, 0.4, 0.5), -4.9, 0.95, 5.6);
+  /* ---------------- kids room ---------------- */
+  (function kids() {
+    const k = 'kidRoom', g = world_group_rooms[k];
+    box(1.8, 0.3, 2.4, M(0x6fa8dc, 0.85), 4.2, 0.18, 3.2, g);
+    box(1.7, 0.24, 2.25, M(0xf2f0ea, 0.95), 4.2, 0.44, 3.2, g);
+    box(1.6, 0.14, 1.5, M(0xf6c453, 0.95), 4.2, 0.56, 2.95, g);
+    box(0.7, 0.16, 0.45, white, 4.2, 0.62, 4.1, g);
+    box(2.0, 0.9, 0.14, M(0x7fb8a4, 0.9), 4.2, 1.35, 4.95, g);   // headboard
+    // desk + chair
+    box(1.1, 0.06, 0.6, woodLight, 1.9, 0.72, 4.9, g);
+    [[1.42, 4.65], [2.38, 4.65], [1.42, 5.15], [2.38, 5.15]].forEach(p => box(0.06, 0.7, 0.06, woodDark, p[0], 0.36, p[1], g));
+    box(0.44, 0.06, 0.44, M(0xe2725b, 0.9), 1.9, 0.44, 4.3, g);
+    box(0.44, 0.5, 0.06, M(0xe2725b, 0.9), 1.9, 0.7, 4.12, g);
+    // toy box + toys
+    box(0.8, 0.5, 0.6, M(0x5aa9a0, 0.9), 2.2, 0.25, 5.6, g);
+    const ball = new THREE.Mesh(new THREE.SphereGeometry(0.16, 16, 12), M(0xef6f6f, 0.8)); ball.position.set(3.0, 0.16, 4.9); ball.castShadow = true; g.add(ball);
+    const ball2 = new THREE.Mesh(new THREE.SphereGeometry(0.13, 16, 12), M(0x6fa8dc, 0.8)); ball2.position.set(3.5, 0.13, 5.3); ball2.castShadow = true; g.add(ball2);
+    const rug = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 1.9), M(0x7fb8a4, 1));
+    rug.rotation.x = -Math.PI / 2; rug.position.set(3.2, 0.012, 2.6); rug.receiveShadow = true; g.add(rug);
+  })();
 
-  // lamps + lights per room
+  /* ---------------- kitchen ---------------- */
+  (function kitchen() {
+    const k = 'kitchen', g = world_group_rooms[k];
+    const cab = M(0xdfe3e6, 0.75);
+    const top = M(0x8d9298, 0.5, 0.25);
+    box(3.4, 0.86, 0.65, cab, -4.1, 0.43, 5.6, g);
+    box(3.5, 0.07, 0.7, top, -4.1, 0.9, 5.6, g);
+    box(3.4, 0.7, 0.4, cab, -4.1, 2.1, 5.75, g);
+    box(1.9, 0.86, 1.0, cab, -3.0, 0.43, 3.1, g);
+    box(2.0, 0.07, 1.1, top, -3.0, 0.9, 3.1, g);
+    // sink
+    box(0.55, 0.06, 0.42, M(0xc7ccd2, 0.35, 0.6), -4.6, 0.9, 5.55, g);
+    cyl(0.02, 0.02, 0.28, metal, -4.6, 1.05, 5.78, g);
+    // stove + hood
+    box(0.62, 0.06, 0.52, M(0x14171c, 0.4, 0.5), -3.4, 0.94, 5.6, g);
+    box(0.7, 0.35, 0.5, darkMetal, -3.4, 2.45, 5.65, g);
+    // fridge
+    const fridge = box(0.8, 1.9, 0.72, M(0xc9ced6, 0.35, 0.55), -1.6, 0.95, 5.5, g);
+    box(0.02, 0.5, 0.6, M(0x8f959d, 0.4, 0.4), -1.22, 1.2, 5.5, g);
+    // small table
+    box(0.9, 0.06, 0.9, woodLight, -2.4, 0.72, 2.6, g);
+    [[-2.8, 2.25], [-2.0, 2.25], [-2.8, 2.95], [-2.0, 2.95]].forEach(p => box(0.06, 0.7, 0.06, woodDark, p[0], 0.36, p[1], g));
+  })();
+
+  /* ---------------- lamps + room lights ---------------- */
   const lamps = {}, lights = {};
   rooms.forEach(r => {
-    const pole = cyl(0.04, 0.05, 1.5, M(0xb9c7d6, 0.35, 0.85), r.x + 1.9, 0.75, r.z + 1.9);
-    const shadeMat = new THREE.MeshStandardMaterial({ color: 0xfff0cf, emissive: 0xffd08a, emissiveIntensity: 0, roughness: 0.6 });
-    const shade = new THREE.Mesh(new THREE.ConeGeometry(0.34, 0.42, 20, 1, true), shadeMat);
-    shade.position.set(r.x + 1.9, 1.55, r.z + 1.9);
-    shade.castShadow = false;
-    world.add(shade);
+    const g = world_group_rooms[r.key];
+    const lx = r.x + (r.x > 0 ? -1.7 : 1.7), lz = r.z + (r.z > 0 ? -1.7 : 1.7);
+    cyl(0.035, 0.05, 1.45, metal, lx, 0.73, lz, g);
+    const shadeMat = new THREE.MeshStandardMaterial({ color: 0xfff3d6, emissive: 0xffcf8a, emissiveIntensity: 0, roughness: 0.6, side: THREE.DoubleSide });
+    const shade = new THREE.Mesh(new THREE.ConeGeometry(0.32, 0.4, 22, 1, true), shadeMat);
+    shade.position.set(lx, 1.55, lz); g.add(shade);
+    tag(shade, r.key);
     lamps[r.key] = shade;
-    const pl = new THREE.PointLight(0xffcf8f, 0, 10, 2);
-    pl.position.set(r.x + 1.9, 1.6, r.z + 1.9);
-    world.add(pl);
+    const pl = new THREE.PointLight(0xffd9a6, 0, 9, 2);
+    pl.position.set(lx, 1.62, lz);
+    g.add(pl);
     lights[r.key] = pl;
-    // clickable floor already tagged; tag lamp too
-    shade.userData.room = r.key;
   });
 
-  // person
-  const personMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0a5f80, emissiveIntensity: 1.2, roughness: 0.5 });
-  const person = new THREE.Mesh(new THREE.CapsuleGeometry(0.24, 0.62, 6, 12), personMat);
-  person.castShadow = true;
-  person.visible = false;
+  /* ---------------- the person ---------------- */
+  const person = new THREE.Group();
+  const skin = M(0xd8a273, 0.8);
+  const shirt = M(0x3f6f9e, 0.9);
+  const pants = M(0x2f3b4d, 0.95);
+  const shoes = M(0x1b1e24, 0.7);
+  const hairMat = M(0x241a14, 0.9);
+  const torso = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.5, 0.22), shirt);
+  torso.position.y = 1.2; torso.castShadow = true; person.add(torso);
+  const hips = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.18, 0.21), pants);
+  hips.position.y = 0.94; hips.castShadow = true; person.add(hips);
+  const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.06, 0.08, 10), skin);
+  neck.position.y = 1.48; person.add(neck);
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.115, 20, 16), skin);
+  head.position.y = 1.6; head.castShadow = true; person.add(head);
+  const hair = new THREE.Mesh(new THREE.SphereGeometry(0.121, 20, 16, 0, Math.PI * 2, 0, Math.PI * 0.62), hairMat);
+  hair.position.y = 1.615; person.add(hair);
+  const nose = new THREE.Mesh(new THREE.ConeGeometry(0.02, 0.05, 8), skin);
+  nose.position.set(0, 1.58, 0.115); nose.rotation.x = Math.PI / 2; person.add(nose);
+
+  function limb(px, py, len1, len2, r1, r2, matA, matB, footMat) {
+    const pivot = new THREE.Group();
+    pivot.position.set(px, py, 0);
+    const a = new THREE.Mesh(new THREE.CapsuleGeometry(r1, len1, 4, 10), matA);
+    a.position.y = -(len1 / 2 + r1 * 0.4); a.castShadow = true; pivot.add(a);
+    const b = new THREE.Mesh(new THREE.CapsuleGeometry(r2, len2, 4, 10), matB);
+    b.position.y = -(len1 + r1 * 0.8 + len2 / 2); b.castShadow = true; pivot.add(b);
+    if (footMat) {
+      const foot = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.06, 0.23), footMat);
+      foot.position.set(0, -(len1 + r1 * 0.8 + len2 + 0.06), 0.05); foot.castShadow = true; pivot.add(foot);
+    }
+    person.add(pivot);
+    return pivot;
+  }
+  const armL = limb(-0.23, 1.4, 0.24, 0.24, 0.055, 0.047, shirt, skin, null);
+  const armR = limb(0.23, 1.4, 0.24, 0.24, 0.055, 0.047, shirt, skin, null);
+  const legL = limb(-0.1, 0.9, 0.32, 0.34, 0.075, 0.062, pants, pants, shoes);
+  const legR = limb(0.1, 0.9, 0.32, 0.34, 0.075, 0.062, pants, pants, shoes);
+  armL.rotation.z = 0.08; armR.rotation.z = -0.08;
+  person.position.set(0, 0, 0.6);
+  person.rotation.y = Math.PI;
   world.add(person);
 
-  // dust
-  const dustGeo = new THREE.BufferGeometry();
-  const N = 90, pos = new Float32Array(N * 3);
-  for (let i = 0; i < N; i++) {
-    pos[i * 3] = (Math.random() - .5) * 11;
-    pos[i * 3 + 1] = Math.random() * 3;
-    pos[i * 3 + 2] = (Math.random() - .5) * 11;
+  /* ---------------- camera + interaction ---------------- */
+  let az = 0, azT = 0, el = 0.12, elT = 0.12;
+  function frameCamera() {
+    const wide = camera.aspect > 1.25;
+    const d = wide ? 17.2 : 21.5;
+    camera.position.set(d * 0.66, d * 0.62, d * 0.7);
+    camera.lookAt(0, 0.45, 0);
   }
-  dustGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-  const dust = new THREE.Points(dustGeo, new THREE.PointsMaterial({ color: 0x8fd4ff, size: 0.045, transparent: true, opacity: 0.55 }));
-  world.add(dust);
-
-  // ---- interaction ----
-  const ray = new THREE.Raycaster();
-  const ndc = new THREE.Vector2();
-  let dragging = false, moved = 0, lastX = 0, lastY = 0;
-  let az = 0, azTarget = 0, el = 0, elTarget = 0;
-
-  canvas.addEventListener('pointerdown', e => {
-    dragging = true; moved = 0; lastX = e.clientX; lastY = e.clientY;
-    canvas.setPointerCapture && canvas.setPointerCapture(e.pointerId);
-  });
-  canvas.addEventListener('pointermove', e => {
-    if (!dragging) return;
-    const dx = e.clientX - lastX, dy = e.clientY - lastY;
-    lastX = e.clientX; lastY = e.clientY;
-    moved += Math.abs(dx) + Math.abs(dy);
-    azTarget = Math.max(-1.0, Math.min(1.0, azTarget + dx * 0.006));
-    elTarget = Math.max(-0.22, Math.min(0.3, elTarget + dy * 0.003));
-  });
-  canvas.addEventListener('pointerup', e => {
-    dragging = false;
-    if (moved < 8) {
-      const r = canvas.getBoundingClientRect();
-      ndc.x = ((e.clientX - r.left) / r.width) * 2 - 1;
-      ndc.y = -((e.clientY - r.top) / r.height) * 2 + 1;
-      ray.setFromCamera(ndc, camera);
-      const hits = ray.intersectObjects([...Object.values(floors), ...Object.values(lamps)], false);
-      if (hits.length) {
-        const key = hits[0].object.userData.room;
-        if (key && typeof window.toggleSensor === 'function') window.toggleSensor(key);
-      }
-    }
-  });
-  canvas.addEventListener('pointercancel', () => { dragging = false; });
-
   function resize() {
     const r = canvas.parentElement.getBoundingClientRect();
-    const w = Math.max(320, r.width), h = Math.max(360, r.height);
+    const w = Math.max(320, r.width), h = Math.max(380, r.height);
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
+    frameCamera();
   }
   resize();
   if (window.ResizeObserver) new ResizeObserver(resize).observe(canvas.parentElement);
   window.addEventListener('resize', resize);
 
-  const clock = new THREE.Clock();
-  let personTarget = new THREE.Vector3();
-  let personPos = new THREE.Vector3(0, 0, 0);
+  const ray = new THREE.Raycaster();
+  const ndc = new THREE.Vector2();
+  let dragging = false, moved = 0, lx = 0, ly = 0;
+  canvas.addEventListener('pointerdown', e => {
+    dragging = true; moved = 0; lx = e.clientX; ly = e.clientY;
+    if (canvas.setPointerCapture) canvas.setPointerCapture(e.pointerId);
+  });
+  canvas.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    const dx = e.clientX - lx, dy = e.clientY - ly;
+    lx = e.clientX; ly = e.clientY;
+    moved += Math.abs(dx) + Math.abs(dy);
+    azT = Math.max(-0.9, Math.min(0.9, azT + dx * 0.005));
+    elT = Math.max(0.02, Math.min(0.42, elT + dy * 0.0025));
+  });
+  canvas.addEventListener('pointerup', e => {
+    dragging = false;
+    if (moved > 8) return;
+    const r = canvas.getBoundingClientRect();
+    ndc.x = ((e.clientX - r.left) / r.width) * 2 - 1;
+    ndc.y = -((e.clientY - r.top) / r.height) * 2 + 1;
+    ray.setFromCamera(ndc, camera);
+    const hits = ray.intersectObjects(pickables, false);
+    if (hits.length) {
+      const key = hits[0].object.userData.room;
+      if (key && typeof window.toggleSensor === 'function') window.toggleSensor(key);
+    }
+  });
+  canvas.addEventListener('pointercancel', () => { dragging = false; });
 
-  function roomCenter(key) {
-    const r = rooms.find(x => x.key === key);
-    return r ? new THREE.Vector3(r.x, 0, r.z) : new THREE.Vector3(0, 0, 0);
+  /* ---------------- walking ---------------- */
+  const roomPos = {};
+  rooms.forEach(r => { roomPos[r.key] = new THREE.Vector3(r.x + (r.x > 0 ? 0.4 : -0.4), 0, r.z + (r.z > 0 ? 0.6 : -0.2)); });
+  const doorPos = {
+    livingRoom: new THREE.Vector3(-0.85, 0, -0.85),
+    bedroom: new THREE.Vector3(0.85, 0, -0.85),
+    kidRoom: new THREE.Vector3(0.85, 0, 0.85),
+    kitchen: new THREE.Vector3(-0.85, 0, 0.85)
+  };
+  const hallPos = new THREE.Vector3(0, 0, 0.2);
+
+  function roomOf(pos) {
+    let best = null, bd = 1e9;
+    for (const k in roomPos) {
+      const d = pos.distanceTo(roomPos[k]);
+      if (d < bd) { bd = d; best = k; }
+    }
+    return best;
   }
+  let path = [];
+  let targetKey = 'hall';
+  function buildPath(from, toKey) {
+    const fromKey = roomOf(from);
+    const p = [];
+    if (toKey === 'hall') {
+      if (fromKey) p.push(doorPos[fromKey].clone());
+      p.push(hallPos.clone());
+      return p;
+    }
+    if (fromKey && fromKey !== toKey) {
+      p.push(doorPos[fromKey].clone());
+      p.push(hallPos.clone());
+    }
+    p.push(doorPos[toKey].clone());
+    p.push(roomPos[toKey].clone());
+    return p;
+  }
+
+  /* ---------------- loop ---------------- */
+  const clock = new THREE.Clock();
+  let phase = 0, idle = 0, heading = Math.PI, prevPeople = {}, activeRoom = null;
 
   function frame() {
     requestAnimationFrame(frame);
-    const t = clock.getElapsedTime();
+    const dt = Math.min(0.05, clock.getDelta());
+    const t = clock.elapsedTime;
+
+    az += (azT - az) * 0.08;
+    el += (elT - el) * 0.08;
+    world.rotation.y = az;
+    world.rotation.x = el * 0.12;
+
     const state = window.roomsRef || null;
 
-    az += (azTarget - az) * 0.07;
-    el += (elTarget - el) * 0.07;
-    world.rotation.y = az;
-    world.rotation.x = el * 0.35;
-
-    dust.rotation.y = t * 0.03;
-    dust.position.y = Math.sin(t * 0.6) * 0.12;
-
-    let active = null;
+    // pick the room the person should be in
     if (state) {
-      for (const key in lights) {
-        const on = state[key] && state[key].lightStatus === 'ON';
-        lights[key].intensity += ((on ? 16 : 0) - lights[key].intensity) * 0.08;
-        lamps[key].material.emissiveIntensity += ((on ? 2.2 : 0) - lamps[key].material.emissiveIntensity) * 0.08;
-        if (state[key] && state[key].hasPeople) active = key;
+      for (const k in state) {
+        const now = !!(state[k] && state[k].hasPeople);
+        if (now && !prevPeople[k]) activeRoom = k;
+        prevPeople[k] = now;
+      }
+      const anyPeople = Object.keys(state).some(k => state[k] && state[k].hasPeople);
+      if (!anyPeople) activeRoom = null;
+    }
+    const wantKey = activeRoom || 'hall';
+    if (wantKey !== targetKey) {
+      targetKey = wantKey;
+      path = buildPath(person.position, targetKey);
+    }
+
+    // lights
+    if (state) {
+      for (const k in lights) {
+        const on = !!(state[k] && state[k].lightStatus === 'ON');
+        lights[k].intensity += ((on ? 15 : 0) - lights[k].intensity) * Math.min(1, dt * 6);
+        const sh = lamps[k];
+        if (sh) sh.material.emissiveIntensity += ((on ? 1.9 : 0) - sh.material.emissiveIntensity) * Math.min(1, dt * 6);
+      }
+      const tv = world_group_rooms.livingRoom && world_group_rooms.livingRoom.children.find(o => o.userData && o.userData.screen);
+      if (tv) {
+        const on = !!(state.livingRoom && state.livingRoom.lightStatus === 'ON');
+        const s = tv.userData.screen;
+        s.material.emissiveIntensity += ((on ? 1.5 : 0.22) - s.material.emissiveIntensity) * Math.min(1, dt * 4);
       }
     }
-    if (active) {
-      person.visible = true;
-      personTarget.copy(roomCenter(active));
-      personPos.lerp(personTarget, 0.06);
-      person.position.set(personPos.x + Math.sin(t * 1.6) * 0.5, 0.5, personPos.z + Math.cos(t * 1.2) * 0.4);
-      person.rotation.y = t * 0.8;
+
+    // walking
+    let walking = false;
+    if (path.length) {
+      const goal = path[0];
+      const dx = goal.x - person.position.x, dz = goal.z - person.position.z;
+      const dist = Math.hypot(dx, dz);
+      if (dist < 0.07) {
+        path.shift();
+      } else {
+        walking = true;
+        const speed = 1.15;
+        const step = Math.min(dist, speed * dt);
+        person.position.x += (dx / dist) * step;
+        person.position.z += (dz / dist) * step;
+        const want = Math.atan2(dx, dz);
+        let diff = want - heading;
+        while (diff > Math.PI) diff -= Math.PI * 2;
+        while (diff < -Math.PI) diff += Math.PI * 2;
+        heading += diff * Math.min(1, dt * 9);
+      }
+    }
+    person.rotation.y = heading;
+
+    if (walking) {
+      phase += dt * 7.4;
+      const sw = Math.sin(phase);
+      legL.rotation.x = sw * 0.55;
+      legR.rotation.x = -sw * 0.55;
+      armL.rotation.x = -sw * 0.42;
+      armR.rotation.x = sw * 0.42;
+      person.position.y = Math.abs(Math.sin(phase)) * 0.035;
+      idle = 0;
     } else {
-      person.visible = false;
+      idle += dt;
+      const k = Math.min(1, dt * 6);
+      legL.rotation.x += (0 - legL.rotation.x) * k;
+      legR.rotation.x += (0 - legR.rotation.x) * k;
+      armL.rotation.x += (Math.sin(idle * 1.1) * 0.05 - armL.rotation.x) * k;
+      armR.rotation.x += (-Math.sin(idle * 1.1) * 0.05 - armR.rotation.x) * k;
+      person.position.y = Math.sin(idle * 1.6) * 0.008;
+      person.rotation.y = heading + Math.sin(idle * 0.55) * 0.12;
     }
 
-    renderer.render(scene, camera);
+    if (canvas.offsetParent !== null) renderer.render(scene, camera);
   }
   frame();
 
   window.__room3dWake = function () { resize(); };
+  window.__room3dFocus = function (key) {
+    if (key && roomPos[key]) { targetKey = key; path = buildPath(person.position, key); }
+  };
 }
+
 </script>
 
-<script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js';
 
-const cv = document.getElementById('robotCanvas');
-if (cv) {
-  try { robot(); } catch (e) {
-    console.warn('robot 3D failed', e);
-    const p = cv.parentElement;
-    if (p) { cv.remove(); p.insertAdjacentHTML('beforeend', '<div class="robot-fallback">🤖</div>'); }
+
+<script>
+/* ===================================================================
+   v2 — التحكم الصوتي + أدوات واجهة الشات + إعادة الرسم عند تغيير اللغة
+   =================================================================== */
+(function () {
+  'use strict';
+
+  const $ = id => document.getElementById(id);
+  const isAr = () => (typeof currentLang === 'undefined' ? true : currentLang === 'ar');
+
+  /* ---------------- مساعد الشات: رسائل + اقتراحات ---------------- */
+  const CHIPS = {
+    ar: ['فاتورتي كام؟', 'أكتر جهاز بيسحب', 'اديني نصايح', 'ميزانيتي', 'غرفة التحكم'],
+    en: ['What is my bill?', 'Top consumer', 'Give me tips', 'My budget', 'Control room']
+  };
+  function msgAvatar() {
+    return '<span class="msg-avatar">' + (isAr() ? 'ن' : 'N') + '</span>';
   }
-}
+  window.appendMsg = function (role, html) {
+    const body = $('chatDisplay');
+    if (!body) return null;
+    const row = document.createElement('div');
+    row.className = 'msg-row ' + (role === 'user' ? 'user' : 'bot');
+    row.innerHTML = (role === 'user' ? '' : msgAvatar()) +
+      '<div class="msg ' + (role === 'user' ? 'user' : 'bot') + '">' + html + '</div>';
+    body.appendChild(row);
+    body.scrollTop = body.scrollHeight;
+    return row;
+  };
+  window.renderChatChips = function () {
+    const box = $('chatChips');
+    if (!box) return;
+    box.innerHTML = '';
+    (CHIPS[isAr() ? 'ar' : 'en'] || []).forEach(q => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.innerText = q;
+      b.onclick = () => window.quickAsk(q);
+      box.appendChild(b);
+    });
+  };
+  window.quickAsk = function (text) {
+    const input = $('chatInput');
+    if (!input) return;
+    input.value = text;
+    if (typeof sendChat === 'function') sendChat();
+  };
 
-function robot() {
-  const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 50);
-  camera.position.set(0, 1.25, 4.6);
-  camera.lookAt(0, 1.05, 0);
+  /* ---------------- إعادة الرسم عند تغيير اللغة ---------------- */
+  window.__onLangChange = function () {
+    window.renderChatChips();
+    const welcome = $('chatWelcomeMsg');
+    if (welcome && typeof translations !== 'undefined') welcome.innerHTML = translations[currentLang].chatWelcome;
+    const box = $('aiResultBox');
+    if (box && box.style.display === 'block' && box.dataset.local === '1' && typeof localAdviceHtml === 'function') {
+      box.innerHTML = localAdviceHtml();
+    }
+    if (typeof currentPlace !== 'undefined' && currentPlace && typeof loadWeather === 'function') {
+      loadWeather(currentPlace.lat, currentPlace.lon, currentPlace.name);
+    } else if (typeof useMyLocation === 'function') {
+      useMyLocation(false);
+    }
+    if (typeof updateHouseSummary === 'function') updateHouseSummary();
+    if (typeof syncRoomUI === 'function') syncRoomUI();
+    if (typeof updateUI === 'function') updateUI();
+  };
 
-  scene.add(new THREE.HemisphereLight(0xbfe6ff, 0x0a1020, 1.4));
-  const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(2.5, 4, 3); scene.add(key);
-  const rim = new THREE.PointLight(0x38bdf8, 26, 12); rim.position.set(-2.4, 1.6, -2); scene.add(rim);
-  const rim2 = new THREE.PointLight(0x10b981, 18, 10); rim2.position.set(2.6, 0.6, -1.5); scene.add(rim2);
-
-  const g = new THREE.Group();
-  scene.add(g);
-
-  const shell = new THREE.MeshStandardMaterial({ color: 0xe8f1ff, roughness: 0.32, metalness: 0.35 });
-  const dark = new THREE.MeshStandardMaterial({ color: 0x0a1424, roughness: 0.25, metalness: 0.6 });
-  const neon = new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x38bdf8, emissiveIntensity: 2.4, roughness: 0.4 });
-  const mint = new THREE.MeshStandardMaterial({ color: 0x10b981, emissive: 0x10b981, emissiveIntensity: 1.6, roughness: 0.4 });
-
-  const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.52, 0.5, 8, 20), shell);
-  body.position.y = 0.62; g.add(body);
-
-  const chest = new THREE.Mesh(new THREE.TorusGeometry(0.17, 0.045, 10, 24), neon);
-  chest.position.set(0, 0.72, 0.5); chest.rotation.x = 0.1; g.add(chest);
-
-  const head = new THREE.Mesh(new THREE.SphereGeometry(0.62, 32, 32), shell);
-  head.position.y = 1.58; head.scale.set(1, 0.94, 0.96); g.add(head);
-
-  const visor = new THREE.Mesh(new THREE.SphereGeometry(0.63, 32, 32, -0.9, 1.8, 0.55, 0.9), dark);
-  visor.position.set(0, 1.58, 0.06); visor.rotation.y = -Math.PI / 2; visor.scale.set(1.01, 0.98, 1.01); g.add(visor);
-
-  const eyeGeo = new THREE.SphereGeometry(0.075, 16, 16);
-  const eyeL = new THREE.Mesh(eyeGeo, neon); eyeL.position.set(-0.2, 1.6, 0.55); g.add(eyeL);
-  const eyeR = new THREE.Mesh(eyeGeo, neon); eyeR.position.set(0.2, 1.6, 0.55); g.add(eyeR);
-
-  const ant = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.42, 10), dark);
-  ant.position.set(0, 2.22, 0); g.add(ant);
-  const antTip = new THREE.Mesh(new THREE.SphereGeometry(0.085, 16, 16), mint);
-  antTip.position.set(0, 2.46, 0); g.add(antTip);
-
-  const armGeo = new THREE.CapsuleGeometry(0.13, 0.34, 6, 12);
-  const armL = new THREE.Mesh(armGeo, shell); armL.position.set(-0.66, 0.66, 0); armL.rotation.z = 0.32; g.add(armL);
-  const armR = new THREE.Mesh(armGeo, shell); armR.position.set(0.66, 0.66, 0); armR.rotation.z = -0.32; g.add(armR);
-  const handL = new THREE.Mesh(new THREE.SphereGeometry(0.14, 16, 16), dark); handL.position.set(-0.76, 0.36, 0); g.add(handL);
-  const handR = new THREE.Mesh(new THREE.SphereGeometry(0.14, 16, 16), dark); handR.position.set(0.76, 0.36, 0); g.add(handR);
-
-  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.5, 0.035, 10, 40), mint);
-  ring.position.y = 0.02; ring.rotation.x = Math.PI / 2; g.add(ring);
-
-  g.position.y = -0.55;
-
-  function resize() {
-    const r = cv.getBoundingClientRect();
-    const s = Math.max(60, Math.min(r.width, r.height));
-    renderer.setSize(s, s, false);
-    camera.aspect = 1; camera.updateProjectionMatrix();
+  /* ---------------- التحكم الصوتي ---------------- */
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const AR_DIGITS = { '٠': '0', '١': '1', '٢': '2', '٣': '3', '٤': '4', '٥': '5', '٦': '6', '٧': '7', '٨': '8', '٩': '9' };
+  function norm(text) {
+    return String(text || '')
+      .replace(/[٠-٩]/g, d => AR_DIGITS[d] || d)
+      .replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه')
+      .replace(/[ًٌٍَُِّْـ]/g, '')
+      .toLowerCase().trim();
   }
-  resize();
-  if (window.ResizeObserver) new ResizeObserver(resize).observe(cv.parentElement);
-
-  let spin = 0, spinV = 0, pointerX = 0;
-  window.__robotSpin = function () { spinV = 14; };
-  window.addEventListener('pointermove', e => { pointerX = (e.clientX / window.innerWidth - 0.5) * 2; }, { passive: true });
-
-  const clock = new THREE.Clock();
-  function frame() {
-    requestAnimationFrame(frame);
-    const t = clock.getElapsedTime();
-    const st = window.pageYOffset || document.documentElement.scrollTop || 0;
-    const prog = st / Math.max(1, document.body.scrollHeight - window.innerHeight);
-    spin += spinV * 0.016; spinV *= 0.94;
-    g.rotation.y = Math.sin(t * 0.5) * 0.22 + pointerX * 0.5 + prog * Math.PI * 2.2 + spin;
-    g.position.y = -0.55 + Math.sin(t * 1.5) * 0.06;
-    g.rotation.z = Math.sin(t * 0.8) * 0.04;
-    antTip.scale.setScalar(1 + Math.sin(t * 4) * 0.18);
-    antTip.material.emissiveIntensity = 1.4 + Math.sin(t * 4) * 0.7;
-    chest.material.emissiveIntensity = 2 + Math.sin(t * 2.2) * 0.8;
-    const blink = (Math.sin(t * 1.1) > 0.985) ? 0.15 : 1;
-    eyeL.scale.y = eyeR.scale.y = blink;
-    renderer.render(scene, camera);
+  function say(text) { if (typeof speakText === 'function') speakText(String(text).replace(/<[^>]*>/g, ' ')); }
+  function hint(text) {
+    const el = $('voiceHint');
+    if (!el) return;
+    el.innerText = text;
+    el.classList.add('show');
+    clearTimeout(hint._t);
+    hint._t = setTimeout(() => el.classList.remove('show'), 3200);
   }
-  frame();
-}
+  function billText() {
+    const list = (typeof devices !== 'undefined' ? devices : []).slice();
+    const kwh = list.reduce((s, d) => s + (d.monthlyKwh || 0), 0);
+    const cost = typeof calculateCost === 'function' ? calculateCost(kwh) : 0;
+    if (!list.length) return isAr() ? 'لسه مفيش أجهزة مضافة. قولي «ضيف تكييف 1200 وات 8 ساعات».' : 'No devices yet. Try "add AC 1200 watt 8 hours".';
+    return isAr()
+      ? 'فاتورتك التقديرية حوالي ' + Math.round(cost) + ' جنيه لاستهلاك ' + kwh.toFixed(0) + ' كيلوواط ساعة على ' + list.length + ' جهاز.'
+      : 'Your estimated bill is about ' + Math.round(cost) + ' EGP for ' + kwh.toFixed(0) + ' kWh across ' + list.length + ' devices.';
+  }
+  function topText() {
+    const list = (typeof devices !== 'undefined' ? devices : []).slice().sort((a, b) => b.monthlyKwh - a.monthlyKwh);
+    if (!list.length) return isAr() ? 'ضيف أجهزتك الأول وأنا أقولك أكتر جهاز بيسحب.' : 'Add your devices first.';
+    return isAr()
+      ? 'أكتر جهاز بيسحب عندك ' + list[0].name + ' بحوالي ' + list[0].monthlyKwh.toFixed(0) + ' كيلوواط ساعة في الشهر.'
+      : list[0].name + ' is your top consumer at about ' + list[0].monthlyKwh.toFixed(0) + ' kWh a month.';
+  }
+  function roomKeyFrom(t) {
+    if (/معيش|صال[هة]|living/.test(t)) return 'livingRoom';
+    if (/نوم|bed/.test(t)) return 'bedroom';
+    if (/اطفال|kid/.test(t)) return 'kidRoom';
+    if (/مطبخ|kitchen/.test(t)) return 'kitchen';
+    return null;
+  }
+  function setBudget(n) {
+    const el = $('budgetInput');
+    if (!el) return;
+    el.value = String(Math.max(1, n));
+    if (typeof updateUI === 'function') updateUI();
+  }
+  function addDeviceVoice(t) {
+    const nums = (t.match(/\d+(\.\d+)?/g) || []).map(Number);
+    if (!nums.length) return isAr() ? 'قول الوات والساعات. مثال: ضيف تكييف 1200 وات 8 ساعات.' : 'Say watts and hours, e.g. add AC 1200 watt 8 hours.';
+    const watt = nums[0];
+    const hours = nums.length > 1 ? nums[1] : 4;
+    let name = t.replace(/(ضيف|اضف|add|وات|watt|ساعه|ساعات|hours|hour|\d+(\.\d+)?)/g, ' ').replace(/\s+/g, ' ').trim();
+    if (!name) name = isAr() ? 'جهاز' : 'Device';
+    const monthlyKwh = (watt * hours * 30) / 1000;
+    if (typeof devices !== 'undefined') {
+      devices.push({ name: name, watt: watt, hours: hours, freq: 30, monthlyKwh: monthlyKwh, estCost: 0 });
+      if (typeof updateUI === 'function') updateUI();
+      if (typeof saveDevicesToStorage === 'function') saveDevicesToStorage();
+    }
+    return isAr() ? 'ضفت ' + name + ' على ' + watt + ' وات لمدة ' + hours + ' ساعات في اليوم.' : 'Added ' + name + ' at ' + watt + 'W for ' + hours + ' hours a day.';
+  }
+
+  const INTENTS = [
+    { test: t => /(المتتبع|التراكر|tracker|الادوات|الاجهزه)/.test(t) && /(افتح|ادخل|روح|open|go)/.test(t), run: () => { enterPart('tracker'); return isAr() ? 'فتحت المتتبع.' : 'Opening the tracker.'; } },
+    { test: t => /(غرفه التحكم|الغرفه|control room|room)/.test(t) && /(افتح|ادخل|روح|open|go|show)/.test(t), run: () => { enterPart('room'); return isAr() ? 'دخلت غرفة التحكم.' : 'Opening the control room.'; } },
+    { test: t => /(الرئيسيه|الرئيسية|البدايه|home|start)/.test(t), run: () => { enterPart('home'); return isAr() ? 'رجعت للرئيسية.' : 'Back to home.'; } },
+    { test: t => /(فاتور|bill|cost|تكلفه)/.test(t), run: billText },
+    { test: t => /(اكتر|اعلي|اكثر|top|highest|most)/.test(t), run: topText },
+    { test: t => /(نصايح|نصيحه|tips|advice|وفر|توفير)/.test(t), run: () => { if (typeof analyzeWithAI === 'function') analyzeWithAI(); return isAr() ? 'بجهزلك نصايح على أجهزتك.' : 'Preparing tips for your devices.'; } },
+    { test: t => /(طقس|جو|weather|درجه الحراره)/.test(t), run: () => { const p = $('liveWeatherText'); return (p && p.innerText) ? p.innerText : (isAr() ? 'لسه بجيب الطقس.' : 'Still loading the weather.'); } },
+    { test: t => /(ميزانيه|budget)/.test(t) && /\d/.test(t), run: t => { const n = Number((t.match(/\d+/) || [0])[0]); setBudget(n); return isAr() ? 'ظبطت الميزانية على ' + n + ' جنيه.' : 'Budget set to ' + n + ' EGP.'; } },
+    { test: t => /(ميزانيه|budget)/.test(t), run: () => { const b = $('budgetInput'); const n = b ? Number(b.value) : 0; return isAr() ? 'ميزانيتك الحالية ' + n + ' جنيه.' : 'Your budget is ' + n + ' EGP.'; } },
+    { test: t => /(نوم|sleep)/.test(t), run: () => { applyRoutine('sleep'); return isAr() ? 'شغلت وضع النوم.' : 'Sleep mode on.'; } },
+    { test: t => /(سينما|cinema|فيلم)/.test(t), run: () => { applyRoutine('cinema'); return isAr() ? 'شغلت وضع السينما.' : 'Cinema mode on.'; } },
+    { test: t => /(مغادر|خروج|بره|leave|away)/.test(t), run: () => { applyRoutine('leave'); return isAr() ? 'قفلت كل الأنوار، وضع المغادرة.' : 'All lights off, away mode.'; } },
+    { test: t => /(قفل|اطفي|اقفل|طف|شغل|افتح|نور|light|on|off)/.test(t) && !!roomKeyFrom(t), run: t => {
+        const key = roomKeyFrom(t);
+        const wantOff = /(قفل|اطفي|اقفل|طف|off|turn off)/.test(t);
+        if (typeof rooms === 'undefined' || !rooms[key]) return isAr() ? 'مش لاقي الغرفة دي.' : 'Room not found.';
+        if (!!rooms[key].hasPeople === wantOff) toggleSensor(key);
+        const nm = isAr() ? rooms[key].name : rooms[key].nameEn;
+        return isAr() ? (wantOff ? 'قفلت نور ' + nm + '.' : 'شغلت نور ' + nm + '.') : (wantOff ? 'Turned off ' + nm + ' light.' : 'Turned on ' + nm + ' light.');
+      } },
+    { test: t => /(ضيف|اضف|add)/.test(t) && /\d/.test(t), run: addDeviceVoice },
+    { test: t => /(انجليزي|english)/.test(t), run: () => { if (isAr()) toggleLanguage(); return 'Switched to English.'; } },
+    { test: t => /(عربي|arabic)/.test(t), run: () => { if (!isAr()) toggleLanguage(); return 'اتكلمت عربي.'; } },
+    { test: t => /(دليل|مساعده|help|guide)/.test(t), run: () => { showGuide(); return isAr() ? 'فتحت دليل الاستخدام.' : 'Opening the guide.'; } }
+  ];
+
+  async function handle(text) {
+    const t = norm(text);
+    for (const it of INTENTS) {
+      if (it.test(t)) {
+        try { const out = await it.run(t); if (out) { hint(out); say(out); } } catch (e) { console.warn('voice intent failed', e); }
+        return true;
+      }
+    }
+    // مفيش أمر واضح: ابعت الكلام للمساعد
+    const input = $('chatInput');
+    if (input) input.value = text;
+    if (typeof sendChat === 'function') sendChat();
+    return false;
+  }
+
+  const VoiceCtl = {
+    supported: !!SR,
+    rec: null,
+    listening: false,
+    start() {
+      if (!SR) { showToast(isAr() ? 'المتصفح ده مش بيدعم التحكم الصوتي' : 'This browser has no voice support', 'error'); return; }
+      if (this.listening) return;
+      this.rec = new SR();
+      this.rec.lang = isAr() ? 'ar-EG' : 'en-US';
+      this.rec.continuous = false;
+      this.rec.interimResults = false;
+      this.rec.maxAlternatives = 1;
+      this.rec.onstart = () => { this.listening = true; document.querySelectorAll('.voice-chip').forEach(b => b.classList.add('listening')); hint(isAr() ? '🎙️ اتكلم…' : '🎙️ Listening…'); };
+      this.rec.onresult = e => { const txt = e.results[0][0].transcript; hint('«' + txt + '»'); handle(txt); };
+      this.rec.onerror = e => { if (e.error === 'not-allowed') showToast(isAr() ? 'لازم تسمح بالميكروفون' : 'Microphone permission needed', 'error'); };
+      this.rec.onend = () => { this.listening = false; document.querySelectorAll('.voice-chip').forEach(b => b.classList.remove('listening')); };
+      try { this.rec.start(); } catch (e) { console.warn(e); }
+    },
+    stop() { if (this.rec && this.listening) { try { this.rec.stop(); } catch (e) { } } },
+    toggle() { this.listening ? this.stop() : this.start(); }
+  };
+  window.VoiceCtl = VoiceCtl;
+  window.voiceToggle = () => VoiceCtl.toggle();
+  window.voiceHandle = handle;
+
+  document.addEventListener('DOMContentLoaded', () => {
+    window.renderChatChips();
+  });
+})();
+
 </script>
-
 </body>
 </html>
