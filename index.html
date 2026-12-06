@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#03050a">
+<meta name="theme-color" content="#060708">
 <title>Power Hunter | صائد الطاقة</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -807,6 +807,304 @@ body.ph-chat-open .floating-buttons-container{opacity:0 !important;pointer-event
 body.ph-chat-open .ph-launcher{opacity:0 !important;pointer-events:none !important}
 
 </style>
+<style id="v4">
+/* ===== v4: motionsites redesign (Agent Wave language: black, huge type, hairlines, grain, one copper accent) ===== */
+:root{--bg:#060708;--bg-2:#0a0b0d;--ink:#ece6dc;--mut:#9a9285;--mut2:#6f695f;--hair:rgba(236,230,220,.1);--hair2:rgba(236,230,220,.18);--acc:#d09a5f;--acc-d:#a8743f;--sage:#8f9c8a;--panel:rgba(255,255,255,.028);--nav-h:72px;--ease:cubic-bezier(.22,.61,.36,1)}
+html,body{background:#060708 !important;color:var(--ink)}
+body{font-family:'Tajawal','Space Grotesk',system-ui,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+#bgMotion .blob{opacity:.35 !important;filter:blur(120px)}
+#bgMotion .blob.b1,#bgMotion .blob.b2,#bgMotion .blob.b3,#bgMotion .blob.b4{background:#15120e !important}
+.grain4{position:fixed;inset:0;z-index:3000;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+::selection{background:rgba(208,154,95,.35)}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.78rem;letter-spacing:.14em;font-weight:700;color:var(--acc);text-transform:uppercase}
+.eyebrow::after{content:"";width:34px;height:1px;background:var(--acc);opacity:.55}
+.section-head{max-width:760px;margin:0 0 38px}
+.section-head h2{font-size:clamp(2rem,4.6vw,3.6rem);line-height:1.08;letter-spacing:-.02em;font-weight:800;margin:14px 0 12px}
+.section-head p{color:var(--mut);font-size:1.02rem;line-height:1.8;max-width:600px}
+.wrap{max-width:1180px}
+
+/* ---------- nav ---------- */
+html body .nav{padding:16px clamp(14px,3vw,36px);background:linear-gradient(180deg,rgba(6,7,8,.92),rgba(6,7,8,.5) 70%,transparent);border:0;backdrop-filter:none;gap:16px}
+html body .nav .brand{font-weight:800;letter-spacing:-.01em}
+html body .nav-parts{display:flex;gap:8px;border:0;background:none;padding:0;margin-inline:auto}
+html body .nav-parts button{height:40px;padding:0 20px;border-radius:8px;position:relative;overflow:hidden;border:1px solid rgba(198,190,176,.32);background:linear-gradient(105deg,#070707 0%,#242220 55%,#3a3631 100%);color:#e9e2d6;font:600 .9rem 'Tajawal',sans-serif;letter-spacing:0;transition:border-color .35s,box-shadow .35s,color .3s}
+html body .nav-parts button::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.14) 50%,transparent 70%);transform:translateX(-120%);transition:transform .6s ease}
+html body .nav-parts button:hover::before{transform:translateX(120%)}
+html body .nav-parts button:hover{border-color:rgba(235,225,205,.7);box-shadow:0 0 18px rgba(208,154,95,.14)}
+html body .nav-parts button.on{border-color:var(--acc);color:#fff;box-shadow:0 0 0 1px rgba(208,154,95,.25) inset}
+html body .nav-actions .chip,html body .nav-actions .voice-chip{height:38px;border-radius:8px;background:rgba(255,255,255,.04);border:1px solid var(--hair2);color:var(--ink)}
+html body .nav-actions .chip-assist{border-color:rgba(208,154,95,.5);color:#f1d9b8}
+
+/* ---------- hero (single viewport, huge type, 3 crisp stats) ---------- */
+html body .hero{min-height:100svh;display:grid;grid-template-rows:1fr auto;padding:calc(var(--nav-h) + 8px) 0 0;position:relative;overflow:hidden;background:#000}
+html body .hero-video{opacity:.62;filter:grayscale(.55) contrast(1.05) brightness(.8)}
+html body .hero-veil{background:linear-gradient(180deg,rgba(6,7,8,.55) 0%,rgba(6,7,8,.15) 38%,rgba(6,7,8,.72) 82%,#060708 100%) !important}
+html body .hero-inner{display:block;align-self:center;padding:0 clamp(20px,5vw,72px);max-width:1280px;width:100%;margin:0 auto}
+html body .hero-copy{max-width:980px}
+html body .hero-copy h1{font-size:clamp(3.4rem,10.5vw,9.6rem);line-height:.98;font-weight:800;letter-spacing:-.04em;margin:22px 0 22px}
+html body .hero-copy h1 .w{display:inline-block;opacity:0;transform:translateY(.4em);filter:blur(14px);animation:wIn 1s var(--ease) forwards;animation-delay:calc(var(--i)*110ms + 250ms)}
+html body .hero-copy h1,html body .hero .hero-copy h1{background:none !important;-webkit-text-fill-color:#fff !important;color:#fff}
+html body .hero-copy h1 .w.em{color:var(--acc);-webkit-text-fill-color:var(--acc)}
+@keyframes wIn{to{opacity:1;transform:none;filter:blur(0)}}
+html body .hero-copy .lead{max-width:520px;font-size:1.08rem;line-height:1.9;color:#cfc7b9;margin:0 0 30px}
+html body .hero-copy .eyebrow,html body .hero-copy .lead,html body .hero-cta{opacity:0;animation:fadeUp .9s var(--ease) forwards}
+html body .hero-copy .eyebrow{animation-delay:.1s}html body .hero-copy .lead{animation-delay:.75s}html body .hero-cta{animation-delay:.95s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+html body .hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+html body .hero-badges,html body .scroll-hint{display:none !important}
+html body .btn{height:46px;padding:0 26px;border-radius:9px;font:700 .95rem 'Tajawal',sans-serif;letter-spacing:0;transition:transform .3s var(--ease),background .3s,border-color .3s}
+html body .btn-primary{background:var(--ink);color:#0b0a08;border:0;box-shadow:none}
+html body .btn-primary:hover{background:#fff;transform:translateY(-2px)}
+html body .btn-ghost{background:rgba(255,255,255,.04);border:1px solid var(--hair2);color:var(--ink)}
+html body .btn-ghost:hover{border-color:var(--acc);transform:translateY(-2px)}
+.hero-stats{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,1fr);gap:0;max-width:1280px;width:100%;margin:0 auto;padding:0 clamp(20px,5vw,72px) 104px}
+.hero-stats .hs{padding:22px 0 0;border-top:1px solid var(--hair2);opacity:0;animation:fadeUp .9s var(--ease) forwards}
+.hero-stats .hs:nth-child(1){animation-delay:1.1s}.hero-stats .hs:nth-child(2){animation-delay:1.2s}.hero-stats .hs:nth-child(3){animation-delay:1.3s}
+.hero-stats .hs+.hs{padding-inline-start:28px}
+.hero-stats b{display:block;font:600 clamp(1.6rem,3.4vw,2.8rem)/1 'Space Grotesk',sans-serif;letter-spacing:-.03em;color:#fff}
+.hero-stats b small{font:600 .85rem 'Tajawal';color:var(--mut);margin-inline-start:6px;letter-spacing:0}
+.hero-stats span.l{display:block;margin-top:8px;font-size:.84rem;color:var(--mut)}
+.legacy-hide{display:none !important}
+
+/* ---------- home: calculator, steps, tips ---------- */
+html body .calc-shell{display:grid;grid-template-columns:1.3fr 1fr;gap:0;border:1px solid var(--hair);border-radius:22px;overflow:hidden;background:var(--panel);box-shadow:none}
+html body .calc-main{background:none !important;border:0 !important;border-radius:0;box-shadow:none;padding:clamp(24px,3vw,44px)}
+html body .savings-side{background:rgba(208,154,95,.06) !important;border:0 !important;border-inline-start:1px solid var(--hair) !important;border-radius:0;padding:clamp(24px,3vw,44px);box-shadow:none}
+html body .savings-big,html body .bill-value{font-family:'Space Grotesk',sans-serif;letter-spacing:-.03em}
+html body .savings-side .k{color:var(--mut) !important}
+html body .savings-big{color:var(--acc) !important}
+html body .glass{background:var(--panel);border:1px solid var(--hair);box-shadow:none;backdrop-filter:none}
+html body .steps-container{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--hair)}
+html body .step-glass-card{background:none !important;border:0 !important;border-radius:0;box-shadow:none;padding:28px 24px 8px 0}
+html body .step-glass-card+.step-glass-card{padding-inline-start:28px;border-inline-start:1px solid var(--hair) !important}
+html body .step-num{font:600 .85rem 'Space Grotesk';color:var(--acc);background:none;border:0;width:auto;height:auto;margin-bottom:14px}
+html body .step-glass-card h3{font-size:1.25rem;margin:0 0 8px}
+html body .step-glass-card p{color:var(--mut);line-height:1.8}
+html body .cards-container{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+html body .service-card{border-radius:16px;border:1px solid var(--hair);filter:grayscale(.6) brightness(.7);transition:filter .5s,transform .5s var(--ease)}
+html body .service-card:hover{filter:grayscale(.1) brightness(.9);transform:translateY(-4px)}
+html body .part-strip{padding:20px 0 70px}
+html body .part-cta{border-radius:9px;background:rgba(255,255,255,.04);border:1px solid var(--hair2)}
+html body .part-cta.primary{background:var(--ink);color:#0b0a08;border:0;box-shadow:none}
+
+/* ---------- tracker: summary row, add panel + list, two charts ---------- */
+html body .dash{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--hair);border-radius:20px;background:var(--panel);overflow:hidden;margin-bottom:22px}
+html body .dash-card{background:none !important;border:0 !important;border-radius:0;box-shadow:none;padding:22px 26px}
+html body .dash-card+.dash-card{border-inline-start:1px solid var(--hair) !important}
+html body .dash-card h4{font-size:.8rem;color:var(--mut);font-weight:600;margin:0 0 10px}
+html body .dash-card .val{font:600 clamp(1.5rem,2.6vw,2.2rem)/1.1 'Space Grotesk','Tajawal',sans-serif;color:#fff;letter-spacing:-.02em}
+html body .dash-card.red .val,html body .dash-card.green .val,html body .dash-card.violet .val{color:#fff}
+html body .tracker-panel{display:grid;grid-template-columns:minmax(300px,390px) 1fr;column-gap:26px;row-gap:18px;align-items:start;grid-template-rows:auto auto 1fr;background:none !important;border:0 !important;padding:0 !important;box-shadow:none}
+html body .tracker-panel .presets{grid-column:1 / -1;display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:0}
+html body .tracker-panel .presets::before{content:attr(data-label);font-size:.8rem;color:var(--mut);margin-inline-end:6px}
+html body .preset-btn{height:34px;padding:0 14px;border-radius:99px;background:none;border:1px solid var(--hair2);color:#cfc7b9;font:600 .82rem 'Tajawal';box-shadow:none}
+html body .preset-btn:hover{border-color:var(--acc);color:#fff}
+html body .preset-btn.active,html body .preset-btn.on{background:var(--ink);color:#0b0a08;border-color:var(--ink)}
+html body .input-grid{grid-column:1;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:22px;border:1px solid var(--hair);border-radius:20px;background:var(--panel)}
+html body .input-grid .field:nth-child(1),html body .input-grid .field:nth-child(2),html body .input-grid .btn-add{grid-column:1 / -1}
+html body .field label{font-size:.76rem;color:var(--mut);font-weight:600;margin-bottom:6px;display:block}
+html body .field input,html body .field select{height:44px;border-radius:10px;background:rgba(0,0,0,.35);border:1px solid var(--hair2);color:var(--ink);padding:0 12px;width:100%;font:500 .95rem 'Tajawal'}
+html body .field input:focus,html body .field select:focus{outline:0;border-color:var(--acc)}
+html body .btn-add{height:46px;border-radius:10px;background:var(--ink);color:#0b0a08;border:0;font:800 .95rem 'Tajawal';cursor:pointer;transition:transform .3s var(--ease)}
+html body .btn-add:hover{transform:translateY(-2px);background:#fff}
+html body .tracker-panel .list-head{grid-column:2;grid-row:2;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0}
+html body .tracker-panel #deviceList{grid-column:2;grid-row:3;margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+html body .tracker-panel #deviceEmpty{grid-column:2;grid-row:3}
+html body .input-grid{grid-row:2 / span 2}
+.seg{display:inline-flex;border:1px solid var(--hair2);border-radius:99px;padding:3px;gap:2px}
+.seg .preset-btn{height:30px;border:0;border-radius:99px;padding:0 14px}
+html body .list-head h3{font-size:1.1rem;margin:0}
+html body .mini-btn{height:34px;padding:0 12px;border-radius:8px;background:none;border:1px solid var(--hair2);color:#cfc7b9;font:600 .78rem 'Tajawal';cursor:pointer}
+html body .mini-btn:hover{border-color:var(--acc);color:#fff}
+html body .mini-btn.danger:hover{border-color:#b05c52;color:#e7a99f}
+html body .device-item{background:var(--panel);border:1px solid var(--hair);border-radius:16px;padding:16px 18px;box-shadow:none}
+html body .device-info h4{font-size:1rem;margin:0 0 3px;font-weight:700}
+html body .device-info p{margin:0;color:var(--mut);font-size:.8rem}
+html body .device-cost{font:600 1.15rem 'Space Grotesk';color:#fff}
+html body .device-progress-bg{height:3px;border-radius:2px;background:rgba(255,255,255,.07);margin-top:12px}
+html body .device-progress-fill{background:var(--acc) !important;border-radius:2px}
+html body .btn-del-smart{background:none;border:1px solid var(--hair);border-radius:8px;width:30px;height:30px;color:var(--mut);cursor:pointer}
+html body .btn-del-smart:hover{border-color:#b05c52;color:#e7a99f}
+html body .empty-note{padding:34px 20px;border:1px dashed var(--hair2);border-radius:16px;color:var(--mut);text-align:center}
+html body .charts-container{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:34px}
+html body .chart-box{background:var(--panel);border:1px solid var(--hair);border-radius:20px;padding:22px;box-shadow:none;min-height:0}
+html body .chart-box:nth-child(3){display:none}
+html body .chart-box h3{font-size:.95rem;font-weight:700;margin:0 0 14px;color:var(--ink)}
+html body .chart-box canvas{max-height:260px}
+html body .badges-container,html body .eco-card,html body .vampire-card{display:none !important}
+html body .stats-3-grid{display:block;margin-top:18px}
+html body .budget-card{display:grid;grid-template-columns:auto 130px 1fr auto;gap:18px;align-items:center;padding:18px 24px;border-radius:20px;border:1px solid var(--hair);background:var(--panel)}
+html body .budget-card h4{margin:0;font-size:.9rem;color:var(--ink)}
+html body .budget-card p{margin:0}
+html body .budget-card input{height:40px;border-radius:10px;background:rgba(0,0,0,.35);border:1px solid var(--hair2);color:var(--ink);padding:0 12px;width:100%}
+html body .ai-card-full{margin-top:18px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:22px 24px;border-radius:20px;border:1px solid rgba(208,154,95,.28);background:linear-gradient(120deg,rgba(208,154,95,.08),transparent 60%);box-shadow:none}
+html body .ai-card-full>div:first-child{flex:1 1 260px}
+html body .btn-ai,html body .btn-sensors-tunnel{height:44px;padding:0 20px;border-radius:9px;font:700 .9rem 'Tajawal';cursor:pointer}
+html body .btn-ai{background:var(--ink);color:#0b0a08;border:0}
+html body .btn-sensors-tunnel{background:none;color:var(--ink);border:1px solid var(--hair2)}
+html body #aiResultBox{flex:1 1 100%}
+
+/* ---------- control room ---------- */
+html body .room-shell{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(300px,.8fr);gap:22px;align-items:start}
+html body .room-stage{position:relative;height:clamp(460px,70vh,680px);border-radius:24px;overflow:hidden;border:1px solid var(--hair);background:radial-gradient(120% 90% at 50% 100%,#0e0d0b,#050506);box-shadow:none}
+html body .room-stage canvas{width:100% !important;height:100% !important;display:block}
+html body .stage-hint{position:absolute;inset-inline:0;bottom:14px;text-align:center;font-size:.76rem;color:var(--mut);pointer-events:none}
+.rtag{position:absolute;left:0;top:0;z-index:4;display:flex;align-items:center;gap:7px;padding:5px 11px 5px 9px;border-radius:99px;background:rgba(8,8,9,.72);border:1px solid var(--hair2);font-size:.74rem;color:var(--ink);white-space:nowrap;pointer-events:none;transform:translate(-50%,-50%);transition:border-color .4s,background .4s;backdrop-filter:blur(6px)}
+.rtag i{width:7px;height:7px;border-radius:50%;background:#3a3631;transition:background .4s,box-shadow .4s}
+.rtag b{font-weight:700}
+.rtag span{color:var(--mut)}
+.rtag.on{border-color:rgba(208,154,95,.65)}
+.rtag.on i{background:var(--acc);box-shadow:0 0 10px var(--acc)}
+.rtag.leaving{border-color:rgba(232,180,110,.5)}
+.rtag.leaving i{background:#e8b46e;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.25}}
+.phone-notif{position:absolute;z-index:6;top:16px;inset-inline-start:50%;width:min(360px,calc(100% - 28px));transform:translate(-50%,-140%);opacity:0;pointer-events:none;transition:transform .6s var(--ease),opacity .4s;border-radius:22px;background:rgba(28,26,23,.88);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.14);padding:13px 14px 12px;box-shadow:0 24px 60px -20px #000}
+html[dir=rtl] .phone-notif{inset-inline-start:auto;left:50%}
+.phone-notif.show{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+.pn-head{display:flex;align-items:center;gap:9px;font-size:.72rem;color:#b7aea0}
+.pn-ico{width:22px;height:22px;border-radius:6px;background:#15120e;border:1px solid rgba(208,154,95,.6);display:grid;place-items:center;color:var(--acc)}
+.pn-ico svg{width:13px;height:13px}
+.pn-head em{font-style:normal;margin-inline-start:auto}
+.pn-title{font-weight:800;font-size:.95rem;margin:8px 0 3px;color:#fff}
+.pn-body{font-size:.84rem;line-height:1.6;color:#d4ccbe}
+.pn-actions{display:flex;gap:8px;margin-top:11px}
+.pn-actions button{flex:1;height:38px;border-radius:10px;border:0;font:700 .84rem 'Tajawal';cursor:pointer}
+.pn-actions .go{background:var(--ink);color:#0b0a08}
+.pn-actions .no{background:rgba(255,255,255,.09);color:var(--ink)}
+.pn-actions.done{display:none}
+.pn-sim{margin-top:9px;font-size:.66rem;color:#8a8275}
+html body .room-side{display:flex;flex-direction:column;gap:14px}
+html body .weather-widget{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:18px;border:1px solid var(--hair);background:var(--panel);box-shadow:none}
+html body .weather-icon{font-size:1.6rem;color:var(--acc)}
+html body .weather-info{flex:1;min-width:0}
+html body .weather-info h3{font-size:.95rem;margin:0 0 4px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+html body .weather-info p{margin:0;font-size:.76rem;color:var(--mut);line-height:1.5}
+html body .weather-widget .temp{font:600 1.6rem 'Space Grotesk';color:#fff}
+html body .loc-actions{display:inline-flex;gap:6px}
+html body .loc-btn{font-size:.66rem;padding:3px 9px;border-radius:99px;border:1px solid var(--hair2);background:none;color:var(--mut);text-decoration:none;cursor:pointer}
+html body .routines-container{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+html body .routine-btn{height:44px;border-radius:10px;border:1px solid var(--hair2);background:none;color:var(--ink);font:700 .86rem 'Tajawal';display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;transition:border-color .3s,transform .3s var(--ease)}
+html body .routine-btn:hover{border-color:var(--acc);transform:translateY(-2px)}
+html body .routine-btn.leave{border-color:rgba(208,154,95,.45)}
+html body .sensors-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+html body .room-card{position:relative;display:grid;grid-template-columns:1fr auto;gap:10px 8px;align-items:center;padding:14px 16px;border-radius:16px;border:1px solid var(--hair);background:var(--panel);box-shadow:none;transition:border-color .4s,background .4s;min-height:0}
+html body .room-card.room-on{border-color:rgba(208,154,95,.5);background:rgba(208,154,95,.05)}
+html body .room-card .light-glow-3d,html body .room-card .bulb-icon,html body .btn-toggle-room{display:none !important}
+html body .room-card{cursor:pointer}
+html body .room-card:hover{border-color:var(--hair2)}
+html body .room-card h3{margin:0;font-size:1rem;font-weight:800}
+html body .room-status{justify-self:end;font-size:.72rem;padding:3px 10px;border-radius:99px;border:1px solid var(--hair2);color:var(--mut);background:none}
+html body .room-status.status-active{color:#f1d9b8;border-color:rgba(208,154,95,.55)}
+html body .room-status.status-leaving{color:#e8b46e;border-color:rgba(232,180,110,.5)}
+.dev-chips{grid-column:1 / -1;display:flex;gap:6px;flex-wrap:wrap}
+.dev-chips span{display:inline-flex;align-items:center;gap:6px;font-size:.7rem;color:var(--mut2);padding:2px 9px;border-radius:99px;border:1px solid var(--hair)}
+.dev-chips span::before{content:"";width:6px;height:6px;border-radius:50%;background:#3a3631}
+.dev-chips span.on{color:#d9cfbf}
+.dev-chips span.on::before{background:var(--acc);box-shadow:0 0 8px var(--acc)}
+html body .btn-toggle-room{grid-column:2;grid-row:2;justify-self:end;height:30px;padding:0 14px;border-radius:8px;border:1px solid var(--hair2);background:none;color:var(--ink);font:700 .76rem 'Tajawal';cursor:pointer}
+html body .btn-toggle-room:hover{border-color:var(--acc)}
+html body .house-summary{border-radius:18px;border:1px solid var(--hair);background:var(--panel);padding:16px 18px;box-shadow:none}
+html body .house-summary h4{margin:0 0 12px;font-size:.8rem;color:var(--mut);font-weight:600}
+html body .sum-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+html body .sum-cell{background:none;border:0;padding:0}
+html body .sum-cell b{display:block;font:600 1.15rem 'Space Grotesk',sans-serif;color:#fff}
+html body .sum-cell span{font-size:.68rem;color:var(--mut)}
+
+/* ---------- chatbot: living avatar + new panel ---------- */
+.hx{width:100%;height:100%;display:block;overflow:visible}
+.hx .hx-body{fill:#17130f;stroke:rgba(208,154,95,.7);stroke-width:1.2}
+.hx .hx-face{fill:#090705}
+.hx .hx-eye{fill:#f4e6d0;transform-box:fill-box;transform-origin:center;animation:hxBlink 5s infinite}
+.hx .hx-pupil{fill:#2a1b0c;transition:transform .12s linear}
+.hx .hx-prong{stroke:var(--acc);stroke-width:2.4;stroke-linecap:round;transition:stroke .3s,filter .3s}
+.hx .hx-mouth{fill:none;stroke:var(--acc);stroke-width:1.9;stroke-linecap:round;transition:d .25s}
+.hx .hx-bars{opacity:0}
+.hx .hx-bars rect{fill:var(--acc);transform-box:fill-box;transform-origin:center;animation:hxBar .5s ease-in-out infinite alternate}
+.hx .hx-bars rect:nth-child(2){animation-delay:.12s}.hx .hx-bars rect:nth-child(3){animation-delay:.24s}.hx .hx-bars rect:nth-child(4){animation-delay:.06s}
+.hx .hx-cheek{fill:rgba(208,154,95,.25);opacity:0;transition:opacity .3s}
+.hx-wrap{--bob:0px;animation:hxFloat 4.2s ease-in-out infinite}
+.hx-wrap.talk .hx-mouth{opacity:0}.hx-wrap.talk .hx-bars{opacity:1}
+.hx-wrap.talk .hx-prong,.hx-wrap.glad .hx-prong{filter:drop-shadow(0 0 4px var(--acc))}
+.hx-wrap.glad .hx-mouth{d:path("M25 44.5q7 6 14 0")}.hx-wrap.glad .hx-cheek{opacity:1}
+@keyframes hxBlink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+@keyframes hxBar{from{transform:scaleY(.35)}to{transform:scaleY(1.5)}}
+@keyframes hxFloat{50%{transform:translateY(-2px)}}
+html body .ph-launcher{right:18px;left:auto;bottom:18px;display:flex;align-items:center;gap:12px;padding:8px 18px 8px 8px;border-radius:99px;background:rgba(14,13,11,.92);border:1px solid rgba(208,154,95,.38);box-shadow:0 18px 50px -16px #000;backdrop-filter:blur(10px)}
+html body .ph-launcher::after{content:"";position:absolute;inset:-1px;border-radius:99px;border:1px solid var(--acc);opacity:0;animation:ring 3.4s ease-out infinite;pointer-events:none}
+@keyframes ring{0%{opacity:.55;transform:scale(1)}100%{opacity:0;transform:scale(1.18,1.5)}}
+html body .ph-orb{width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#2a221a,#0d0b09);border:1px solid rgba(208,154,95,.45);padding:7px;display:block;overflow:visible}
+html body .ph-label b{font-size:.92rem;color:#fff}
+html body .ph-label i{color:var(--mut)}
+@media(max-width:600px){html body .ph-launcher{padding:6px 8px 6px 6px;right:10px;bottom:10px}html body .ph-label{display:none}html body .ph-orb{width:50px;height:50px}}
+html body .chat-widget{width:min(400px,calc(100vw - 28px)) !important;max-height:min(620px,78vh) !important;right:18px !important;left:auto !important;bottom:18px !important;border-radius:24px !important;background:rgba(12,11,10,.96) !important;border:1px solid var(--hair2) !important;box-shadow:0 40px 90px -30px #000 !important;overflow:hidden;display:flex;flex-direction:column}
+@media(max-width:600px){html body .chat-widget{right:8px !important;left:8px !important;width:auto !important;bottom:8px !important;max-height:82vh !important}}
+html body .chat-head{display:flex !important;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--hair);background:linear-gradient(180deg,rgba(208,154,95,.07),transparent)}
+html body .chat-id{display:flex;align-items:center;gap:12px}
+html body .chat-id .chat-avatar{width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#2a221a,#0d0b09);border:1px solid rgba(208,154,95,.5);padding:6px;color:transparent;font-size:0;display:block;box-shadow:none}
+html body .chat-id b{display:block;font-size:1rem;color:#fff}
+html body .chat-id small{display:flex;align-items:center;gap:6px;color:var(--mut);font-size:.72rem;margin-top:2px}
+html body .chat-id small::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--sage);box-shadow:0 0 8px var(--sage)}
+html body .chat-head-actions button{width:34px;height:34px;border-radius:9px;border:1px solid var(--hair);background:none;color:var(--ink);cursor:pointer}
+html body .chat-widget-body{background:none !important;padding:16px 14px}
+html body .msg{border-radius:16px;font-size:.92rem;line-height:1.75;max-width:86%}
+html body .msg.bot{background:rgba(255,255,255,.055);border:1px solid var(--hair);color:#e7dfd2;border-top-right-radius:4px}
+html body .msg.user{background:var(--ink);color:#0b0a08;border:0;border-top-left-radius:4px}
+html body .msg-row.bot .msg-avatar{display:none}
+html body .chat-chips{display:flex;gap:7px;overflow-x:auto;padding:0 14px 10px;scrollbar-width:none}
+html body .chat-chips button,html body .chat-chips .chip{flex:0 0 auto;height:32px;padding:0 13px;border-radius:99px;border:1px solid var(--hair2);background:none;color:#d4ccbe;font:600 .78rem 'Tajawal';cursor:pointer;white-space:nowrap}
+html body .chat-chips button:hover{border-color:var(--acc);color:#fff}
+html body .chat-input{display:flex;align-items:center;gap:8px;margin:0 12px 12px;padding:5px 5px 5px 14px;border-radius:99px;border:1px solid var(--hair2);background:rgba(255,255,255,.03)}
+html body .chat-input input{flex:1;min-width:0;background:none;border:0;color:var(--ink);font:500 .92rem 'Tajawal';outline:0;height:38px}
+html body .chat-input button{width:38px;height:38px;border-radius:50%;border:0;background:none;color:var(--mut);cursor:pointer;display:grid;place-items:center}
+html body .chat-input button.send{background:var(--ink);color:#0b0a08}
+html body .chat-input button#micBtn:hover{color:var(--acc)}
+
+/* ---------- misc calm ---------- */
+html body .footer{border-top:1px solid var(--hair);background:none}
+html body #feedbackBtn{border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--hair2)}
+@media(max-width:900px){
+  html body .calc-shell,html body .room-shell{grid-template-columns:1fr}
+  html body .savings-side{border-inline-start:0 !important;border-top:1px solid var(--hair) !important}
+  html body .tracker-panel{grid-template-columns:1fr}
+  html body .input-grid,html body .tracker-panel .list-head,html body .tracker-panel #deviceList,html body .tracker-panel #deviceEmpty{grid-column:1;grid-row:auto}
+  html body .dash{grid-template-columns:1fr 1fr}
+  html body .dash-card:nth-child(3){border-inline-start:0 !important}
+  html body .dash-card:nth-child(n+3){border-top:1px solid var(--hair)}
+  html body .charts-container{grid-template-columns:1fr}
+  html body .steps-container{grid-template-columns:1fr}
+  html body .step-glass-card+.step-glass-card{border-inline-start:0 !important;padding-inline-start:0;border-top:1px solid var(--hair) !important}
+  html body .cards-container{grid-template-columns:1fr 1fr}
+  html body .budget-card{grid-template-columns:1fr 1fr}
+  html body .budget-card .budget-progress-bg,html body .budget-card p{grid-column:1 / -1}
+  html body .hero-stats{grid-template-columns:repeat(3,1fr);padding-bottom:24px}
+  html body .hero-stats .hs+.hs{padding-inline-start:14px}
+  html body .room-stage{height:min(62vh,520px)}
+}
+@media(max-width:600px){
+  html body .nav-parts button{padding:0 11px;height:36px;font-size:.8rem}
+  html body .hero-copy h1{font-size:clamp(3.2rem,17vw,5rem)}
+}
+@media (prefers-reduced-motion:reduce){html body .hero-copy h1 .w,html body .hero-copy .eyebrow,html body .hero-copy .lead,html body .hero-cta,.hero-stats .hs{animation:none;opacity:1;transform:none;filter:none}.hx-wrap,.hx .hx-eye,.ph-launcher::after{animation:none}}
+
+html body .floating-buttons-container{right:auto !important;left:18px !important;bottom:18px !important}
+@media(max-width:900px){html body .hero-stats{padding-bottom:96px}}
+html body .room-status{white-space:nowrap}
+html body .savings-side small,html body .savings-big small,html body .bill-value small{color:var(--mut) !important}
+html body .ai-card-full{flex-direction:row !important;text-align:start !important;min-height:0 !important;justify-content:flex-start !important}
+html body #aiResultBox:empty{display:none}
+@media(max-width:700px){
+  html body .nav{gap:8px;padding:10px 10px}
+  html body .nav .brand{flex:0 0 auto}
+  html body .nav .brand span:not(.brand-mark){display:none}
+  html body .nav-parts{margin-inline:0;flex:1;justify-content:center;gap:5px}
+  html body .nav-parts button{padding:0 9px;font-size:.78rem}
+  html body .nav-actions{flex:0 0 auto;gap:6px}
+  html body .nav-actions .chip,html body .nav-actions .voice-chip{display:none}
+  html body .nav-actions .menu-btn{display:grid !important;place-items:center;width:38px;height:38px;border-radius:8px;border:1px solid var(--hair2);background:rgba(255,255,255,.04);color:var(--ink)}
+}
+html body .part-strip{padding-bottom:100px}
+
+</style>
 </head>
 <body>
 <svg id="phIcons" aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;overflow:hidden">
@@ -911,8 +1209,8 @@ body.ph-chat-open .ph-launcher{opacity:0 !important;pointer-events:none !importa
     <button type="button" data-part="room" onclick="enterPart('room')" data-i18n="navRoom">غرفة التحكم</button>
   </nav>
   <div class="nav-actions">
-    <button class="chip chip-assist" onclick="toggleChat()" id="chatNavBtn" data-i18n="navAssistant">💬 اسأل المساعد</button>
-    <button class="voice-chip" onclick="voiceToggle()" title="تحكم صوتي">🎙️</button>
+    <button class="chip chip-assist" onclick="toggleChat()" id="chatNavBtn" data-i18n="navAssistant">اسأل المساعد</button>
+    <button class="voice-chip" onclick="voiceToggle()" title="تحكم صوتي" aria-label="تحكم صوتي"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mic"/></svg></button>
     <button class="chip" onclick="toggleLanguage()" id="langBtnGlobal">English</button>
     <button class="chip user-chip" onclick="logout()" id="userChip" title="تسجيل خروج"><span id="userChipName">ضيف</span></button>
     <button class="menu-btn" onclick="toggleMenu()" id="menuBtn">☰</button>
@@ -927,43 +1225,20 @@ body.ph-chat-open .ph-launcher{opacity:0 !important;pointer-events:none !importa
   <div class="hero-inner">
     <div class="hero-copy">
       <span class="eyebrow" data-i18n="heroKicker">طاقة أذكى لبيت أهدى</span>
-      <h1 data-i18n="heroTitle">الحل في ايدك انت 💡</h1>
+      <h1 data-i18n="heroTitle">الحل في ايدك انت</h1>
       <p class="lead" data-i18n="heroSub">منصة عربية بتقرأ استهلاك بيتك، تحسب فاتورتك بالشرائح المصرية، وتقولك توفر إزاي.</p>
       <div class="hero-cta">
-        <button class="btn btn-primary" type="button" onclick="document.getElementById('calc').scrollIntoView({behavior:'smooth',block:'start'})" data-i18n="heroBtn">⚡ تعالى نوفر</button>
+        <button class="btn btn-primary" type="button" onclick="document.getElementById('calc').scrollIntoView({behavior:'smooth',block:'start'})" data-i18n="heroBtn">تعالى نوفر</button>
         <button class="btn btn-ghost" type="button" onclick="enterPart('tracker')" data-i18n="heroBtn2">افتح المتتبع</button>
       </div>
-      <div class="hero-badges">
-        <span data-i18n="badgeAi">مساعد ذكي بالعامية</span>
-        <span data-i18n="badgeRoom">غرفة تحكم 3D</span>
-        <span data-i18n="badgeLocal">بياناتك محفوظة على جهازك</span>
-      </div>
     </div>
-    <aside class="glass hero-panel">
-      <div class="panel-head">
-        <span class="panel-kicker" data-i18n="heroPanelKicker">استهلاك بيتك دلوقتي</span>
-        <span style="font-size:.74rem;color:var(--muted-2)" id="heroClock">--:--</span>
-      </div>
-      <div class="big"><span id="heroTotalKwh" class="num">0.00</span><small data-i18n="unitKwh">ك.و.س</small></div>
-      <p style="margin:0 0 14px;font-size:.78rem;color:var(--muted-2)" data-i18n="heroPanelSub">استهلاكك الشهري التقديري من الأجهزة اللي ضفتها</p>
-      <div class="meter">
-        <div class="meter-row">
-          <div class="meter-label"><span data-i18n="meterBill">الفاتورة التقديرية</span><b><span id="heroBill" class="num">0</span> <span data-i18n="currency">ج.م</span></b></div>
-          <div class="meter-bar"><i id="heroBillBar"></i></div>
-        </div>
-        <div class="meter-row">
-          <div class="meter-label"><span data-i18n="meterSaved">توفير ممكن</span><b><span id="heroSaved" class="num">0</span> <span data-i18n="currency">ج.م</span></b></div>
-          <div class="meter-bar"><i id="heroSavedBar"></i></div>
-        </div>
-        <div class="meter-row">
-          <div class="meter-label"><span data-i18n="meterVamp">أجهزة نايمة</span><b><span id="heroVamp" class="num">0</span> <span data-i18n="currency">ج.م</span></b></div>
-          <div class="meter-bar"><i id="heroVampBar"></i></div>
-        </div>
-      </div>
-      <p class="panel-foot" data-i18n="heroPanelFoot">الأرقام بتتحدث لحظياً مع كل جهاز تضيفه.</p>
-    </aside>
   </div>
-  <div class="scroll-hint">SCROLL<span></span></div>
+  <div class="hero-stats">
+    <div class="hs"><b><span id="heroTotalKwh" class="num">0.00</span></b><span class="l" data-i18n="statKwh">كيلوواط ساعة في الشهر</span></div>
+    <div class="hs"><b><span id="heroBill" class="num">0</span></b><span class="l" data-i18n="statBill">فاتورتك التقديرية بالجنيه</span></div>
+    <div class="hs"><b><span id="heroSaved" class="num">0</span></b><span class="l" data-i18n="statSaved">توفير ممكن بالجنيه</span></div>
+  </div>
+  <div class="legacy-hide"><span id="heroVamp"></span><span id="heroClock"></span></div>
 </section>
 
 <!-- CALCULATOR (first thing under the hero) -->
@@ -988,7 +1263,7 @@ body.ph-chat-open .ph-launcher{opacity:0 !important;pointer-events:none !importa
         <div>
           <div class="k" data-i18n="roiSave">هنوفرلك حوالي</div>
           <div class="savings-big"><span id="roiSavings" class="num">150</span><small data-i18n="currency">ج.م</small></div>
-          <div class="k" style="font-weight:400;color:#9fe6c9;margin-top:6px" data-i18n="calcPerMonth">كل شهر، من غير ما تغيّر حياتك</div>
+          <div class="k" style="font-weight:400;margin-top:6px" data-i18n="calcPerMonth">كل شهر، من غير ما تغيّر حياتك</div>
         </div>
         <div class="savings-meta">
           <div><b class="num" id="roiYear">1,800</b><span data-i18n="calcYear">توفير في السنة</span></div>
@@ -1000,57 +1275,6 @@ body.ph-chat-open .ph-launcher{opacity:0 !important;pointer-events:none !importa
 </section>
 
 <!-- IMPACT -->
-<section class="section" id="impact" style="padding-top:0">
-  <div class="wrap">
-    <div class="stat-grid reveal" style="margin-bottom:18px">
-      <div class="glass stat-box"><div class="val num" data-count="100" data-suffix="%">0%</div><div class="lbl" data-i18n="stat1">ذكاء اصطناعي لتحليل استهلاكك</div></div>
-      <div class="glass stat-box"><div class="val num" data-count="24" data-prefix="+">0</div><div class="lbl" data-i18n="stat2">جهاز منزلي مدعوم في النظام</div></div>
-      <div class="glass stat-box"><div class="val num">24/7</div><div class="lbl" data-i18n="stat3">مراقبة وتنبيهات ذكية لحظية</div></div>
-    </div>
-    <div class="impact-grid reveal">
-      <article class="glass impact-card amber">
-        <div class="ico">🇪🇬</div>
-        <div>
-          <h3 data-i18n="egyptTitleMain">تأثيرك على مصر</h3>
-          <p data-i18n="egyptTextMain">بتوفيرك للطاقة، أنت بتساهم بشكل مباشر في تخفيف الأحمال عن الشبكة القومية للكهرباء، وتقليل الانقطاعات، وتوفير الغاز الطبيعي لبلدنا عشان اقتصادنا يكبر وندعم شبكتنا في كل المحافظات!</p>
-        </div>
-      </article>
-      <article class="glass impact-card">
-        <div class="ico">🌍</div>
-        <div>
-          <h3 data-i18n="ecoTitleMain">تأثيرك على الكوكب</h3>
-          <p data-i18n="ecoTextMain">لو 1000 شخص استخدموا الموقع وظبطوا استهلاكهم، هنوفر زراعة 5000 شجرة ونقلل انبعاثات الكربون الضارة بمقدار 50 طن سنوياً!</p>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- MYTHS -->
-<section class="section" id="myths" style="padding-top:0">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="eyebrow" data-i18n="mythsKicker">صح ولا غلط</span>
-      <h2 data-i18n="mythsTitle">خرافات وحقائق 🎭</h2>
-      <p data-i18n="mythsSub">دوس على أي كارت يشوف الحقيقة.</p>
-    </div>
-    <div class="myths-grid reveal">
-      <div class="flip-card" onclick="this.classList.toggle('flipped')"><div class="flip-card-inner">
-        <div class="flip-card-front"><div class="myth-icon">🤔</div><h3 data-i18n="myth1Q">التكييف بيسحب أقل لو سيبته شغال طول اليوم بدل ما تفصله وتشغله؟</h3></div>
-        <div class="flip-card-back"><div class="myth-icon">💡</div><h3 data-i18n="myth1A">غلط!</h3><p data-i18n="myth1Desc">فصله لما تخرج بيوفر كهربا أكتر بكتير من إنك تسيبه شغال عالفاضي.</p></div>
-      </div></div>
-      <div class="flip-card" onclick="this.classList.toggle('flipped')"><div class="flip-card-inner">
-        <div class="flip-card-front"><div class="myth-icon">🤔</div><h3 data-i18n="myth2Q">الأجهزة مش بتسحب كهربا طول ما هي مطفية؟</h3></div>
-        <div class="flip-card-back"><div class="myth-icon">💡</div><h3 data-i18n="myth2A">غلط!</h3><p data-i18n="myth2Desc">طول ما الفيشة محطوطة، في حاجة اسمها Vampire Power بتسحب من العداد.</p></div>
-      </div></div>
-      <div class="flip-card" onclick="this.classList.toggle('flipped')"><div class="flip-card-inner">
-        <div class="flip-card-front"><div class="myth-icon">🤔</div><h3 data-i18n="myth3Q">الـ Screen Saver بيوفر كهربا في الكمبيوتر؟</h3></div>
-        <div class="flip-card-back"><div class="myth-icon">💡</div><h3 data-i18n="myth3A">غلط!</h3><p data-i18n="myth3Desc">الشاشة بتفضل تسحب نفس الطاقة، الأحسن تعمل وضع الـ Sleep.</p></div>
-      </div></div>
-    </div>
-  </div>
-</section>
-
 <!-- HOW IT WORKS -->
 <section class="section" id="how" style="padding-top:0">
   <div class="wrap">
@@ -1084,7 +1308,7 @@ body.ph-chat-open .ph-launcher{opacity:0 !important;pointer-events:none !importa
 
 
 <div class="part-strip">
-  <button class="part-cta primary" type="button" onclick="enterPart('tracker')" data-i18n="partNextTracker">التالي: المتتبع ⚡</button>
+  <button class="part-cta primary" type="button" onclick="enterPart('tracker')" data-i18n="partNextTracker">التالي: المتتبع</button>
 </div>
 </div><!-- /part-home -->
 
@@ -1094,7 +1318,7 @@ body.ph-chat-open .ph-launcher{opacity:0 !important;pointer-events:none !importa
   <div class="wrap">
     <div class="section-head reveal">
       <span class="eyebrow" data-i18n="trackerKicker">المتتبع الذكي</span>
-      <h2 data-i18n="title">⚡ أجهزة بيتك</h2>
+      <h2 data-i18n="title">أجهزة بيتك</h2>
       <p data-i18n="trackerSub">ضيف أجهزة بيتك، والنظام يحسب الاستهلاك والفاتورة بالشرائح المصرية ويرسملك كل حاجة.</p>
     </div>
 
@@ -1106,13 +1330,10 @@ body.ph-chat-open .ph-launcher{opacity:0 !important;pointer-events:none !importa
     </div>
 
     <div class="glass tracker-panel reveal">
-      <div class="presets">
-        <button class="preset-btn" onclick="applyPreset('gaming')">🎮 <span data-i18n="presetGaming">غرفة الجيمنج</span></button>
-        <button class="preset-btn" onclick="applyPreset('cinema')">🍿 <span data-i18n="presetCinema">سهرة السينما</span></button>
-        <button class="preset-btn" onclick="applyPreset('summer')">☀️ <span data-i18n="presetSummer">حر الصيف</span></button>
-        <button class="preset-btn" onclick="setTimeFrame('daily')" id="tab-daily" data-i18n="tabDaily">يومي</button>
-        <button class="preset-btn" onclick="setTimeFrame('monthly')" id="tab-monthly" data-i18n="tabMonthly">شهري</button>
-        <button class="preset-btn" onclick="setTimeFrame('yearly')" id="tab-yearly" data-i18n="tabYearly">سنوي</button>
+      <div class="presets" data-label="سيناريوهات جاهزة">
+        <button class="preset-btn" onclick="applyPreset('gaming')"><span data-i18n="presetGaming">غرفة الجيمنج</span></button>
+        <button class="preset-btn" onclick="applyPreset('cinema')"><span data-i18n="presetCinema">سهرة السينما</span></button>
+        <button class="preset-btn" onclick="applyPreset('summer')"><span data-i18n="presetSummer">حر الصيف</span></button>
       </div>
       <div class="input-grid">
         <div class="field">
@@ -1158,11 +1379,16 @@ body.ph-chat-open .ph-launcher{opacity:0 !important;pointer-events:none !importa
         <button class="btn-add" onclick="addDevice()" data-i18n="addBtn">إضافة</button>
       </div>
       <div class="list-head">
-        <h3 data-i18n="listTitle">القائمة</h3>
+        <h3 data-i18n="listTitle">أجهزتك</h3>
+        <div class="seg">
+          <button class="preset-btn" onclick="setTimeFrame('daily')" id="tab-daily" data-i18n="tabDaily">يومي</button>
+          <button class="preset-btn" onclick="setTimeFrame('monthly')" id="tab-monthly" data-i18n="tabMonthly">شهري</button>
+          <button class="preset-btn" onclick="setTimeFrame('yearly')" id="tab-yearly" data-i18n="tabYearly">سنوي</button>
+        </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button class="mini-btn" onclick="syncSmartMeter()" id="iotSyncBtn" data-i18n="syncIotBtn">🛜 ربط العداد الذكي</button>
-          <button class="mini-btn" onclick="window.print()" data-i18n="printBtn">🖨️ طباعة التقرير</button>
-          <button class="mini-btn danger" onclick="clearAllDevices()" data-i18n="clearAllBtn">🗑️ تفريغ</button>
+          <button class="mini-btn" onclick="syncSmartMeter()" id="iotSyncBtn" data-i18n="syncIotBtn">ربط العداد الذكي</button>
+          <button class="mini-btn" onclick="window.print()" data-i18n="printBtn">طباعة</button>
+          <button class="mini-btn danger" onclick="clearAllDevices()" data-i18n="clearAllBtn">تفريغ</button>
         </div>
       </div>
       <ul id="deviceList" class="device-list"></ul>
@@ -1183,22 +1409,22 @@ body.ph-chat-open .ph-launcher{opacity:0 !important;pointer-events:none !importa
 
     <div class="stats-3-grid reveal">
       <div class="eco-card"><h4 data-i18n="ecoScore">البصمة الخضراء 🌿</h4><div class="eco-val" id="ecoScoreVal">100%</div><p id="ecoDesc" data-i18n="ecoDesc1">استهلاكك ممتاز</p></div>
-      <div class="budget-card"><h4 data-i18n="budgetTitle">مراقب الميزانية 💰</h4><input type="number" id="budgetInput" value="500" onchange="updateUI()" placeholder="الميزانية"><div class="budget-progress-bg"><div class="budget-progress-fill" id="budgetFill"></div></div><p id="budgetText" data-i18n="budgetSafe">في السليم</p></div>
+      <div class="budget-card"><h4 data-i18n="budgetTitle">الميزانية الشهرية</h4><input type="number" id="budgetInput" value="500" onchange="updateUI()" placeholder="الميزانية"><div class="budget-progress-bg"><div class="budget-progress-fill" id="budgetFill"></div></div><p id="budgetText" data-i18n="budgetSafe">في السليم</p></div>
       <div class="vampire-card"><h4 data-i18n="vampireTitle">الأجهزة النايمة 🧛‍♂️</h4><div class="vamp-val" id="vampireVal">0</div><p data-i18n="vampireDesc">تكلفة الفيش اللي مش مفصولة</p></div>
     </div>
 
     <div class="ai-card-full reveal">
-      <div style="display:flex;align-items:center;gap:10px"><span style="font-size:22px">⚡</span><div><h3 style="margin:0;font-size:1rem" data-i18n="aiCardTitle">مساعد التوفير</h3><p style="margin:2px 0 0;font-size:.8rem;color:var(--muted)" data-i18n="aiCardSub">تحليل لأجهزتك ونصايح مخصصة</p></div></div>
-      <button id="aiBtn" class="btn-ai" onclick="analyzeWithAI()" data-i18n="aiBtn">اعرف إزاي توفر ⚡</button>
+      <div><h3 style="margin:0;font-size:1rem" data-i18n="aiCardTitle">مساعد التوفير</h3><p style="margin:4px 0 0;font-size:.82rem;color:var(--mut)" data-i18n="aiCardSub">تحليل لأجهزتك ونصايح مخصصة</p></div>
+      <button id="aiBtn" class="btn-ai" onclick="analyzeWithAI()" data-i18n="aiBtn">اعرف إزاي توفر</button>
       <div id="aiResultBox"></div>
-      <button class="btn-sensors-tunnel" type="button" onclick="enterPart('room')" data-i18n="sensorsBtn">🎛️ ادخل غرفة التحكم</button>
+      <button class="btn-sensors-tunnel" type="button" onclick="enterPart('room')" data-i18n="sensorsBtn">ادخل غرفة التحكم</button>
     </div>
   </div>
 </section>
 
 
 <div class="part-strip">
-  <button class="part-cta primary" type="button" onclick="enterPart('room')" data-i18n="partNextRoom">التالي: غرفة التحكم 🎛️</button>
+  <button class="part-cta primary" type="button" onclick="enterPart('room')" data-i18n="partNextRoom">التالي: غرفة التحكم</button>
   <button class="part-cta" type="button" onclick="enterPart('home')" data-i18n="partBackHome">الرجوع للرئيسية</button>
 </div>
 </div><!-- /part-tracker -->
@@ -1209,12 +1435,20 @@ body.ph-chat-open .ph-launcher{opacity:0 !important;pointer-events:none !importa
   <div class="wrap">
     <div class="section-head reveal">
       <span class="eyebrow" data-i18n="roomKicker">غرفة التحكم</span>
-      <h2 data-i18n="sensorsTitle">🎛️ غرفة التحكم الذكية</h2>
+      <h2 data-i18n="sensorsTitle">غرفة التحكم</h2>
       <p data-i18n="roomSub">بيت 3D حقيقي بإضاءة وظلال. دوس على أي غرفة تشوف الحساسات بتشتغل إزاي، واسحب بالماوس تلف البيت.</p>
     </div>
     <div class="room-shell reveal">
       <div class="room-stage">
         <canvas id="roomCanvas"></canvas>
+        <div class="rtag" data-room="livingRoom"><i></i><b>المعيشة</b><span></span></div><div class="rtag" data-room="bedroom"><i></i><b>النوم</b><span></span></div><div class="rtag" data-room="kidRoom"><i></i><b>الأطفال</b><span></span></div><div class="rtag" data-room="kitchen"><i></i><b>المطبخ</b><span></span></div>
+        <div class="phone-notif" id="phoneNotif" role="status" aria-live="polite">
+          <div class="pn-head"><span class="pn-ico"><svg viewBox="0 0 24 24"><use href="#i-bolt"/></svg></span><span>Power Hunter</span><em data-i18n="pnNow">الآن</em></div>
+          <div class="pn-title" id="pnTitle">خرجت من البيت</div>
+          <div class="pn-body" id="pnBody"></div>
+          <div class="pn-actions" id="pnActions"><button class="go" type="button" onclick="Sim.offAll()" data-i18n="pnOff">اقفلهم دلوقتي</button><button class="no" type="button" onclick="Sim.keepOn()" data-i18n="pnKeep">سيبهم شغالين</button></div>
+          <div class="pn-sim" data-i18n="pnSim">محاكاة لإشعار الموبايل. الإشعار الحقيقي هييجي مع تطبيق الموبايل.</div>
+        </div>
         <div class="stage-hint" data-i18n="stageHint">اسحب بالماوس تلف البيت · دوس على غرفة تشوف المحاكاة</div>
       </div>
       <div class="room-side">
@@ -1232,15 +1466,16 @@ body.ph-chat-open .ph-launcher{opacity:0 !important;pointer-events:none !importa
           <div class="temp" id="liveTemp">--°C</div>
         </div>
         <div class="routines-container">
-          <button class="routine-btn" onclick="applyRoutine('sleep')">🌙 <span data-i18n="routSleep">وضع النوم</span></button>
-          <button class="routine-btn" onclick="applyRoutine('leave')">🚪 <span data-i18n="routLeave">مغادرة المنزل</span></button>
-          <button class="routine-btn" onclick="applyRoutine('cinema')">🍿 <span data-i18n="routCinema">وضع السينما</span></button>
+          <button class="routine-btn" onclick="applyRoutine('sleep')"><span data-i18n="routSleep">وضع النوم</span></button>
+          <button class="routine-btn" onclick="applyRoutine('cinema')"><span data-i18n="routCinema">وضع السينما</span></button>
+          <button class="routine-btn leave" onclick="applyRoutine('leave')"><span data-i18n="routLeave">مغادرة المنزل</span></button>
+          <button class="routine-btn" onclick="applyRoutine('home')"><span data-i18n="routBack">رجوع للبيت</span></button>
         </div>
         <div class="sensors-grid">
-          <div class="room-card" id="card-livingRoom"><div class="light-glow-3d light-on" id="glow-livingRoom"></div><h3 data-i18n="roomLiving">المعيشة 🛋️</h3><div class="bulb-icon bulb-on" id="bulb-livingRoom">💡</div><div class="room-status status-active" id="status-livingRoom" data-i18n="presence">يوجد أشخاص</div><button class="btn-toggle-room" onclick="toggleSensor('livingRoom')" data-i18n="toggleSim">محاكاة</button></div>
-          <div class="room-card" id="card-bedroom"><div class="light-glow-3d" id="glow-bedroom"></div><h3 data-i18n="roomBed">النوم 🛏️</h3><div class="bulb-icon bulb-off" id="bulb-bedroom">💡</div><div class="room-status status-empty" id="status-bedroom" data-i18n="empty">خالية</div><button class="btn-toggle-room" onclick="toggleSensor('bedroom')" data-i18n="toggleSim">محاكاة</button></div>
-          <div class="room-card" id="card-kidRoom"><div class="light-glow-3d" id="glow-kidRoom"></div><h3 data-i18n="roomKid">الأطفال 🧸</h3><div class="bulb-icon bulb-off" id="bulb-kidRoom">💡</div><div class="room-status status-empty" id="status-kidRoom" data-i18n="empty">خالية</div><button class="btn-toggle-room" onclick="toggleSensor('kidRoom')" data-i18n="toggleSim">محاكاة</button></div>
-          <div class="room-card" id="card-kitchen"><div class="light-glow-3d" id="glow-kitchen"></div><h3 data-i18n="roomKitchen">المطبخ 👨‍🍳</h3><div class="bulb-icon bulb-off" id="bulb-kitchen">💡</div><div class="room-status status-empty" id="status-kitchen" data-i18n="empty">خالية</div><button class="btn-toggle-room" onclick="toggleSensor('kitchen')" data-i18n="toggleSim">محاكاة</button></div>
+          <div class="room-card" id="card-livingRoom"><div class="light-glow-3d" id="glow-livingRoom"></div><h3 data-i18n="rmLiving">المعيشة</h3><div class="bulb-icon bulb-off" id="bulb-livingRoom"></div><div class="room-status status-empty" id="status-livingRoom">فاضية</div><div class="dev-chips" id="chips-livingRoom"></div><button class="btn-toggle-room" onclick="toggleSensor('livingRoom')" data-i18n="rtEnter">ادخل</button></div>
+          <div class="room-card" id="card-bedroom"><div class="light-glow-3d" id="glow-bedroom"></div><h3 data-i18n="rmBed">النوم</h3><div class="bulb-icon bulb-off" id="bulb-bedroom"></div><div class="room-status status-empty" id="status-bedroom">فاضية</div><div class="dev-chips" id="chips-bedroom"></div><button class="btn-toggle-room" onclick="toggleSensor('bedroom')" data-i18n="rtEnter">ادخل</button></div>
+          <div class="room-card" id="card-kidRoom"><div class="light-glow-3d" id="glow-kidRoom"></div><h3 data-i18n="rmKid">الأطفال</h3><div class="bulb-icon bulb-off" id="bulb-kidRoom"></div><div class="room-status status-empty" id="status-kidRoom">فاضية</div><div class="dev-chips" id="chips-kidRoom"></div><button class="btn-toggle-room" onclick="toggleSensor('kidRoom')" data-i18n="rtEnter">ادخل</button></div>
+          <div class="room-card" id="card-kitchen"><div class="light-glow-3d" id="glow-kitchen"></div><h3 data-i18n="rmKitchen">المطبخ</h3><div class="bulb-icon bulb-off" id="bulb-kitchen"></div><div class="room-status status-empty" id="status-kitchen">فاضية</div><div class="dev-chips" id="chips-kitchen"></div><button class="btn-toggle-room" onclick="toggleSensor('kitchen')" data-i18n="rtEnter">ادخل</button></div>
         </div>
         <div class="house-summary" id="houseSummary">
           <h4 data-i18n="sumTitle">حالة البيت دلوقتي</h4>
@@ -1258,7 +1493,7 @@ body.ph-chat-open .ph-launcher{opacity:0 !important;pointer-events:none !importa
 
 
 <div class="part-strip">
-  <button class="part-cta" type="button" onclick="enterPart('tracker')" data-i18n="partNextTracker">التالي: المتتبع ⚡</button>
+  <button class="part-cta" type="button" onclick="enterPart('tracker')" data-i18n="partNextTracker">التالي: المتتبع</button>
   <button class="part-cta" type="button" onclick="enterPart('home')" data-i18n="partBackHome">الرجوع للرئيسية</button>
 </div>
 </div><!-- /part-room -->
@@ -1275,7 +1510,7 @@ body.ph-chat-open .ph-launcher{opacity:0 !important;pointer-events:none !importa
 </footer>
 
 <button class="ph-launcher" id="phLauncher" type="button" aria-label="اسأل مساعد Power Hunter" onclick="toggleChat(true)">
-  <span class="ph-orb"><canvas id="phModel" aria-hidden="true"></canvas></span>
+  <span class="ph-orb" aria-hidden="true"></span>
   <span class="ph-label"><b>Power Hunter</b><i>اسأل عن فاتورتك</i></span>
 </button>
 </div><!-- /site -->
@@ -2475,10 +2710,11 @@ function buildRoom() {
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 0.97;
+  renderer.toneMappingExposure = 0.78;
 
   const scene = new THREE.Scene();
-  scene.fog = new THREE.Fog(0x03050a, 26, 46);
+  scene.fog = new THREE.Fog(0x050506, 30, 52);
+  let tvTex = null, tvCtx = null, pcTex = null, pcMat = null, tvLight = null;
   const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 120);
 
   const world = new THREE.Group();
@@ -2533,9 +2769,9 @@ function buildRoom() {
   }
 
   /* ---------------- lights ---------------- */
-  scene.add(new THREE.HemisphereLight(0xcfe6ff, 0x2a2018, 0.55));
-  scene.add(new THREE.AmbientLight(0xfff3e2, 0.28));
-  const sun = new THREE.DirectionalLight(0xfff2da, 2.1);
+  scene.add(new THREE.HemisphereLight(0x8a93a6, 0x14100c, 0.16));
+  scene.add(new THREE.AmbientLight(0xfff3e2, 0.07));
+  const sun = new THREE.DirectionalLight(0xdfe6f5, 0.62);
   sun.position.set(10, 17, 9);
   sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048);
@@ -2545,7 +2781,7 @@ function buildRoom() {
   sun.shadow.bias = -0.0007;
   sun.shadow.radius = 2.2;
   scene.add(sun);
-  const fill = new THREE.DirectionalLight(0xbcd8ff, 0.5);
+  const fill = new THREE.DirectionalLight(0x9db0d6, 0.16);
   fill.position.set(-9, 8, -10);
   scene.add(fill);
 
@@ -2659,7 +2895,9 @@ function buildRoom() {
     // tv unit + tv
     box(2.2, 0.42, 0.5, woodDark, -3.0, 0.21, -5.62, g);
     const tvFrame = box(1.9, 1.08, 0.08, darkMetal, -3.0, 1.5, -5.78, g);
-    const tvScreen = new THREE.Mesh(new THREE.PlaneGeometry(1.78, 0.96), new THREE.MeshStandardMaterial({ color: 0x1b2430, emissive: 0x2b3a55, emissiveIntensity: 0.25, roughness: 0.3 }));
+    const tvCv = document.createElement('canvas'); tvCv.width = 160; tvCv.height = 90; tvCtx = tvCv.getContext('2d');
+    tvTex = new THREE.CanvasTexture(tvCv); tvTex.colorSpace = THREE.SRGBColorSpace;
+    const tvScreen = new THREE.Mesh(new THREE.PlaneGeometry(1.78, 0.96), new THREE.MeshStandardMaterial({ color: 0x050607, emissive: 0xffffff, emissiveMap: tvTex, emissiveIntensity: 0, roughness: 0.3 }));
     tvScreen.position.set(-3.0, 1.5, -5.73); g.add(tvScreen);
     tvFrame.userData.screen = tvScreen;
     // plant
@@ -2738,8 +2976,29 @@ function buildRoom() {
     [[-2.8, 2.25], [-2.0, 2.25], [-2.8, 2.95], [-2.0, 2.95]].forEach(p => box(0.06, 0.7, 0.06, woodDark, p[0], 0.36, p[1], g));
   })();
 
+  /* ---------------- bedroom PC + kitchen fridge LED ---------------- */
+  (function pcDesk() {
+    const g = world_group_rooms.bedroom;
+    box(1.3, 0.06, 0.6, woodLight, 1.0, 0.74, -5.35, g);
+    [[0.42, -5.1], [1.58, -5.1], [0.42, -5.6], [1.58, -5.6]].forEach(p => box(0.06, 0.72, 0.06, woodDark, p[0], 0.37, p[1], g));
+    box(0.46, 0.46, 0.46, M(0x2c2f36, 0.7), 1.0, 0.45, -4.55, g);
+    box(0.5, 0.06, 0.4, darkMetal, 1.0, 0.8, -5.4, g);
+    box(0.06, 0.2, 0.06, darkMetal, 1.0, 0.9, -5.5, g);
+    box(0.78, 0.46, 0.04, darkMetal, 1.0, 1.15, -5.52, g);
+    const cv = document.createElement('canvas'); cv.width = 128; cv.height = 72;
+    const c = cv.getContext('2d'); c.fillStyle = '#10161f'; c.fillRect(0, 0, 128, 72);
+    for (let i = 0; i < 9; i++) { c.fillStyle = i % 3 ? '#5f87c7' : '#d09a5f'; c.fillRect(8 + (i % 2) * 6, 8 + i * 6.5, 30 + ((i * 37) % 60), 3); }
+    pcTex = new THREE.CanvasTexture(cv); pcTex.colorSpace = THREE.SRGBColorSpace;
+    pcMat = new THREE.MeshStandardMaterial({ color: 0x050607, emissive: 0xffffff, emissiveMap: pcTex, emissiveIntensity: 0, roughness: 0.3 });
+    const scr = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 0.38), pcMat);
+    scr.position.set(1.0, 1.15, -5.495); g.add(scr);
+    tvLight = new THREE.PointLight(0x7aa2ff, 0, 7, 2); tvLight.position.set(-3.0, 1.4, -4.6); world_group_rooms.livingRoom.add(tvLight);
+    const led = new THREE.Mesh(new THREE.SphereGeometry(0.03, 8, 8), new THREE.MeshBasicMaterial({ color: 0x8fd19a }));
+    led.position.set(-1.21, 1.75, 5.3); world_group_rooms.kitchen.add(led);
+  })();
+
   /* ---------------- lamps + room lights ---------------- */
-  const lamps = {}, lights = {};
+  const lamps = {}, lights = {}, pools = {};
   rooms.forEach(r => {
     const g = world_group_rooms[r.key];
     const lx = r.x + (r.x > 0 ? -1.7 : 1.7), lz = r.z + (r.z > 0 ? -1.7 : 1.7);
@@ -2749,16 +3008,24 @@ function buildRoom() {
     shade.position.set(lx, 1.55, lz); g.add(shade);
     tag(shade, r.key);
     lamps[r.key] = shade;
-    const pl = new THREE.PointLight(0xffd9a6, 0, 9, 2);
-    pl.position.set(lx, 1.62, lz);
+    const pl = new THREE.PointLight(0xffd2a0, 0, 12, 1.6);
+    pl.position.set(lx, 1.9, lz);
     g.add(pl);
     lights[r.key] = pl;
+    const pc = document.createElement('canvas'); pc.width = pc.height = 128;
+    const px = pc.getContext('2d'); const gr = px.createRadialGradient(64, 64, 4, 64, 64, 62);
+    gr.addColorStop(0, 'rgba(255,200,130,.9)'); gr.addColorStop(.5, 'rgba(255,170,90,.28)'); gr.addColorStop(1, 'rgba(255,160,80,0)');
+    px.fillStyle = gr; px.fillRect(0, 0, 128, 128);
+    const poolMat = new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(pc), transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending });
+    const pool = new THREE.Mesh(new THREE.PlaneGeometry(6.4, 6.4), poolMat);
+    pool.rotation.x = -Math.PI / 2; pool.position.set(r.x, 0.03, r.z); g.add(pool);
+    pools[r.key] = poolMat;
   });
 
   /* ---------------- the person ---------------- */
   const person = new THREE.Group();
   const skin = M(0xd8a273, 0.8);
-  const shirt = M(0x3f6f9e, 0.9);
+  const shirt = M(0xc9925a, 0.8);
   const pants = M(0x2f3b4d, 0.95);
   const shoes = M(0x1b1e24, 0.7);
   const hairMat = M(0x241a14, 0.9);
@@ -2794,7 +3061,11 @@ function buildRoom() {
   const legL = limb(-0.1, 0.9, 0.32, 0.34, 0.075, 0.062, pants, pants, shoes);
   const legR = limb(0.1, 0.9, 0.32, 0.34, 0.075, 0.062, pants, pants, shoes);
   armL.rotation.z = 0.08; armR.rotation.z = -0.08;
-  person.position.set(0, 0, 0.6);
+  person.scale.setScalar(1.12);
+  const ring = new THREE.Mesh(new THREE.RingGeometry(0.3, 0.37, 40), new THREE.MeshBasicMaterial({ color: 0xd09a5f, transparent: true, opacity: 0.95, side: THREE.DoubleSide, depthWrite: false }));
+  ring.rotation.x = -Math.PI / 2; ring.position.y = 0.04; person.add(ring);
+  const pLight = new THREE.PointLight(0xffe2bd, 3.2, 4.2, 2); pLight.position.set(0, 1.7, 0.3); person.add(pLight);
+  person.position.set(-3.4, 0, -3.2);
   person.rotation.y = Math.PI;
   world.add(person);
 
@@ -2802,13 +3073,13 @@ function buildRoom() {
   let az = 0, azT = 0, el = 0.12, elT = 0.12;
   function frameCamera() {
     const wide = camera.aspect > 1.25;
-    const d = wide ? 17.2 : 21.5;
-    camera.position.set(d * 0.66, d * 0.62, d * 0.7);
-    camera.lookAt(0, 0.45, 0);
+    const d = wide ? 15.6 : 26;
+    camera.position.set(d * 0.62, d * 0.66, d * 0.72);
+    camera.lookAt(0, 0.2, 0.6);
   }
   function resize() {
     const r = canvas.parentElement.getBoundingClientRect();
-    const w = Math.max(320, r.width), h = Math.max(380, r.height);
+    const w = Math.max(280, r.width), h = Math.max(340, r.height);
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
@@ -2860,6 +3131,7 @@ function buildRoom() {
   const hallPos = new THREE.Vector3(0, 0, 0.2);
 
   function roomOf(pos) {
+    if (Math.abs(pos.x) < 1.35 && Math.abs(pos.z) < 1.35) return null;
     let best = null, bd = 1e9;
     for (const k in roomPos) {
       const d = pos.distanceTo(roomPos[k]);
@@ -2869,9 +3141,17 @@ function buildRoom() {
   }
   let path = [];
   let targetKey = 'hall';
+  const OUT1 = new THREE.Vector3(-0.9, 0, 4.4), OUT2 = new THREE.Vector3(-0.9, 0, 9.2);
   function buildPath(from, toKey) {
     const fromKey = roomOf(from);
     const p = [];
+    if (toKey === 'away') {
+      if (fromKey && fromKey !== 'kitchen') { p.push(doorPos[fromKey].clone()); p.push(hallPos.clone()); }
+      if (from.z < 3.5) p.push(doorPos.kitchen.clone());
+      p.push(OUT1.clone()); p.push(OUT2.clone());
+      return p;
+    }
+    if (from.z > 4.2) p.push(OUT1.clone());
     if (toKey === 'hall') {
       if (fromKey) p.push(doorPos[fromKey].clone());
       p.push(hallPos.clone());
@@ -2888,6 +3168,7 @@ function buildRoom() {
 
   /* ---------------- loop ---------------- */
   const clock = new THREE.Clock();
+  const tagEls = {}, tagV = new THREE.Vector3();
   let phase = 0, idle = 0, heading = Math.PI, prevPeople = {}, activeRoom = null;
 
   function frame() {
@@ -2901,38 +3182,51 @@ function buildRoom() {
     world.rotation.x = el * 0.12;
 
     const state = window.roomsRef || null;
-
-    // pick the room the person should be in
-    if (state) {
-      for (const k in state) {
-        const now = !!(state[k] && state[k].hasPeople);
-        if (now && !prevPeople[k]) activeRoom = k;
-        prevPeople[k] = now;
-      }
-      const anyPeople = Object.keys(state).some(k => state[k] && state[k].hasPeople);
-      if (!anyPeople) activeRoom = null;
-    }
-    const wantKey = activeRoom || 'hall';
+    const SIM = window.Sim;
+    const wantKey = SIM ? SIM.target() : 'hall';
     if (wantKey !== targetKey) {
       targetKey = wantKey;
-      path = buildPath(person.position, targetKey);
+      if (wantKey !== 'away' && !person.visible) {
+        person.position.set(-0.9, 0, 9.4); person.visible = true;
+      }
+      path = buildPath(person.position, wantKey);
     }
 
-    // lights
+    // lights, TV, PC
     if (state) {
       for (const k in lights) {
         const on = !!(state[k] && state[k].lightStatus === 'ON');
-        lights[k].intensity += ((on ? 15 : 0) - lights[k].intensity) * Math.min(1, dt * 6);
+        const kk = Math.min(1, dt * 5);
+        lights[k].intensity += ((on ? 34 : 0) - lights[k].intensity) * kk;
         const sh = lamps[k];
-        if (sh) sh.material.emissiveIntensity += ((on ? 1.9 : 0) - sh.material.emissiveIntensity) * Math.min(1, dt * 6);
+        if (sh) sh.material.emissiveIntensity += ((on ? 2.4 : 0) - sh.material.emissiveIntensity) * kk;
+        const pm = pools[k]; if (pm) pm.opacity += ((on ? 0.85 : 0) - pm.opacity) * kk;
       }
-      const tv = world_group_rooms.livingRoom && world_group_rooms.livingRoom.children.find(o => o.userData && o.userData.screen);
-      if (tv) {
-        const on = !!(state.livingRoom && state.livingRoom.lightStatus === 'ON');
-        const s = tv.userData.screen;
-        s.material.emissiveIntensity += ((on ? 1.5 : 0.22) - s.material.emissiveIntensity) * Math.min(1, dt * 4);
+      const dOn = (rk, nm) => !!(state[rk] && (state[rk].smartDevices || []).some(d => d.name === nm && d.isOn));
+      const tvOn = dOn('livingRoom', 'شاشة التلفزيون');
+      const pcOn = dOn('bedroom', 'كمبيوتر شخصي');
+      const tvM = world_group_rooms.livingRoom && world_group_rooms.livingRoom.children.find(o => o.userData && o.userData.screen);
+      if (tvM) {
+        const sm = tvM.userData.screen.material;
+        sm.emissiveIntensity += ((tvOn ? 2.1 : 0) - sm.emissiveIntensity) * Math.min(1, dt * 5);
+        if (tvOn && tvCtx && ((t * 12) | 0) !== frame._tv) {
+          frame._tv = (t * 12) | 0;
+          const hue = 200 + Math.sin(t * 0.7) * 30;
+          const gr = tvCtx.createLinearGradient(0, 0, 160, 90);
+          gr.addColorStop(0, `hsl(${hue},60%,30%)`); gr.addColorStop(1, `hsl(${hue + 50},55%,18%)`);
+          tvCtx.fillStyle = gr; tvCtx.fillRect(0, 0, 160, 90);
+          tvCtx.fillStyle = 'rgba(255,255,255,.75)';
+          tvCtx.fillRect(18 + Math.sin(t * 1.3) * 10, 54, 60, 5);
+          tvCtx.fillStyle = 'rgba(255,255,255,.35)'; tvCtx.fillRect(18 + Math.sin(t * 1.3) * 10, 64, 96, 4);
+          tvCtx.beginPath(); tvCtx.arc(110 + Math.cos(t) * 12, 30, 12, 0, 7); tvCtx.fillStyle = 'rgba(255,214,150,.55)'; tvCtx.fill();
+          tvTex.needsUpdate = true;
+        }
+        if (tvLight) tvLight.intensity += ((tvOn ? 5.5 + Math.sin(t * 9) * 0.8 : 0) - tvLight.intensity) * Math.min(1, dt * 5);
       }
+      if (pcMat) pcMat.emissiveIntensity += ((pcOn ? 1.9 : 0) - pcMat.emissiveIntensity) * Math.min(1, dt * 5);
     }
+    ring.material.opacity = 0.55 + Math.sin(t * 3) * 0.25;
+    ring.scale.setScalar(1 + Math.sin(t * 3) * 0.06);
 
     // walking
     let walking = false;
@@ -2944,7 +3238,7 @@ function buildRoom() {
         path.shift();
       } else {
         walking = true;
-        const speed = 1.15;
+        const speed = targetKey === 'away' ? 2.2 : 1.25;
         const step = Math.min(dist, speed * dt);
         person.position.x += (dx / dist) * step;
         person.position.z += (dz / dist) * step;
@@ -2954,6 +3248,10 @@ function buildRoom() {
         while (diff < -Math.PI) diff += Math.PI * 2;
         heading += diff * Math.min(1, dt * 9);
       }
+    }
+    if (targetKey === 'away' && !path.length && person.position.z > 8.5 && person.visible) {
+      person.visible = false;
+      if (window.Sim) window.Sim.exited();
     }
     person.rotation.y = heading;
 
@@ -2977,7 +3275,17 @@ function buildRoom() {
       person.rotation.y = heading + Math.sin(idle * 0.55) * 0.12;
     }
 
-    if (canvas.offsetParent !== null) renderer.render(scene, camera);
+    if (canvas.offsetParent !== null) {
+      renderer.render(scene, camera);
+      const cw = canvas.clientWidth, ch = canvas.clientHeight;
+      rooms.forEach(r => {
+        const tag = tagEls[r.key] || (tagEls[r.key] = document.querySelector('.rtag[data-room="' + r.key + '"]'));
+        if (!tag) return;
+        tagV.set(r.x * 1.05, 3.0, r.z * 1.05); world.localToWorld(tagV); tagV.project(camera);
+        tag.style.left = ((tagV.x * 0.5 + 0.5) * cw) + 'px';
+        tag.style.top = ((-tagV.y * 0.5 + 0.5) * ch) + 'px';
+      });
+    }
   }
   frame();
 
@@ -3343,166 +3651,284 @@ function buildRoom() {
 })();
 
 </script>
-<script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js';
 
-/* موديل 3D صغير: تمثال برونزي لصايد الطاقة، بيلف مع النزول وبيميل مع الماوس */
-const canvas = document.getElementById('phModel');
-if (canvas) {
-  try { build(); } catch (e) { console.warn('phModel failed', e); }
-}
+<script>
+/* ================= v4: simulation engine, avatar, hero words ================= */
+(function () {
+  var isAr = function () { try { return currentLang === 'ar'; } catch (e) { return true; } };
+  var GRACE = 12000;           // ms the devices stay on after the person leaves
+  var PENDING = Number.MAX_SAFE_INTEGER;
+  var ROOM_AR = { livingRoom: 'المعيشة', bedroom: 'النوم', kidRoom: 'الأطفال', kitchen: 'المطبخ' };
+  var ROOM_EN = { livingRoom: 'Living room', bedroom: 'Bedroom', kidRoom: 'Kids room', kitchen: 'Kitchen' };
+  var NAME_EN = { 'إضاءة ليد': 'light', 'شاشة التلفزيون': 'TV', 'كمبيوتر شخصي': 'PC' };
 
-function build() {
-  const host = canvas.parentElement;
-  const size = () => Math.max(48, Math.round(host.clientWidth || 60));
+  try {
+    Object.assign(translations.ar, {
+      heroTitle: 'الحل في ايدك انت',
+      statKwh: 'كيلوواط ساعة في الشهر', statBill: 'فاتورتك التقديرية بالجنيه', statSaved: 'توفير ممكن بالجنيه',
+      rmLiving: 'المعيشة', rmBed: 'النوم', rmKid: 'الأطفال', rmKitchen: 'المطبخ',
+      rtEnter: 'ادخل', rtLeaveHome: 'اخرج من البيت', rtBack: 'ارجع للبيت',
+      routSleep: 'وضع النوم', routCinema: 'وضع السينما', routLeave: 'مغادرة المنزل', routBack: 'رجوع للبيت',
+      occupied: 'فيه حد', vacant: 'فاضية', leavingIn: 'هتقفل بعد',
+      presetLabelRow: 'سيناريوهات جاهزة', addPanelTitle: 'ضيف جهاز',
+      presetGaming: 'غرفة الجيمنج', presetCinema: 'سهرة السينما', presetSummer: 'حر الصيف',
+      listTitle: 'أجهزتك', chatTitle: 'مساعد التوفير', navAssistant: 'اسأل المساعد',
+      stageHint: 'اسحب تلف البيت · دوس على أي غرفة تدخلها',
+      pnNow: 'الآن', pnOff: 'اقفلهم دلوقتي', pnKeep: 'سيبهم شغالين', pnSim: 'محاكاة لإشعار الموبايل. الإشعار الحقيقي هييجي مع تطبيق الموبايل.'
+    });
+    Object.assign(translations.en, {
+      heroTitle: 'The solution is in your hands',
+      statKwh: 'kWh per month', statBill: 'Estimated bill (EGP)', statSaved: 'Possible saving (EGP)',
+      rmLiving: 'Living room', rmBed: 'Bedroom', rmKid: 'Kids room', rmKitchen: 'Kitchen',
+      rtEnter: 'Enter', rtLeaveHome: 'Leave home', rtBack: 'Back home',
+      routSleep: 'Sleep mode', routCinema: 'Cinema mode', routLeave: 'Leave home', routBack: 'Back home',
+      occupied: 'Occupied', vacant: 'Empty', leavingIn: 'Turns off in',
+      presetLabelRow: 'Quick scenarios', addPanelTitle: 'Add a device',
+      presetGaming: 'Gaming room', presetCinema: 'Movie night', presetSummer: 'Summer heat',
+      listTitle: 'Your devices', chatTitle: 'Savings assistant', navAssistant: 'Ask assistant',
+      stageHint: 'Drag to rotate · click a room to walk in',
+      pnNow: 'now', pnOff: 'Turn them off now', pnKeep: 'Leave them on', pnSim: 'Simulated phone notification. The real one comes with the mobile app.'
+    });
+  } catch (e) { console.warn(e); }
 
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
-
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 40);
-  camera.position.set(0, 1.16, 4.55);
-  camera.lookAt(0, 0.86, 0);
-
-  /* إضاءة دافية هادية */
-  scene.add(new THREE.HemisphereLight(0xffe6c6, 0x0b0908, 0.5));
-  const key = new THREE.DirectionalLight(0xffd7a6, 2.5);
-  key.position.set(2.6, 4.2, 2.8);
-  scene.add(key);
-  const rim = new THREE.DirectionalLight(0x9fb3c4, 1.15);
-  rim.position.set(-3.2, 1.6, -2.6);
-  scene.add(rim);
-  const bounce = new THREE.PointLight(0xffb877, 0.9, 7);
-  bounce.position.set(0, 0.5, 2.2);
-  scene.add(bounce);
-
-  const world = new THREE.Group();
-  scene.add(world);
-
-  const bronze = new THREE.MeshStandardMaterial({ color: 0x7a5732, metalness: 0.82, roughness: 0.42 });
-  const bronzeDark = new THREE.MeshStandardMaterial({ color: 0x4a3520, metalness: 0.75, roughness: 0.5 });
-  const copper = new THREE.MeshStandardMaterial({ color: 0xb8793f, metalness: 0.92, roughness: 0.3 });
-  const stone = new THREE.MeshStandardMaterial({ color: 0x14120f, metalness: 0.25, roughness: 0.85 });
-  const capMat = new THREE.MeshStandardMaterial({ color: 0x5e4429, metalness: 0.8, roughness: 0.46 });
-
-  const add = (geo, mat, x, y, z, rx, ry, rz) => {
-    const m = new THREE.Mesh(geo, mat);
-    m.position.set(x || 0, y || 0, z || 0);
-    if (rx) m.rotation.x = rx;
-    if (ry) m.rotation.y = ry;
-    if (rz) m.rotation.z = rz;
-    world.add(m);
-    return m;
-  };
-
-  /* قاعدة */
-  add(new THREE.CylinderGeometry(0.82, 0.9, 0.1, 56), stone, 0, 0.05, 0);
-  add(new THREE.CylinderGeometry(0.84, 0.84, 0.012, 56), copper, 0, 0.106, 0);
-
-  /* رجلين + جزمة */
-  [-1, 1].forEach(s => {
-    add(new THREE.BoxGeometry(0.17, 0.09, 0.31), bronzeDark, s * 0.13, 0.15, 0.03);
-    add(new THREE.CapsuleGeometry(0.078, 0.36, 6, 14), bronze, s * 0.13, 0.42, 0);
-  });
-
-  /* حوض + جسم */
-  add(new THREE.CapsuleGeometry(0.175, 0.12, 6, 18), bronze, 0, 0.68, 0);
-  add(new THREE.CylinderGeometry(0.155, 0.2, 0.44, 22), bronze, 0, 0.94, 0);
-  add(new THREE.CylinderGeometry(0.203, 0.203, 0.055, 26), copper, 0, 0.8, 0);
-
-  /* كتفين + دراعات */
-  [-1, 1].forEach(s => {
-    add(new THREE.SphereGeometry(0.105, 18, 14), bronze, s * 0.19, 1.11, 0);
-    add(new THREE.CapsuleGeometry(0.058, 0.3, 6, 12), bronze, s * 0.235, 0.9, 0.01, 0, 0, s * 0.16);
-    add(new THREE.SphereGeometry(0.068, 16, 12), bronze, s * 0.265, 0.7, 0.02);
-  });
-
-  /* رقبة + راس + كاب */
-  add(new THREE.CylinderGeometry(0.062, 0.07, 0.09, 16), bronze, 0, 1.17, 0);
-  add(new THREE.SphereGeometry(0.155, 24, 18), bronze, 0, 1.3, 0);
-  add(new THREE.SphereGeometry(0.168, 24, 16, 0, Math.PI * 2, 0, Math.PI * 0.52), capMat, 0, 1.33, 0);
-  add(new THREE.CylinderGeometry(0.225, 0.225, 0.026, 28), capMat, 0, 1.315, 0.015, 0.06);
-  add(new THREE.BoxGeometry(0.2, 0.028, 0.13), capMat, 0, 1.315, 0.19, 0.06);
-
-  /* فيشة نحاس في الإيد اليمين */
-  const plug = new THREE.Group();
-  plug.position.set(0.3, 0.63, 0.06);
-  plug.rotation.z = -0.25;
-  const body = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.1, 0.09), copper);
-  plug.add(body);
-  [-0.035, 0.035].forEach(x => {
-    const prong = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.11, 10), copper);
-    prong.position.set(x, 0.09, 0);
-    plug.add(prong);
-  });
-  const cord = new THREE.Mesh(new THREE.TorusGeometry(0.1, 0.014, 8, 22, Math.PI * 1.4), bronzeDark);
-  cord.position.set(0, -0.12, 0);
-  cord.rotation.x = Math.PI / 2;
-  plug.add(cord);
-  world.add(plug);
-
-  /* ظل ناعم تحت القاعدة */
-  const shadowTex = (() => {
-    const c = document.createElement('canvas');
-    c.width = c.height = 128;
-    const g = c.getContext('2d');
-    const grad = g.createRadialGradient(64, 64, 4, 64, 64, 62);
-    grad.addColorStop(0, 'rgba(0,0,0,.62)');
-    grad.addColorStop(0.55, 'rgba(0,0,0,.24)');
-    grad.addColorStop(1, 'rgba(0,0,0,0)');
-    g.fillStyle = grad;
-    g.fillRect(0, 0, 128, 128);
-    return new THREE.CanvasTexture(c);
-  })();
-  const shadow = new THREE.Mesh(
-    new THREE.PlaneGeometry(2.1, 2.1),
-    new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false })
-  );
-  shadow.rotation.x = -Math.PI / 2;
-  shadow.position.y = 0.004;
-  world.add(shadow);
-
-  world.rotation.y = -0.45;
-
-  const resize = () => {
-    const s = size();
-    renderer.setSize(s, s, false);
-    camera.aspect = 1;
-    camera.updateProjectionMatrix();
-  };
-  resize();
-  window.addEventListener('resize', resize);
-
-  let pointerX = 0, pointerY = 0;
-  const onMove = (e) => {
-    const t = e.touches ? e.touches[0] : e;
-    pointerX = (t.clientX / window.innerWidth - 0.5) * 2;
-    pointerY = (t.clientY / window.innerHeight - 0.5) * 2;
-  };
-  window.addEventListener('pointermove', onMove, { passive: true });
-
-  let visible = true;
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver((es) => { visible = es[0].isIntersecting; }, { threshold: 0.01 }).observe(canvas);
-  }
-
-  const clock = new THREE.Clock();
-  let raf = 0;
-  function tick() {
-    raf = requestAnimationFrame(tick);
-    if (!visible || document.hidden) return;
-    const t = clock.getElapsedTime();
-    const scroll = window.scrollY || window.pageYOffset || 0;
-    world.rotation.y += ((scroll * 0.0052 + Math.sin(t * 0.5) * 0.22 - pointerX * 0.35) - world.rotation.y) * 0.06;
-    world.rotation.x += ((pointerY * 0.12 - 0.02) - world.rotation.x) * 0.05;
-    world.position.y = Math.sin(t * 0.9) * 0.012;
-    renderer.render(scene, camera);
-  }
-  tick();
   window.__phModelReady = true;
-}
+  var S = window.Sim = { away: false, exitedOnce: false, notifOpen: false, exitedAt: 0 };
+  var keys = function () { return Object.keys(rooms); };
+
+  /* ---- state transitions ---- */
+  function lightOn(k, on) {
+    rooms[k].lightStatus = on ? 'ON' : 'OFF';
+    (rooms[k].smartDevices || []).forEach(function (d) { if (d.type === 'auto') d.isOn = on; });
+  }
+  function startLeave(k, pending) {
+    if (!rooms[k].hasPeople) return;
+    rooms[k].hasPeople = false;
+    rooms[k].leaving = pending ? PENDING : Date.now() + GRACE;
+  }
+  function occupy(key) {
+    keys().forEach(function (k) { if (k !== key) startLeave(k, false); });
+    S.away = false; hideNotif(0);
+    var r = rooms[key]; r.hasPeople = true; r.leaving = 0; lightOn(key, true);
+    refresh();
+  }
+  function leaveHome() {
+    var any = false;
+    keys().forEach(function (k) { if (rooms[k].hasPeople) { any = true; startLeave(k, true); } });
+    S.away = true; S.exitedOnce = false;
+    // rooms that were already counting down wait for the exit moment too
+    keys().forEach(function (k) { if (rooms[k].leaving && rooms[k].leaving !== PENDING) rooms[k].leaving = PENDING; });
+    refresh();
+    if (!any && !hasLiveDevices()) return;
+    clearTimeout(S._exitFallback);
+    S._exitFallback = setTimeout(function () { if (S.away && !S.exitedOnce) S.exited(); }, 14000); // if 3D is unavailable
+  }
+  S.exited = function () {
+    if (!S.away || S.exitedOnce) return;
+    S.exitedOnce = true;
+    keys().forEach(function (k) { if (rooms[k].leaving === PENDING) rooms[k].leaving = Date.now() + GRACE; });
+    S.exitedAt = Date.now();
+    refresh();
+    if (hasLiveDevices()) showNotif();
+  };
+  S.target = function () {
+    if (S.away) return 'away';
+    var k = keys().filter(function (x) { return rooms[x].hasPeople; })[0];
+    return k || 'hall';
+  };
+  function liveItems() {
+    var out = { lights: 0, devs: [] };
+    keys().forEach(function (k) {
+      var r = rooms[k];
+      if (r.lightStatus === 'ON') out.lights++;
+      (r.smartDevices || []).forEach(function (d) {
+        if (d.type === 'auto' && d.isOn && d.name !== 'إضاءة ليد') out.devs.push(isAr() ? d.name : (NAME_EN[d.name] || d.nameEn));
+      });
+    });
+    return out;
+  }
+  function hasLiveDevices() { var o = liveItems(); return o.lights > 0 || o.devs.length > 0; }
+  function turnOffRoom(k) { rooms[k].leaving = 0; lightOn(k, false); }
+  S.offAll = function () {
+    keys().forEach(function (k) { if (!rooms[k].hasPeople) turnOffRoom(k); });
+    refresh();
+    if (S.notifOpen) setNotifDone(isAr() ? 'تم. اتقفلت كل الأجهزة.' : 'Done. Everything is off.');
+    return true;
+  };
+  S.keepOn = function () {
+    keys().forEach(function (k) { if (rooms[k].leaving) rooms[k].leaving = 0; });
+    refresh();
+    setNotifDone(isAr() ? 'تمام، سيبتهم شغالين.' : 'OK, left them on.');
+  };
+
+  /* ---- phone notification (in-page simulation) ---- */
+  function el(id) { return document.getElementById(id); }
+  function notifBody() {
+    var o = liveItems(), parts = [];
+    if (o.devs.length) parts = parts.concat(o.devs);
+    if (o.lights) parts.push(isAr() ? (o.lights + (o.lights > 2 ? ' أنوار' : o.lights === 2 ? ' نورين' : ' نور')) : (o.lights + (o.lights > 1 ? ' lights' : ' light')));
+    var left = Math.max(0, Math.ceil(nextDeadline() / 1000));
+    return isAr() ? ('لسه شغال: ' + parts.join('، ') + '. هتتقفل أوتوماتيك بعد ' + left + ' ث.')
+                  : ('Still on: ' + parts.join(', ') + '. Turning off automatically in ' + left + 's.');
+  }
+  function nextDeadline() {
+    var m = Infinity, now = Date.now();
+    keys().forEach(function (k) { var l = rooms[k].leaving; if (l && l !== PENDING) m = Math.min(m, l - now); });
+    return m === Infinity ? 0 : m;
+  }
+  function showNotif() {
+    var n = el('phoneNotif'); if (!n) return;
+    el('pnTitle').textContent = isAr() ? 'خرجت من البيت' : 'You left home';
+    el('pnBody').textContent = notifBody();
+    el('pnActions').classList.remove('done');
+    n.classList.add('show'); S.notifOpen = true;
+  }
+  function setNotifDone(msg) {
+    var n = el('phoneNotif'); if (!n) return;
+    el('pnBody').textContent = msg; el('pnActions').classList.add('done');
+    clearTimeout(S._hide); S._hide = setTimeout(function () { hideNotif(0); }, 4200);
+  }
+  function hideNotif() { var n = el('phoneNotif'); if (n) n.classList.remove('show'); S.notifOpen = false; }
+
+  /* ---- UI sync ---- */
+  function roomName(k) { return isAr() ? ROOM_AR[k] : ROOM_EN[k]; }
+  function statusText(k) {
+    var r = rooms[k], t = translations[isAr() ? 'ar' : 'en'];
+    if (r.hasPeople) return t.occupied;
+    if (r.leaving) {
+      if (r.leaving === PENDING) return isAr() ? 'خرج' : 'Left';
+      return t.leavingIn + ' ' + Math.max(0, Math.ceil((r.leaving - Date.now()) / 1000)) + (isAr() ? ' ث' : 's');
+    }
+    return t.vacant;
+  }
+  function chips(k) {
+    return (rooms[k].smartDevices || []).map(function (d) {
+      var nm = isAr() ? d.name : (d.nameEn || d.name);
+      return '<span class="' + (d.isOn ? 'on' : '') + '">' + nm + '</span>';
+    }).join('');
+  }
+  function refresh() {
+    keys().forEach(function (k) {
+      var r = rooms[k], st = statusText(k);
+      var se = el(r.statusId);
+      if (se) { se.textContent = st; se.className = 'room-status ' + (r.hasPeople ? 'status-active' : r.leaving ? 'status-leaving' : 'status-empty'); }
+      var card = el(r.cardId); if (card) card.classList.toggle('room-on', r.lightStatus === 'ON');
+      var c = el('chips-' + k); if (c) c.innerHTML = chips(k);
+      var tag = document.querySelector('.rtag[data-room="' + k + '"]');
+      if (tag) {
+        tag.classList.toggle('on', r.hasPeople);
+        tag.classList.toggle('leaving', !r.hasPeople && !!r.leaving);
+        tag.querySelector('b').textContent = roomName(k);
+        tag.querySelector('span').textContent = r.hasPeople ? '' : (r.leaving ? st : '');
+      }
+    });
+    if (typeof updateHouseSummary === 'function') updateHouseSummary();
+  }
+  window.syncRoomUI = refresh;
+
+  /* ---- override the old toggles ---- */
+  window.toggleSensor = function (key) {
+    if (!rooms[key]) return;
+    if (rooms[key].hasPeople) { startLeave(key, false); S.away = false; refresh(); } else occupy(key);
+  };
+  window.applyRoutine = function (mode) {
+    if (mode === 'sleep') occupy('bedroom');
+    else if (mode === 'cinema') occupy('livingRoom');
+    else if (mode === 'leave') leaveHome();
+    else if (mode === 'home') occupy('livingRoom');
+  };
+  window.setPeople = function (map) {
+    var k = keys().filter(function (x) { return map && map[x]; })[0];
+    if (k) occupy(k); else leaveHome();
+  };
+
+  /* ---- ticker: countdowns and auto-off ---- */
+  setInterval(function () {
+    var changed = false, now = Date.now();
+    keys().forEach(function (k) {
+      var l = rooms[k].leaving;
+      if (l && l !== PENDING && l <= now) { turnOffRoom(k); changed = true; }
+    });
+    if (S.notifOpen && !el('pnActions').classList.contains('done')) {
+      if (!hasLiveDevices()) setNotifDone(isAr() ? 'اتقفلت كل الأجهزة أوتوماتيك.' : 'Everything turned off automatically.');
+      else el('pnBody').textContent = notifBody();
+    }
+    refresh();
+  }, 500);
+
+  /* ---- chat / voice: "اقفلهم" ---- */
+  var normAr = function (s) { return String(s || '').toLowerCase().replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/[ًٌٍَُِّْ]/g, ''); };
+  var OFF_ALL = /(اقفل|اقفلهم|اقفلها|طفي|اطفي|اطفيهم|قفل|قفلهم|قفلها).*(كل|الاجهز|الاجهزه|الكل|هم|ها|النور|الانوار|التلفزيون|الشاشه|البيت)|^(اقفلهم|اقفلها|طفيهم|قفلهم)$|turn.*off.*(all|everything|them|devices)|switch.*off/;
+  var KEEP = /(سيبهم|سيبها|خليهم|سيبهم شغالين|leave them|keep them on)/;
+  var origReply = window.localChatReply;
+  if (typeof origReply === 'function') {
+    window.localChatReply = function (text) {
+      var t = normAr(text);
+      if (OFF_ALL.test(t)) { S.offAll(); return isAr() ? 'قفلت كل الأجهزة اللي كانت شغالة في البيت.' : 'I turned off every device that was running.'; }
+      if (KEEP.test(t) && S.notifOpen) { S.keepOn(); return isAr() ? 'تمام، سيبتهم شغالين.' : 'OK, I left them on.'; }
+      return origReply.apply(this, arguments);
+    };
+  }
+  window.simOffAll = S.offAll; window.simKeepOn = S.keepOn;
+
+  /* ---- hero words ---- */
+  function splitHero() {
+    var h = document.querySelector('.hero-copy h1'); if (!h || h.dataset.split) return;
+    var words = h.textContent.trim().split(/\s+/);
+    h.innerHTML = words.map(function (w, i) { return '<span class="w' + (i === words.length - 1 ? ' em' : '') + '" style="--i:' + i + '">' + w + '</span>'; }).join(' ');
+    h.dataset.split = '1';
+  }
+
+  /* ---- assistant avatar (eyes follow cursor, blinks, talks, smiles) ---- */
+  var AV = '<svg class="hx" viewBox="0 0 64 64" aria-hidden="true"><path class="hx-prong" d="M25.5 11V4.5M38.5 11V4.5"/>' +
+    '<rect class="hx-body" x="8" y="11" width="48" height="42" rx="15"/><rect class="hx-face" x="13.5" y="18" width="37" height="26" rx="10"/>' +
+    '<ellipse class="hx-eye" cx="24.5" cy="30" rx="4.3" ry="5.3"/><ellipse class="hx-eye" cx="39.5" cy="30" rx="4.3" ry="5.3"/>' +
+    '<circle class="hx-pupil" cx="24.5" cy="30.5" r="2.2"/><circle class="hx-pupil" cx="39.5" cy="30.5" r="2.2"/>' +
+    '<ellipse class="hx-cheek" cx="18.5" cy="38" rx="2.6" ry="1.6"/><ellipse class="hx-cheek" cx="45.5" cy="38" rx="2.6" ry="1.6"/>' +
+    '<path class="hx-mouth" d="M27.5 47q4.5 3 9 0"/>' +
+    '<g class="hx-bars"><rect x="26" y="45.5" width="2.4" height="4" rx="1.2"/><rect x="30.2" y="45.5" width="2.4" height="4" rx="1.2"/><rect x="34.4" y="45.5" width="2.4" height="4" rx="1.2"/><rect x="38.6" y="45.5" width="2.4" height="4" rx="1.2"/></g></svg>';
+  var wraps = [];
+  function mountAvatar(host) {
+    if (!host || host.dataset.hx) return;
+    host.dataset.hx = '1';
+    host.innerHTML = '<span class="hx-wrap" style="display:block;width:100%;height:100%">' + AV + '</span>';
+    wraps.push(host.firstChild);
+  }
+  function mountAll() {
+    var orb = document.querySelector('#phLauncher .ph-orb');
+    if (orb) { var c = orb.querySelector('canvas'); if (c) c.remove(); mountAvatar(orb); }
+    mountAvatar(document.querySelector('.chat-id .chat-avatar'));
+  }
+  document.addEventListener('mousemove', function (e) {
+    wraps.forEach(function (w) {
+      var r = w.getBoundingClientRect(); if (!r.width) return;
+      var dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+      var d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 300);
+      var x = dx / d * 1.9 * k, y = dy / d * 1.5 * k;
+      w.querySelectorAll('.hx-pupil').forEach(function (p) { p.style.transform = 'translate(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px)'; });
+    });
+  }, { passive: true });
+  function pulse(cls, ms) { wraps.forEach(function (w) { w.classList.add(cls); }); setTimeout(function () { wraps.forEach(function (w) { w.classList.remove(cls); }); }, ms); }
+  function bindAvatarEvents() {
+    var l = el('phLauncher');
+    if (l) { l.addEventListener('mouseenter', function () { wraps.forEach(function (w) { w.classList.add('glad'); }); }); l.addEventListener('mouseleave', function () { wraps.forEach(function (w) { w.classList.remove('glad'); }); }); }
+    var body = el('chatDisplay');
+    if (body && window.MutationObserver) new MutationObserver(function (m) {
+      for (var i = 0; i < m.length; i++) for (var j = 0; j < m[i].addedNodes.length; j++) {
+        var n = m[i].addedNodes[j]; if (n.nodeType === 1 && /bot/.test(n.className + ' ' + (n.firstElementChild ? n.firstElementChild.className : ''))) { pulse('talk', 1800); return; }
+      }
+    }).observe(body, { childList: true });
+    var inp = el('chatInput'); if (inp) { inp.addEventListener('focus', function () { wraps.forEach(function (w) { w.classList.add('glad'); }); }); inp.addEventListener('blur', function () { wraps.forEach(function (w) { w.classList.remove('glad'); }); }); }
+  }
+
+  function init() {
+    keys().forEach(function (k) { var c = el(rooms[k].cardId); if (c) { c.setAttribute('role', 'button'); c.tabIndex = 0; c.addEventListener('click', function () { window.toggleSensor(k); }); c.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); window.toggleSensor(k); } }); } });
+    splitHero(); mountAll(); bindAvatarEvents(); refresh();
+    var g = document.createElement('div'); g.className = 'grain4'; document.body.appendChild(g);
+    var hasGlad = el('phLauncher'); if (hasGlad) setTimeout(function () { pulse('glad', 1600); }, 1800);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+  setTimeout(mountAll, 600); setTimeout(mountAll, 2500);
+})();
 
 </script>
 </body>
